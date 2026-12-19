@@ -1,0 +1,219 @@
+{
+  "menuRoot": {
+    "message": "Archiwizuj to",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "Uruchom filtry",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "Utwórz filtr z wiadomości",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "Przenieś do folderu...",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "Kopiuj do folderu...",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "Przejdź do folderu...",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "Otwórz Preferencje",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "Temat",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "Od",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "Do",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "Konto",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "Filtry",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "Skróty klawiszowe",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "Dodaj",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "Usuń",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "Przenieś wiadomość",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "Kopiuj wiadomości",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "Przejdź do folderu",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "Przenieś do folderu",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "Włącz rejestrowanie debugowania",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "Plik Raportu o błędach",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "Wyślij e-mail do autora ze zgłoszeniem błędu",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "Podziękowania",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "Ok",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Anuluj",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "\"$1\" na $2",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "Przenieś do $1",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "Przenieś wiadomość",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "Przenieś do",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "Kopiuj wiadomość",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "Kopiuj do",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "Przejdź do folderu",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "Idź do",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "kilka",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "BŁĘDNY FOLDER",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "Jeśli $1 jest $2, przenieś do folderu $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "Jeśli $1 zawiera $2, przenieś do folderu $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "Jeśli $1 zaczyna $2, przenieś do folderu $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "Konflikt: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "Proszę podać szczegółowe informacje o Twoim problemie, wraz z opisem krok po kroku jak doprowadzić do odtworzenia błędu:",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "Poniżej znajduje się informacja o Twojej konfiguracji 'Archive This'. Możesz zapoznać się z nią w celu upewnienia się, że nie zawiera żadnych prywatnych informacji, których nie chcesz udostępniać. Jeśli usuniesz lub zmienisz pewne informacje, prosimy o dołączenie adnotacji, które dane zostały usunięte lub zmienione.",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "Poniżej są informacje na temat środowiska, które pomogą w rozwiązywaniu Twojego problemu. Prosimy ich nie modyfikować i nie usuwać.",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "Przenosi zaznaczone wiadomości do odpowiedniego folderu archiwum",
+    "description": "Add-on description shown in the Add-ons Manager",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordShortcut": {
+    "message": "Nagraj",
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordingShortcut": {
+    "message": "Naciśnij kombinację klawiszy…",
+    "description": "Shown while waiting for the user to press a key combination",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "browseFolders": {
+    "message": "Przeglądaj…",
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "openMessageFilters": {
+    "message": "Filtry wiadomości: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filtersPerAccountNote": {
+    "message": "Filtry działają na koncie, na którym znajduje się wiadomość. Aby używać filtru na kilku kontach, utwórz odpowiadający mu filtr na każdym z nich.",
+    "description": "Explanation under the Filters heading",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationSummary": {
+    "message": "Zaimportowano z Archive This $1: filtry: $2, skróty klawiszowe: $3.",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationNotImported": {
+    "message": "Nie zaimportowano:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "specialFolderTarget": {
+    "message": "$1 (konta wiadomości)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  }
+}

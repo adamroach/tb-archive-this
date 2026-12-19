@@ -1,0 +1,137 @@
+{
+  "extensionDescription": {
+    "description": "Add-on description shown in the Add-ons Manager",
+    "messages": {
+      "en_US": "Moves selected messages into the appropriate archive folder",
+      "de": "Verschiebt ausgewählte Nachrichten in den passenden Archivordner",
+      "fr": "Déplace les messages sélectionnés vers le dossier d'archive approprié",
+      "ja": "選択したメッセージを適切なアーカイブフォルダーへ移動します",
+      "nl": "Verplaatst geselecteerde berichten naar de juiste archiefmap",
+      "pl": "Przenosi zaznaczone wiadomości do odpowiedniego folderu archiwum",
+      "ru": "Перемещает выбранные сообщения в подходящую папку архива",
+      "es_ES": "Mueve los mensajes seleccionados a la carpeta de archivo adecuada",
+      "sv_SE": "Flyttar markerade meddelanden till lämplig arkivmapp",
+      "zh_TW": "將選取的郵件移至適當的封存資料夾"
+    }
+  },
+  "recordShortcut": {
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "messages": {
+      "en_US": "Record",
+      "de": "Aufnehmen",
+      "fr": "Enregistrer",
+      "ja": "記録",
+      "nl": "Opnemen",
+      "pl": "Nagraj",
+      "ru": "Записать",
+      "es_ES": "Grabar",
+      "sv_SE": "Spela in",
+      "zh_TW": "錄製"
+    }
+  },
+  "recordingShortcut": {
+    "description": "Shown while waiting for the user to press a key combination",
+    "messages": {
+      "en_US": "Press a key combination…",
+      "de": "Tastenkombination drücken…",
+      "fr": "Appuyez sur une combinaison de touches…",
+      "ja": "キーの組み合わせを押してください…",
+      "nl": "Druk op een toetscombinatie…",
+      "pl": "Naciśnij kombinację klawiszy…",
+      "ru": "Нажмите сочетание клавиш…",
+      "es_ES": "Pulse una combinación de teclas…",
+      "sv_SE": "Tryck på en tangentkombination…",
+      "zh_TW": "請按下按鍵組合…"
+    }
+  },
+  "browseFolders": {
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "messages": {
+      "en_US": "Browse…",
+      "de": "Durchsuchen…",
+      "fr": "Parcourir…",
+      "ja": "参照…",
+      "nl": "Bladeren…",
+      "pl": "Przeglądaj…",
+      "ru": "Обзор…",
+      "es_ES": "Examinar…",
+      "sv_SE": "Bläddra…",
+      "zh_TW": "瀏覽…"
+    }
+  },
+  "openMessageFilters": {
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "messages": {
+      "en_US": "Message Filters: $1",
+      "de": "Nachrichtenfilter: $1",
+      "fr": "Filtres de messages : $1",
+      "ja": "メッセージフィルター: $1",
+      "nl": "Berichtfilters: $1",
+      "pl": "Filtry wiadomości: $1",
+      "ru": "Фильтры сообщений: $1",
+      "es_ES": "Filtros de mensajes: $1",
+      "sv_SE": "Meddelandefilter: $1",
+      "zh_TW": "郵件過濾器：$1"
+    }
+  },
+  "filtersPerAccountNote": {
+    "description": "Explanation under the Filters heading",
+    "messages": {
+      "en_US": "Filters run in the account that holds the message. To use a filter in more than one account, create a matching filter in every account you want it available in.",
+      "de": "Filter werden im Konto der Nachricht ausgeführt. Um einen Filter in mehreren Konten zu verwenden, legen Sie in jedem dieser Konten einen entsprechenden Filter an.",
+      "fr": "Les filtres s'exécutent dans le compte qui contient le message. Pour utiliser un filtre dans plusieurs comptes, créez un filtre identique dans chacun d'eux.",
+      "ja": "フィルターはメッセージがあるアカウントで実行されます。複数のアカウントでフィルターを使用するには、それぞれのアカウントに同じフィルターを作成してください。",
+      "nl": "Filters worden uitgevoerd in de account waarin het bericht staat. Om een filter in meerdere accounts te gebruiken, maakt u in elk van die accounts een overeenkomend filter aan.",
+      "pl": "Filtry działają na koncie, na którym znajduje się wiadomość. Aby używać filtru na kilku kontach, utwórz odpowiadający mu filtr na każdym z nich.",
+      "ru": "Фильтры выполняются в учётной записи, в которой находится сообщение. Чтобы использовать фильтр в нескольких учётных записях, создайте такой же фильтр в каждой из них.",
+      "es_ES": "Los filtros se ejecutan en la cuenta que contiene el mensaje. Para usar un filtro en varias cuentas, cree un filtro equivalente en cada una de ellas.",
+      "sv_SE": "Filter körs i det konto som meddelandet finns i. Om du vill använda ett filter i flera konton skapar du ett motsvarande filter i vart och ett av dem.",
+      "zh_TW": "過濾器會在郵件所在的帳號中執行。若要在多個帳號中使用同一過濾器，請在每個帳號中建立相符的過濾器。"
+    }
+  },
+  "migrationSummary": {
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "messages": {
+      "en_US": "Imported from Archive This $1: $2 filters, $3 key bindings.",
+      "de": "Aus Archive This $1 übernommen: $2 Filter, $3 Tastenkürzel.",
+      "fr": "Importé depuis Archive This $1 : $2 filtres, $3 raccourcis clavier.",
+      "ja": "Archive This $1 から取り込みました: フィルター $2 件、キー割り当て $3 件。",
+      "nl": "Geïmporteerd uit Archive This $1: $2 filters, $3 sneltoetsen.",
+      "pl": "Zaimportowano z Archive This $1: filtry: $2, skróty klawiszowe: $3.",
+      "ru": "Импортировано из Archive This $1: фильтров — $2, сочетаний клавиш — $3.",
+      "es_ES": "Importado de Archive This $1: $2 filtros, $3 atajos de teclado.",
+      "sv_SE": "Importerat från Archive This $1: $2 filter, $3 kortkommandon.",
+      "zh_TW": "已從 Archive This $1 匯入：$2 個過濾器、$3 個快速鍵。"
+    }
+  },
+  "migrationNotImported": {
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "messages": {
+      "en_US": "Not imported:",
+      "de": "Nicht übernommen:",
+      "fr": "Non importé :",
+      "ja": "取り込まれなかった項目:",
+      "nl": "Niet geïmporteerd:",
+      "pl": "Nie zaimportowano:",
+      "ru": "Не импортировано:",
+      "es_ES": "No importado:",
+      "sv_SE": "Inte importerat:",
+      "zh_TW": "未匯入："
+    }
+  },
+  "specialFolderTarget": {
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "messages": {
+      "en_US": "$1 (of the message's account)",
+      "de": "$1 (im Konto der Nachricht)",
+      "fr": "$1 (du compte du message)",
+      "ja": "$1 (メッセージのアカウント)",
+      "nl": "$1 (van de account van het bericht)",
+      "pl": "$1 (konta wiadomości)",
+      "ru": "$1 (учётной записи сообщения)",
+      "es_ES": "$1 (de la cuenta del mensaje)",
+      "sv_SE": "$1 (i meddelandets konto)",
+      "zh_TW": "$1（郵件所屬帳號）"
+    }
+  }
+}

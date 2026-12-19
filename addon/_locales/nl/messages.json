@@ -1,0 +1,219 @@
+{
+  "menuRoot": {
+    "message": "Dit archief",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "Filters uitvoeren",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "Filter maken van bericht",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "Verplaatsen naar map...",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "Kopiëren naar map...",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "Ga naar map...",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "Open voorkeuren",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "Onderwerp",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "Van",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "Aan",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "Account",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "Filters",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "Keys",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "Toevoegen",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "Verwijderen",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "Verplaats bericht",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "Kopieer bericht",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "Ga naar folder",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "Verplaats naar map",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "Activeer debug logging",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "Indienen Bug Report",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "Stuur een e-mail naar de ontwikkelaar om een bug te melden",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "Credits",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "Ok",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Annuleren",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "\"$1\" op $2",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "Verplaatsen naar $1",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "Verplaats bericht",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "Verplaatsen naar",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "Kopieer bericht",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "Kopiëren naar",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "Ga naar folder",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "Ga naar",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "meerdere",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "ONGELDIG FOLDER",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "Als $1 gelijk is aan $2, verplaats naar folder $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "Als $1, $2 bevat, verplaatsen naar map $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "Als $1 begint met $2, verplaats naar map $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "Conflict: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "Geef een gedetailleerde omschrijving van het probleem dat u ondervond, samen met een stap voor stap beschrijving hoe de fout te reproduceren is:",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "Het volgende is uw ArchiveThis configuratie. Controleer dat er geen (privé) informatie staat welke u niet wenst te delen met ArchiveThis support. Indien u wijzigingen aanbrengt verzoeken wij u om aan te geven wat waar is gewijzigd of verwijderd.",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "Het volgende is informatie over uw omgeving, die zal helpen bij het oplossen van uw probleem. Gelieve niet wijzigen of verwijderen.",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "Verplaatst geselecteerde berichten naar de juiste archiefmap",
+    "description": "Add-on description shown in the Add-ons Manager",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordShortcut": {
+    "message": "Opnemen",
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordingShortcut": {
+    "message": "Druk op een toetscombinatie…",
+    "description": "Shown while waiting for the user to press a key combination",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "browseFolders": {
+    "message": "Bladeren…",
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "openMessageFilters": {
+    "message": "Berichtfilters: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filtersPerAccountNote": {
+    "message": "Filters worden uitgevoerd in de account waarin het bericht staat. Om een filter in meerdere accounts te gebruiken, maakt u in elk van die accounts een overeenkomend filter aan.",
+    "description": "Explanation under the Filters heading",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationSummary": {
+    "message": "Geïmporteerd uit Archive This $1: $2 filters, $3 sneltoetsen.",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationNotImported": {
+    "message": "Niet geïmporteerd:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "specialFolderTarget": {
+    "message": "$1 (van de account van het bericht)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  }
+}

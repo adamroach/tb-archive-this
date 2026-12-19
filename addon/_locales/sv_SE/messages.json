@@ -1,0 +1,219 @@
+{
+  "menuRoot": {
+    "message": "Arkivera det här",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "Kör filter",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "Skapa filter utifrån meddelande",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "Flytta till mapp…",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "Kopiera till mapp…",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "Gå till mapp…",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "Inställningar…",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "Ämne",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "Från",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "Till",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "Konto",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "Filter",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "Kortkommandon",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "Lägg till",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "Flytta",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "Flytta meddelande",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "Kopiera meddelande",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "Gå till mapp",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "Flytta till mapp",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "Aktivera felsökningsloggning",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "Skicka in en felrapport",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "Skicka ett e-brev till utvecklaren för att rapportera ett fel",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "Krediter",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "OK",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Avbryt",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "\"$1\" på $2",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "Flytta till $1",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "Flytta meddelande",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "Flytta till",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "Kopiera meddelande",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "Kopiera till",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "Gå till mapp",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "Gå till",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "flera",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "OGILTIG MAPP",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "Om $1 är $2, flytta till mappen $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "Om $1 innehåller $2, flytta till mappen $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "Om $1 börjar med $2, flytta till mappen $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "Konflikt: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "Ange detaljerad information om problemet du stött på, tillsammans med steg-för-steg-anvisningar så att vi kan återskapa felet:",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "Följande är konfigurationsinformationen för ditt Archive This. Du kanske vill granska den för att säkerställa att den inte innehåller personlig information som du inte vill dela med stöd av Archive This. Om du tar bort eller ändra informationen, var vänlig inkludera en anteckning som anger varifrån data har tagits bort eller var den har ändrats.",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "Nedan följer information om din datormiljö, vilket kommer att bidra vid felsökningen av problemet. Ändra ingenting och ta inte bort den här informationen.",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "Flyttar markerade meddelanden till lämplig arkivmapp",
+    "description": "Add-on description shown in the Add-ons Manager",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordShortcut": {
+    "message": "Spela in",
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordingShortcut": {
+    "message": "Tryck på en tangentkombination…",
+    "description": "Shown while waiting for the user to press a key combination",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "browseFolders": {
+    "message": "Bläddra…",
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "openMessageFilters": {
+    "message": "Meddelandefilter: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filtersPerAccountNote": {
+    "message": "Filter körs i det konto som meddelandet finns i. Om du vill använda ett filter i flera konton skapar du ett motsvarande filter i vart och ett av dem.",
+    "description": "Explanation under the Filters heading",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationSummary": {
+    "message": "Importerat från Archive This $1: $2 filter, $3 kortkommandon.",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationNotImported": {
+    "message": "Inte importerat:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "specialFolderTarget": {
+    "message": "$1 (i meddelandets konto)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  }
+}

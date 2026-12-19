@@ -1,0 +1,223 @@
+// Background entry point. Listeners are registered synchronously at top level so a suspended background is
+// woken for them; the services are created lazily on first use.
+
+import { Settings } from "./settings.js";
+import { FolderIndex } from "./folders.js";
+import { Actions } from "./actions.js";
+import { BindingManager } from "./bindings.js";
+import { Menus } from "./menus.js";
+import { migrate } from "./migration.js";
+import { log } from "./log.js";
+import { FolderHistory } from "../shared/history.js";
+
+const t = (key, subs) => browser.i18n.getMessage(key, subs);
+
+class App {
+  settings = new Settings();
+  folders = new FolderIndex();
+  bindingManager = new BindingManager();
+  menus = new Menus();
+  #history = null;
+  actions = new Actions({
+    folders: this.folders,
+    history: () => this.history(),
+    saveHistory: () => this.saveHistory(),
+  });
+
+  static async create() {
+    const app = new App();
+    await app.settings.load();
+    log.enabled = app.settings.data.debug;
+    app.isMac = (await browser.runtime.getPlatformInfo()).os == "mac";
+    return app;
+  }
+
+  async history() {
+    this.#history ??= new FolderHistory((await browser.storage.local.get("history")).history ?? {});
+    return this.#history;
+  }
+
+  async saveHistory(history = this.#history) {
+    this.#history = history;
+    await browser.storage.local.set({ history: history.toJSON() });
+  }
+
+  /** Startup/install: migrate once, then (re)register shortcuts and menus. */
+  async setup() {
+    try {
+      await migrate(this.settings, h => this.saveHistory(h), { isMac: this.isMac });
+    } catch (e) {
+      log.error("migration failed", e);
+    }
+    await this.refresh();
+  }
+
+  async folderLabel(binding) {
+    if (binding.target?.special) {
+      return t("specialFolderTarget", [await this.folders.specialName(binding.target.special)]);
+    }
+    const folder = await this.folders.resolve(binding.target?.folder);
+    return folder ? folder.name : t("invalidFolder");
+  }
+
+  async describe(binding) {
+    switch (binding.action) {
+      case "runFilters":
+        return t("runFilters");
+      case "moveTo":
+        return t("moveToNamed", [await this.folderLabel(binding)]);
+      case "picker":
+        return t({ move: "actionMoveMessage", copy: "actionCopyMessage", go: "actionGoToFolder" }[binding.mode]);
+    }
+    return binding.action;
+  }
+
+  #refreshing = Promise.resolve();
+
+  /** Serialized: storage changes and setup may ask for it concurrently. */
+  refresh() {
+    this.#refreshing = this.#refreshing.then(() => this.#refresh()).catch(e => log.error("refresh", e));
+    return this.#refreshing;
+  }
+
+  async #refresh() {
+    const bindings = this.settings.data.bindings;
+    const descriptions = new Map();
+    for (const b of bindings) {
+      descriptions.set(b.id, await this.describe(b));
+    }
+    await this.bindingManager.sync(bindings, b => descriptions.get(b.id));
+    await this.menus.build(bindings, async b => descriptions.get(b.id));
+  }
+
+  async run(binding, tab, messages = null, { fromKeyboard = false } = {}) {
+    log.debug("run", binding, tab?.id);
+    switch (binding.action) {
+      case "runFilters":
+        return this.actions.runFilters(tab, messages, { suggest: fromKeyboard });
+      case "moveTo":
+        return this.actions.transfer(tab, binding.target, { messages });
+      case "picker":
+        return this.actions.openPicker(tab, binding.mode);
+    }
+  }
+
+  async onCommand(name, tab) {
+    const binding = BindingManager.find(this.settings.data.bindings, name);
+    if (binding) {
+      await this.run(binding, tab, null, { fromKeyboard: true });
+    }
+  }
+
+  async onMenu(info, tab) {
+    const id = String(info.menuItemId);
+    let messages = null;
+    if (info.selectedMessages) {
+      messages = [...info.selectedMessages.messages];
+      for (let list = info.selectedMessages; list.id; ) {
+        list = await browser.messages.continueList(list.id);
+        messages.push(...list.messages);
+      }
+    }
+    if (id == "runFilters") {
+      return this.actions.runFilters(tab, messages);
+    }
+    if (id == "createFilter") {
+      return this.actions.createFilterFromMessage(tab, messages);
+    }
+    if (id == "options") {
+      return browser.runtime.openOptionsPage();
+    }
+    if (id.startsWith("picker:")) {
+      return this.actions.openPicker(tab, id.slice(7));
+    }
+    if (id.startsWith("bind:")) {
+      const binding = this.settings.data.bindings.find(b => b.id == id.slice(5));
+      return binding && this.run(binding, tab, messages);
+    }
+  }
+
+  async onMessage(msg) {
+    switch (msg?.type) {
+      case "picker:context":
+        return this.actions.pickerContext(msg.token);
+      case "picker:choose":
+        return this.actions.pickerChoose(msg.token, msg.folderId, msg.query);
+      case "picker:closed":
+        return this.actions.pickerClosed(msg.token);
+      case "describe":
+        return this.describe(msg.binding);
+    }
+  }
+
+  async onStorageChanged(changes) {
+    const keys = this.settings.applyChanges(changes);
+    if (changes.history) {
+      this.#history = null;
+    }
+    if (keys.includes("debug")) {
+      log.enabled = this.settings.data.debug;
+    }
+    if (keys.includes("bindings")) {
+      await this.refresh();
+    }
+  }
+
+  /** A folder moved or was renamed: follow it in bindings and history. */
+  async onFolderReplaced(oldFolder, newFolder) {
+    this.folders.invalidate();
+    const ref = { id: newFolder.id, accountId: newFolder.accountId, path: newFolder.path };
+    let changed = false;
+    const bindings = this.settings.data.bindings.map(b => {
+      if (b.target?.folder?.id == oldFolder.id) {
+        changed = true;
+        return { ...b, target: { folder: ref } };
+      }
+      return b;
+    });
+    (await this.history()).replaceFolder(oldFolder.id, newFolder.id);
+    await this.saveHistory();
+    if (changed) {
+      await this.settings.set({ bindings }); // storage.onChanged → refresh
+    }
+  }
+
+  async onFolderDeleted(folder) {
+    this.folders.invalidate();
+    (await this.history()).removeFolder(folder.id);
+    await this.saveHistory();
+    await this.refresh(); // labels of bindings to the deleted folder
+  }
+}
+
+let appPromise = null;
+const getApp = () => (appPromise ??= App.create());
+const handle = fn => async (...args) => {
+  try {
+    return await fn(await getApp(), ...args);
+  } catch (e) {
+    log.error(e);
+    throw e;
+  }
+};
+
+browser.extendedCommands.onCommand.addListener(handle((app, name, tab) => app.onCommand(name, tab)));
+browser.menus.onClicked.addListener(handle((app, info, tab) => app.onMenu(info, tab)));
+browser.runtime.onInstalled.addListener(handle(app => app.setup()));
+browser.runtime.onStartup.addListener(handle(app => app.setup()));
+browser.runtime.onMessage.addListener((msg, sender) => {
+  if (sender.id == browser.runtime.id && msg?.type) {
+    return handle((app, m) => app.onMessage(m))(msg);
+  }
+  return false;
+});
+browser.storage.onChanged.addListener(
+  handle((app, changes, area) => (area == "local" ? app.onStorageChanged(changes) : null))
+);
+browser.folders.onRenamed.addListener(handle((app, from, to) => app.onFolderReplaced(from, to)));
+browser.folders.onMoved.addListener(handle((app, from, to) => app.onFolderReplaced(from, to)));
+browser.folders.onDeleted.addListener(handle((app, folder) => app.onFolderDeleted(folder)));
+browser.folders.onCreated.addListener(handle(app => app.folders.invalidate()));
+browser.accounts.onCreated.addListener(handle(app => app.folders.invalidate()));
+browser.accounts.onDeleted.addListener(handle(app => app.folders.invalidate()));
+browser.accounts.onUpdated.addListener(handle(app => app.folders.invalidate()));

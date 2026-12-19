@@ -1,0 +1,101 @@
+body {
+  padding: 12px 16px;
+  max-width: 900px;
+}
+h2 {
+  font-size: 1.1em;
+  margin: 16px 0 6px;
+}
+.banner {
+  border: 1px solid color-mix(in srgb, AccentColor 60%, transparent);
+  background: color-mix(in srgb, AccentColor 12%, Canvas);
+  border-radius: 6px;
+  padding: 4px 12px 10px;
+}
+#bindings {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.binding {
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+}
+.binding .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.binding .record {
+  min-width: 9em;
+  font-family: inherit;
+}
+.binding .record.recording {
+  outline: 2px solid AccentColor;
+}
+.binding .modifiers label {
+  white-space: nowrap;
+  margin-inline-end: 4px;
+}
+.binding .target {
+  flex: 1;
+  min-width: 12em;
+  text-align: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.binding .target.invalid {
+  color: #c50042;
+  font-weight: bold;
+}
+.binding .problem {
+  margin: 2px 0 0;
+  color: #c50042;
+}
+@media (prefers-color-scheme: dark) {
+  .binding .target.invalid,
+  .binding .problem {
+    color: #ff8aa8;
+  }
+}
+#filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+}
+#credits {
+  flex-basis: 100%;
+}
+#credits dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+}
+#credits dd {
+  margin: 0;
+}
+#folder-dialog {
+  width: min(520px, 90vw);
+  height: min(420px, 80vh);
+  padding: 10px;
+}
+#folder-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#folder-dialog-picker {
+  flex: 1;
+  min-height: 0;
+}

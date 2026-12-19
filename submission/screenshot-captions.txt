@@ -1,0 +1,11 @@
+1-folder-picker.png
+Type a few letters to find a folder; the picker learns which folders you pick.
+
+2-browse-folders.png
+Click "Browse…" for the full folder tree, in the same window.
+
+3-options.png
+Bind any key to any folder or action, and open each account's message filters.
+
+4-create-filter.png
+No filter matched? Thunderbird's filter editor opens, filled in from the message.

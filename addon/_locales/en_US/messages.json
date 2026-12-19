@@ -1,0 +1,210 @@
+{
+  "menuRoot": {
+    "message": "Archive This",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "Run Filters",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "Create Filter from Message",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "Move to Folder...",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "Copy to Folder...",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "Go to Folder...",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "Open Preferences",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "Subject",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "From",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "To",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "Account",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "Filters",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "Keys",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "Add",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "Remove",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "Move Message",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "Copy Message",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "Go To Folder",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "Move to folder",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "Enable Debug Logging",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "File Bug Report",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "Send an email to the developer to report a bug",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "Credits",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "Ok",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "\"$1\" on $2",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "Move to $1",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "Move Message",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "Move To",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "Copy Message",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "Copy To",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "Go To Folder",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "Go To",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "several",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "INVALID FOLDER",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "If $1 is $2, move to folder $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "If $1 contains $2, move to folder $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "If $1 begins with $2, move to folder $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "Conflict: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "Please enter detailed information about the problem you encountered, along with step-by-step directions for reproducing the error:",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "The following is your Archive This configuration information. You may wish to review it to ensure that it contains no private information that you don't want to share with Archive This support. If you remove or change any of the following information, please include a note indicating where data has been removed or changed.",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "The following is information about your environment, which will assist in troubleshooting your problem. Please do not modify or remove it.",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "Moves selected messages into the appropriate archive folder",
+    "description": "Add-on description shown in the Add-ons Manager"
+  },
+  "recordShortcut": {
+    "message": "Record",
+    "description": "Button next to a key binding: capture the next key combination pressed"
+  },
+  "recordingShortcut": {
+    "message": "Press a key combination…",
+    "description": "Shown while waiting for the user to press a key combination"
+  },
+  "browseFolders": {
+    "message": "Browse…",
+    "description": "Folder picker button: switch from the search list to the full folder tree"
+  },
+  "openMessageFilters": {
+    "message": "Message Filters: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name"
+  },
+  "filtersPerAccountNote": {
+    "message": "Filters run in the account that holds the message. To use a filter in more than one account, create a matching filter in every account you want it available in.",
+    "description": "Explanation under the Filters heading"
+  },
+  "migrationSummary": {
+    "message": "Imported from Archive This $1: $2 filters, $3 key bindings.",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings"
+  },
+  "migrationNotImported": {
+    "message": "Not imported:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported"
+  },
+  "specialFolderTarget": {
+    "message": "$1 (of the message's account)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash"
+  }
+}

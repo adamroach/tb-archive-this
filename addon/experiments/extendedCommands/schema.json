@@ -1,0 +1,191 @@
+[
+  {
+    "namespace": "extendedCommands",
+    "description": "Keyboard shortcuts for Thunderbird views, with a wider key space than the commands API (no-modifier, Shift-only and up to four modifiers), scoped to tab types.",
+    "types": [
+      {
+        "id": "Shortcut",
+        "type": "string",
+        "pattern": "^$|^((Alt|Ctrl|Command|MacCtrl|Shift|Meta)\\+){0,4}([A-Z0-9]|F[1-9]|F1[0-9]|F2[0-4]|Comma|Period|Slash|Backslash|Semicolon|Quote|BracketLeft|BracketRight|Minus|Equal|Backquote|Space|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Up|Down|Left|Right)$",
+        "description": "Modifiers (0-4, each at most once) followed by a key, joined with '+'. An empty string means no shortcut is assigned. Additional semantic checks (duplicate modifiers, Meta on macOS, navigation keys without a non-Shift modifier) are applied by the implementation."
+      },
+      {
+        "id": "TabType",
+        "type": "string",
+        "enum": [
+          "mail",
+          "messageDisplay",
+          "messageCompose",
+          "addressBook",
+          "calendar",
+          "tasks",
+          "chat",
+          "content"
+        ]
+      },
+      {
+        "id": "CommandDefinition",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "description": "Unique (per extension) command name, passed to onCommand."
+          },
+          "description": {
+            "type": "string",
+            "optional": true,
+            "description": "Human-readable description, shown wherever shortcuts are listed."
+          },
+          "shortcut": {
+            "$ref": "Shortcut"
+          },
+          "contexts": {
+            "type": "array",
+            "items": {
+              "$ref": "TabType"
+            },
+            "minItems": 1,
+            "description": "Tab types in which the shortcut is active."
+          }
+        }
+      },
+      {
+        "id": "Command",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "optional": true
+          },
+          "shortcut": {
+            "$ref": "Shortcut"
+          },
+          "contexts": {
+            "type": "array",
+            "items": {
+              "$ref": "TabType"
+            }
+          }
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "register",
+        "type": "function",
+        "async": true,
+        "description": "Registers or replaces (by name) one or more commands. Fails as a whole if any definition is invalid or two definitions of this extension use the same shortcut in an overlapping context.",
+        "parameters": [
+          {
+            "name": "commands",
+            "type": "array",
+            "items": {
+              "$ref": "CommandDefinition"
+            }
+          }
+        ]
+      },
+      {
+        "name": "update",
+        "type": "function",
+        "async": true,
+        "description": "Changes the shortcut, description and/or contexts of a registered command. Fires onChanged if the shortcut changes.",
+        "parameters": [
+          {
+            "name": "detail",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string",
+                "optional": true
+              },
+              "shortcut": {
+                "$ref": "Shortcut",
+                "optional": true
+              },
+              "contexts": {
+                "type": "array",
+                "items": {
+                  "$ref": "TabType"
+                },
+                "minItems": 1,
+                "optional": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "unregister",
+        "type": "function",
+        "async": true,
+        "description": "Removes the named commands, or all commands of this extension if names is omitted.",
+        "parameters": [
+          {
+            "name": "names",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "getAll",
+        "type": "function",
+        "async": true,
+        "description": "Returns all commands registered by this extension.",
+        "parameters": []
+      }
+    ],
+    "events": [
+      {
+        "name": "onCommand",
+        "type": "function",
+        "description": "Fired when a registered shortcut is pressed in one of its contexts. Counts as a user action (allows opening popups, grants activeTab).",
+        "parameters": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "tab",
+            "type": "object", "additionalProperties": {"type": "any"},
+            "description": "The active tab of the window in which the shortcut was pressed."
+          }
+        ]
+      },
+      {
+        "name": "onChanged",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "changeInfo",
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "oldShortcut": {
+                "type": "string",
+                "optional": true
+              },
+              "newShortcut": {
+                "type": "string",
+                "optional": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

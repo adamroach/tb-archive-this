@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+  font: message-box;
+  font-size: 13px;
+}
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+button.primary {
+  font-weight: bold;
+}
+[hidden] {
+  display: none !important;
+}

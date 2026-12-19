@@ -1,0 +1,1 @@
+File messages with the keyboard: run your Thunderbird message filters on selected mail, move or copy messages with a quick-search folder picker, and bind any key to any folder.

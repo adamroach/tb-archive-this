@@ -1,0 +1,219 @@
+{
+  "menuRoot": {
+    "message": "このアーカイブ",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "今すぐフィルタを実行",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "メッセージからフィルタを作成します",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "フォルダへ移動...",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "フォルダへコピー...",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "フォルダへ移動...",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "設定",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "件名",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "差出人",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "宛先",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "アカウント",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "フィルタ",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "キー",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "新規...",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "削除",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "メッセージを移動",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "メッセージをコピー",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "フォルダへ移動",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "フォルダへ移動します。",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "デバッグログを有効",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "バグレポート作成",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "バグ報告用のメールを開発者に送信します",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "クレジット",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "Ok",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "キャンセル",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "$2 の \"$1\"",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "$1 に移動します",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "メッセージを移動します",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "へ移動します。",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "メッセージをコピーします",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "コピーします。",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "フォルダへ移動",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "へ",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "いくつかの",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "無効なフォルダ",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "もし $1 が $2 と一致するならば $3 へ移動します",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "もし $1 が $2 を含むならば $3 へ移動します",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "もし $1 が $2 で始まるならば $3 へ移動します",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "衝突: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "問題が生じた場合は、エラーを再現するための手順の詳細な報告をお願いします。：",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "以下は設定情報です。個人情報などを変更もしくは削除した場合は、サポートがわかりやすいように、そのことをご記述ください",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "以下はあなたの環境の情報です。問題を解決するために、できるだけ変更したり削除したりしないでください。",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "選択したメッセージを適切なアーカイブフォルダーへ移動します",
+    "description": "Add-on description shown in the Add-ons Manager",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordShortcut": {
+    "message": "記録",
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordingShortcut": {
+    "message": "キーの組み合わせを押してください…",
+    "description": "Shown while waiting for the user to press a key combination",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "browseFolders": {
+    "message": "参照…",
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "openMessageFilters": {
+    "message": "メッセージフィルター: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filtersPerAccountNote": {
+    "message": "フィルターはメッセージがあるアカウントで実行されます。複数のアカウントでフィルターを使用するには、それぞれのアカウントに同じフィルターを作成してください。",
+    "description": "Explanation under the Filters heading",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationSummary": {
+    "message": "Archive This $1 から取り込みました: フィルター $2 件、キー割り当て $3 件。",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationNotImported": {
+    "message": "取り込まれなかった項目:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "specialFolderTarget": {
+    "message": "$1 (メッセージのアカウント)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  }
+}

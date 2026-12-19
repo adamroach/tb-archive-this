@@ -1,0 +1,103 @@
+[
+  {
+    "namespace": "messageFilters",
+    "description": "Run the user's Thunderbird message filters on messages, and open Thunderbird's filter UI. See .context/experiment-message-filters.md.",
+    "types": [
+      {
+        "id": "FilterTrigger",
+        "type": "string",
+        "enum": ["manual", "archive"]
+      },
+      {
+        "id": "FilterCondition",
+        "type": "object",
+        "properties": {
+          "field": { "type": "string", "description": "from, to, cc, toOrCc, allAddresses, subject, or any other header name (custom header)." },
+          "operator": { "type": "string", "enum": ["contains", "doesntContain", "is", "isnt", "beginsWith", "endsWith"] },
+          "value": { "type": "string" }
+        }
+      },
+      {
+        "id": "FilterAction",
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["move", "copy", "tag", "markRead", "markFlagged", "delete", "stop", "other"] },
+          "folderId": { "type": "string", "optional": true },
+          "tag": { "type": "string", "optional": true }
+        }
+      },
+      {
+        "id": "FilterPrefill",
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "optional": true },
+          "matchAll": { "type": "boolean", "optional": true, "default": true },
+          "conditions": { "type": "array", "items": { "$ref": "FilterCondition" }, "optional": true },
+          "actions": { "type": "array", "items": { "$ref": "FilterAction" }, "optional": true },
+          "triggers": {
+            "type": "array",
+            "optional": true,
+            "items": { "type": "string", "enum": ["incoming", "manual", "archive", "afterJunk", "afterSending", "periodic"] }
+          }
+        }
+      },
+      {
+        "id": "MatchedFilter",
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "actions": { "type": "array", "items": { "$ref": "FilterAction" } }
+        }
+      },
+      {
+        "id": "FilterResult",
+        "type": "object",
+        "properties": {
+          "messageId": { "type": "integer" },
+          "matched": { "type": "array", "items": { "$ref": "MatchedFilter" } },
+          "folderId": { "type": "string", "optional": true },
+          "error": { "type": "string", "optional": true }
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "apply",
+        "type": "function",
+        "async": true,
+        "description": "Apply the filters of each message's own account (grouped by source folder) to the given messages. Raw headers are supplied, so custom-header conditions match. Unmatched messages are left alone.",
+        "parameters": [
+          { "name": "messageIds", "type": "array", "items": { "type": "integer" } },
+          {
+            "name": "options",
+            "type": "object",
+            "optional": true,
+            "properties": {
+              "trigger": { "$ref": "FilterTrigger", "optional": true },
+              "dryRun": { "type": "boolean", "optional": true }
+            }
+          }
+        ]
+      },
+      {
+        "name": "openEditor",
+        "type": "function",
+        "async": true,
+        "description": "Open Thunderbird's Filter Editor for a new filter in the account's filter list, prefilled. Resolves with {saved, name} when the dialog closes.",
+        "parameters": [
+          { "name": "accountId", "type": "string" },
+          { "name": "prefill", "$ref": "FilterPrefill", "optional": true }
+        ]
+      },
+      {
+        "name": "openFilterList",
+        "type": "function",
+        "async": true,
+        "description": "Open (or focus) the Message Filters dialog, showing the account's filter list.",
+        "parameters": [
+          { "name": "accountId", "type": "string", "optional": true }
+        ]
+      }
+    ]
+  }
+]

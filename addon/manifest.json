@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Archive This",
+  "description": "__MSG_extensionDescription__",
+  "version": "2.0.0",
+  "author": "Adam Roach",
+  "homepage_url": "https://addons.thunderbird.net/thunderbird/addon/archive-this/",
+  "default_locale": "en_US",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "archive-this@roach.at",
+      "strict_min_version": "147.0"
+    }
+  },
+  "icons": {
+    "54": "icon.png"
+  },
+  "background": {
+    "scripts": ["background/main.js"],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "ui/options/options.html",
+    "open_in_tab": false
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesMove",
+    "menus",
+    "storage",
+    "compose"
+  ],
+  "optional_permissions": [
+    "management"
+  ],
+  "experiment_apis": {
+    "messageFilters": {
+      "schema": "experiments/messageFilters/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["messageFilters"]],
+        "script": "experiments/messageFilters/parent.js"
+      }
+    },
+    "extendedCommands": {
+      "schema": "experiments/extendedCommands/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["extendedCommands"]],
+        "script": "experiments/extendedCommands/parent.js",
+        "events": ["startup"]
+      }
+    },
+    "appShortcuts": {
+      "schema": "experiments/appShortcuts/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["appShortcuts"]],
+        "script": "experiments/appShortcuts/parent.js"
+      }
+    },
+    "archiveThisLegacy": {
+      "schema": "experiments/archiveThisLegacy/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["archiveThisLegacy"]],
+        "script": "experiments/archiveThisLegacy/parent.js"
+      }
+    }
+  }
+}

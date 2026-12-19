@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="optionsTitle"></title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <link rel="stylesheet" href="../shared/folder-picker.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <section id="migration" class="banner" role="status" hidden>
+    <p id="migration-summary"></p>
+    <div id="migration-skipped" hidden>
+      <p data-i18n="migrationNotImported"></p>
+      <ul id="migration-skipped-list"></ul>
+    </div>
+    <div class="buttons"><button type="button" id="migration-ok" data-i18n="ok"></button></div>
+  </section>
+
+  <section aria-labelledby="keys-heading">
+    <h2 id="keys-heading" data-i18n="keysHeading"></h2>
+    <ul id="bindings"></ul>
+    <button type="button" id="add-binding" data-i18n="add"></button>
+  </section>
+
+  <section aria-labelledby="filters-heading">
+    <h2 id="filters-heading" data-i18n="filtersHeading"></h2>
+    <p data-i18n="filtersPerAccountNote"></p>
+    <div id="filter-buttons"></div>
+  </section>
+
+  <footer>
+    <label><input type="checkbox" id="debug"> <span data-i18n="enableDebugLogging"></span></label>
+    <button type="button" id="bug-report" data-i18n="fileBugReport" data-i18n-title="fileBugReportDesc"></button>
+    <details id="credits">
+      <summary data-i18n="credits"></summary>
+      <dl>
+        <dt>Archive This</dt><dd>© 2009–2026 Adam Roach</dd>
+        <dt lang="zh-TW">中文 (繁體)</dt><dd>Akong Wu (吳汝剛)</dd>
+        <dt lang="de">Deutsch</dt><dd>Sven Buijssen</dd>
+        <dt lang="es">Español</dt><dd>Juan Moreno Oto</dd>
+        <dt lang="fr">Français</dt><dd>Christophe Mège</dd>
+        <dt lang="nl">Nederlands</dt><dd>Bas Gosselink</dd>
+        <dt lang="ja">日本語</dt><dd>Ichiro Kaneko (一郎金子)</dd>
+        <dt lang="pl">Polski</dt><dd>Krzysztof Kozłowski, Mateusz Jasiak</dd>
+        <dt lang="ru">Русский</dt><dd>Andrei Latyshau (Андрей Латышев), Anton Burkun (Антон Буркун)</dd>
+        <dt lang="sv">Svenska</dt><dd>Mikael Hiort af Ornäs</dd>
+      </dl>
+    </details>
+  </footer>
+
+  <dialog id="folder-dialog">
+    <div id="folder-dialog-picker"></div>
+    <div class="buttons">
+      <button type="button" id="folder-dialog-cancel" data-i18n="cancel"></button>
+      <button type="button" id="folder-dialog-ok" class="primary" data-i18n="ok"></button>
+    </div>
+  </dialog>
+
+  <template id="binding-row">
+    <li class="binding">
+      <div class="row">
+        <button type="button" class="record" data-i18n-title="recordShortcut"></button>
+        <span class="modifiers"></span>
+        <select class="key"></select>
+        <select class="action"></select>
+        <button type="button" class="target"></button>
+        <button type="button" class="remove" data-i18n="remove"></button>
+      </div>
+      <p class="problem" hidden></p>
+    </li>
+  </template>
+</body>
+</html>

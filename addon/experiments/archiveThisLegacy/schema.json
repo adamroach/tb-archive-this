@@ -1,0 +1,56 @@
+[
+  {
+    "namespace": "archiveThisLegacy",
+    "description": "Archive This specific (not proposed upstream): read the settings of Archive This 1.x (XUL add-on) and write migrated rules into Thunderbird's message filters.",
+    "types": [
+      {
+        "id": "LegacyFolder",
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "accountId": { "type": "string" },
+          "path": { "type": "string" },
+          "name": { "type": "string" }
+        }
+      },
+      {
+        "id": "FilterDefinition",
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "folderId": { "type": "string", "description": "Destination folder; the filter goes into this folder's account." },
+          "matchAll": { "type": "boolean" },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": { "type": "string" },
+                "operator": { "type": "string", "enum": ["contains", "is", "beginsWith"] },
+                "value": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "read",
+        "type": "function",
+        "async": true,
+        "description": "Returns {prefs: {filters, presets, keys, debug}, stringmap: [...], folders: {legacyUri: LegacyFolder|null}}. prefs values are null when never set.",
+        "parameters": []
+      },
+      {
+        "name": "createFilters",
+        "type": "function",
+        "async": true,
+        "description": "Appends Manual-trigger move filters to the filter list of each destination folder's account. Skips definitions identical to an existing filter. Returns one {status: 'created'|'duplicate'|'error', error?} per definition.",
+        "parameters": [
+          { "name": "definitions", "type": "array", "items": { "$ref": "FilterDefinition" } }
+        ]
+      }
+    ]
+  }
+]

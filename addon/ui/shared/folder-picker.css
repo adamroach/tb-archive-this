@@ -1,0 +1,74 @@
+.folder-picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 6px;
+}
+.fp-bar {
+  display: flex;
+  gap: 6px;
+}
+.fp-search {
+  flex: 1;
+}
+.fp-browse[aria-pressed="true"] {
+  font-weight: bold;
+}
+.fp-list,
+.fp-tree {
+  flex: 1;
+  min-height: 8em;
+  margin: 0;
+  padding: 2px 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
+  border-radius: 4px;
+  background: Field;
+  color: FieldText;
+}
+.fp-list li,
+.fp-tree .fp-row {
+  display: block;
+  padding: 2px 8px;
+  white-space: nowrap;
+  cursor: default;
+}
+.fp-tree ul {
+  list-style: none;
+  padding-inline-start: 16px;
+  margin: 0;
+}
+.fp-tree [aria-expanded] > .fp-row::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  margin-inline-start: -1em;
+}
+.fp-tree [aria-expanded="true"] > .fp-row::before {
+  content: "▾";
+}
+.fp-tree [aria-expanded="false"] > ul {
+  display: none;
+}
+.fp-tree li {
+  padding-inline-start: 1em;
+}
+.fp-tree li:not([data-id]) > .fp-row {
+  color: color-mix(in srgb, FieldText 60%, transparent);
+}
+.fp-tree li[aria-level="1"]:not([data-id]) > .fp-row {
+  font-weight: bold;
+  color: FieldText;
+}
+.fp-list li.active,
+.fp-tree li.active > .fp-row {
+  background: SelectedItem;
+  color: SelectedItemText;
+}
+.fp-list mark {
+  background: none;
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "namespace": "appShortcuts",
+    "description": "Read-only access to Thunderbird's own keyboard shortcuts, to detect conflicts before assigning extension shortcuts.",
+    "types": [
+      {
+        "id": "WindowType",
+        "type": "string",
+        "enum": [
+          "normal",
+          "messageDisplay",
+          "messageCompose"
+        ],
+        "description": "Same values as windows.WindowType: 3-pane window, standalone message window, compose window."
+      },
+      {
+        "id": "ShortcutSource",
+        "type": "string",
+        "enum": [
+          "application",
+          "extension"
+        ]
+      },
+      {
+        "id": "HandlerKind",
+        "type": "string",
+        "enum": [
+          "keyset",
+          "script",
+          "system"
+        ],
+        "description": "keyset: a XUL <key> element. script: handled by Thunderbird JavaScript (e.g. the Spaces shortcuts). system: hard-coded toolkit handling (e.g. Ctrl+Tab)."
+      },
+      {
+        "id": "ShortcutInfo",
+        "type": "object",
+        "properties": {
+          "shortcut": {
+            "type": "string",
+            "description": "Canonical form: modifiers in the order Ctrl, MacCtrl, Alt, Shift, Meta, then the key, using commands/extendedCommands key names (e.g. 'Ctrl+Shift+G', 'A', 'Delete')."
+          },
+          "anyShift": {
+            "type": "boolean",
+            "description": "True if the binding ignores the Shift state (XUL modifiers 'shift any' or 'any')."
+          },
+          "label": {
+            "type": "string",
+            "optional": true,
+            "description": "Localized, human-readable name of the action, e.g. 'Move to folder again'."
+          },
+          "id": {
+            "type": "string",
+            "optional": true,
+            "description": "Internal identifier (key element id, ShortcutsManager id or command id). Not stable across versions; for diagnostics only."
+          },
+          "source": {
+            "$ref": "ShortcutSource"
+          },
+          "handler": {
+            "$ref": "HandlerKind"
+          },
+          "windowTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "WindowType"
+            }
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "True if the binding currently exists but is disabled."
+          },
+          "extensionId": {
+            "type": "string",
+            "optional": true,
+            "description": "For source 'extension': the other extension's id. Only present if the caller has the 'management' permission."
+          },
+          "commandName": {
+            "type": "string",
+            "optional": true,
+            "description": "For source 'extension': the command name. Only present if the caller has the 'management' permission."
+          }
+        }
+      },
+      {
+        "id": "Filter",
+        "type": "object",
+        "properties": {
+          "windowTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "WindowType"
+            },
+            "optional": true,
+            "description": "Defaults to all supported window types."
+          },
+          "includeExtensions": {
+            "type": "boolean",
+            "optional": true,
+            "default": false,
+            "description": "Also report shortcuts registered by other extensions (commands API and extendedCommands experiment). The caller's own commands are never reported."
+          }
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "getAll",
+        "type": "function",
+        "async": true,
+        "description": "Returns the shortcuts known to Thunderbird for the given window types.",
+        "parameters": [
+          {
+            "name": "filter",
+            "$ref": "Filter",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "lookup",
+        "type": "function",
+        "async": true,
+        "description": "Returns every known binding that a key press of the given shortcut would trigger (empty array if the combination is free). Accepts both the commands grammar and the extendedCommands grammar.",
+        "parameters": [
+          {
+            "name": "shortcut",
+            "type": "string"
+          },
+          {
+            "name": "filter",
+            "$ref": "Filter",
+            "optional": true
+          }
+        ]
+      }
+    ]
+  }
+]

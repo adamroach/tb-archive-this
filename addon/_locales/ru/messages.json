@@ -1,0 +1,219 @@
+{
+  "menuRoot": {
+    "message": "Архивировать",
+    "description": "Context menu submenu label (the add-on name)"
+  },
+  "runFilters": {
+    "message": "Выполнить фильтры",
+    "description": "Action: run the account's manual message filters on the selected messages"
+  },
+  "createFilterFromMessage": {
+    "message": "Создать фильтр из сообщения",
+    "description": "Menu item: open the filter editor prefilled from the selected message"
+  },
+  "moveToFolderMenu": {
+    "message": "Переместить в папку...",
+    "description": "Menu item: open the folder picker to move messages"
+  },
+  "copyToFolderMenu": {
+    "message": "Копировать в папку...",
+    "description": "Menu item: open the folder picker to copy messages"
+  },
+  "goToFolderMenu": {
+    "message": "Перейти к папке...",
+    "description": "Menu item: open the folder picker to display a folder"
+  },
+  "openPreferences": {
+    "message": "Открыть настройки",
+    "description": "Menu item: open the options page"
+  },
+  "pickerSubject": {
+    "message": "Тема",
+    "description": "Folder picker: label for the selected message's subject"
+  },
+  "pickerFrom": {
+    "message": "От",
+    "description": "Folder picker: label for the selected message's sender"
+  },
+  "pickerTo": {
+    "message": "Адресат",
+    "description": "Folder picker: label for the selected message's recipients"
+  },
+  "pickerAccount": {
+    "message": "Учетная запись",
+    "description": "Folder picker: label for the selected message's account"
+  },
+  "optionsTitle": {
+    "message": "Archive This Preferences",
+    "description": "Options page title"
+  },
+  "filtersHeading": {
+    "message": "Фильтры",
+    "description": "Options page section heading"
+  },
+  "keysHeading": {
+    "message": "Горячие клавиши",
+    "description": "Options page section heading (key bindings)"
+  },
+  "add": {
+    "message": "Добавить",
+    "description": "Button: add a key binding"
+  },
+  "remove": {
+    "message": "Удалить",
+    "description": "Button: remove a key binding"
+  },
+  "actionMoveMessage": {
+    "message": "Перемещение сообщения",
+    "description": "Binding action: open the folder picker to move messages"
+  },
+  "actionCopyMessage": {
+    "message": "Копирование сообщения",
+    "description": "Binding action: open the folder picker to copy messages"
+  },
+  "actionGoToFolder": {
+    "message": "Переход к папке",
+    "description": "Binding action: open the folder picker to display a folder"
+  },
+  "actionMoveToFolder": {
+    "message": "Переместить в папку",
+    "description": "Binding action: move messages to a fixed folder"
+  },
+  "enableDebugLogging": {
+    "message": "Включить отладку и логирование",
+    "description": "Checkbox"
+  },
+  "fileBugReport": {
+    "message": "Отправить отчет об ошибке",
+    "description": "Button"
+  },
+  "fileBugReportDesc": {
+    "message": "Отправить разработчикам сообщение об ошибке по электронной почте",
+    "description": "Tooltip of the bug report button"
+  },
+  "credits": {
+    "message": "Кредиты",
+    "description": "Button: show translator credits"
+  },
+  "ok": {
+    "message": "OK",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Отмена",
+    "description": "Button"
+  },
+  "prettyFolderName": {
+    "message": "\"$1\" в $2",
+    "description": "$1 = folder path, $2 = account name"
+  },
+  "moveToNamed": {
+    "message": "Переместить в $1",
+    "description": "Menu item; $1 = folder name"
+  },
+  "moveTitle": {
+    "message": "Переместить сообщение",
+    "description": "Folder picker window title"
+  },
+  "moveTo": {
+    "message": "Переместить в",
+    "description": "Folder picker button"
+  },
+  "copyTitle": {
+    "message": "Скопировать сообщение",
+    "description": "Folder picker window title"
+  },
+  "copyTo": {
+    "message": "Скопировать в",
+    "description": "Folder picker button"
+  },
+  "goToTitle": {
+    "message": "Перейти к папке",
+    "description": "Folder picker window title"
+  },
+  "goTo": {
+    "message": "Перейти к",
+    "description": "Folder picker button"
+  },
+  "several": {
+    "message": "несколько",
+    "description": "Folder picker: shown instead of a value when several messages are selected"
+  },
+  "invalidFolder": {
+    "message": "НЕПРАВИЛЬНАЯ ПАПКА",
+    "description": "Shown for a folder that no longer exists"
+  },
+  "filterNameIs": {
+    "message": "Если $1 является $2, переместить в папку $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameContains": {
+    "message": "Если $1 содержит $2, переместить в папку $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "filterNameBeginsWith": {
+    "message": "Если $1 начинается с $2, переместить в папку $3",
+    "description": "Name of an imported filter; $1 = header, $2 = value, $3 = folder"
+  },
+  "conflict": {
+    "message": "Conflict: $1",
+    "description": "Shown next to a shortcut that is already used; $1 = what uses it"
+  },
+  "bugInstructions": {
+    "message": "Пожалуйста, введите подробную информацию о проблеме, с которой вы столкнулись, а также шаги для воспроизведения ошибки:",
+    "description": "Bug report e-mail body"
+  },
+  "bugConfiguration": {
+    "message": "Далее следует информация о вашей конфигурации дополнения \"Archive This\". Вы можете проанализировать ее, чтобы убедиться, что здесь не содержится конфиденциальной информации, которую вы бы не хотели отсылать в тех-поддержку. Если вы удаляете или изменяете любую информацию ниже, то, пожалуйста, укажите, где и какие данные были удалены или изменены.",
+    "description": "Bug report e-mail body"
+  },
+  "bugEnvironment": {
+    "message": "Ниже приводится информация о вашей системе, которая будет полезна при устранении неполадок вашей проблемы. Пожалуйста, не изменяйте и не удаляйте эту информацию.",
+    "description": "Bug report e-mail body"
+  },
+  "extensionDescription": {
+    "message": "Перемещает выбранные сообщения в подходящую папку архива",
+    "description": "Add-on description shown in the Add-ons Manager",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordShortcut": {
+    "message": "Записать",
+    "description": "Button next to a key binding: capture the next key combination pressed",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "recordingShortcut": {
+    "message": "Нажмите сочетание клавиш…",
+    "description": "Shown while waiting for the user to press a key combination",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "browseFolders": {
+    "message": "Обзор…",
+    "description": "Folder picker button: switch from the search list to the full folder tree",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "openMessageFilters": {
+    "message": "Фильтры сообщений: $1",
+    "description": "Button opening Thunderbird's Message Filters dialog; $1 = account name",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filtersPerAccountNote": {
+    "message": "Фильтры выполняются в учётной записи, в которой находится сообщение. Чтобы использовать фильтр в нескольких учётных записях, создайте такой же фильтр в каждой из них.",
+    "description": "Explanation under the Filters heading",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationSummary": {
+    "message": "Импортировано из Archive This $1: фильтров — $2, сочетаний клавиш — $3.",
+    "description": "Banner after upgrading; $1 = old version, $2 = number of filters, $3 = number of key bindings",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "migrationNotImported": {
+    "message": "Не импортировано:",
+    "description": "Banner after upgrading: heading of the list of settings that could not be imported",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "specialFolderTarget": {
+    "message": "$1 (учётной записи сообщения)",
+    "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  }
+}
