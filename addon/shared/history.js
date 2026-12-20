@@ -9,6 +9,11 @@
 export const MAX_PER_FRAGMENT = 5;
 export const MAX_FRAGMENTS = 1000;
 
+/** Whether a folder id is the given folder's or one of its subfolders'. Ids look like "account1://Parent/Child". */
+export function isInFolder(id, parentId) {
+  return id == parentId || id.startsWith(`${parentId}/`);
+}
+
 export class FolderHistory {
   /** @param {object} data {fragment: [{folder, time}]} as stored */
   constructor(data = {}) {
@@ -78,22 +83,24 @@ export class FolderHistory {
     }
   }
 
+  /** A folder has a new id, and so have its subfolders. */
   replaceFolder(oldId, newId) {
-    for (const [f, entries] of this.map) {
+    for (const [fragment, entries] of this.map) {
       this.map.set(
-        f,
-        entries.map(e => (e.folder == oldId ? { ...e, folder: newId } : e))
+        fragment,
+        entries.map(e => (isInFolder(e.folder, oldId) ? { ...e, folder: newId + e.folder.slice(oldId.length) } : e))
       );
     }
   }
 
+  /** Forgets a folder and its subfolders. */
   removeFolder(id) {
-    for (const [f, entries] of this.map) {
-      const kept = entries.filter(e => e.folder != id);
+    for (const [fragment, entries] of this.map) {
+      const kept = entries.filter(e => !isInFolder(e.folder, id));
       if (kept.length) {
-        this.map.set(f, kept);
+        this.map.set(fragment, kept);
       } else {
-        this.map.delete(f);
+        this.map.delete(fragment);
       }
     }
   }

@@ -103,11 +103,18 @@ for (const [path, name] of arguments[1]) {
 ROOT_URI = "mailbox://nobody@Local%20Folders"
 set_bindings(move_to("p", "Alt+Shift+1", "/Archive"), move_to("d", "Alt+Shift+2", "/Doomed"))
 wait_for(lambda: commands(m) == ["d", "p"], what="folder bindings")
-bg(m, """await browser.storage.local.set({history: {}}); return 1;""")
 m.js(RENAME, [ROOT_URI, [["Archive", "Archive2"], ["Doomed", "Doomed2"]]])
 wait_for(lambda: {k: b["target"]["folder"]["path"] for k, b in get_bindings().items()} == {"p": "/Archive2", "d": "/Doomed2"},
          what="both renames followed")
 check(True, "two renames in a row are both followed")
+set_bindings(move_to("c", "Alt+Shift+1", "/Parent/Child"))
+wait_for(lambda: commands(m) == ["c"], what="subfolder binding")
+m.js(RENAME, [ROOT_URI, [["Parent", "Parent2"]]])
+wait_for(lambda: get_bindings()["c"]["target"] == folder_target("/Parent2/Child"), what="parent rename followed")
+select(["three"])
+press(m, "Alt+Shift+1")
+wait_for(lambda: subjects("account1://Parent2/Child") == ["three"], what="move to the subfolder")
+check(True, "renaming a folder keeps the bindings of its subfolders")
 
 m.quit()
 sys.exit(1 if check.failed else 0)

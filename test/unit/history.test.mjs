@@ -61,3 +61,12 @@ test("fromLegacy", () => {
   );
   assert.deepEqual(h.toJSON(), { fo: [{ folder: "a1://Lists/foo", time: 6 }, { folder: "a1://Junk", time: 5 }] });
 });
+
+test("replacing and removing a folder includes its subfolders", () => {
+  const h = new FolderHistory({ a: [{ folder: "account1://P/C", time: 1 }], b: [{ folder: "account1://P2", time: 2 }] });
+  h.replaceFolder("account1://P", "account1://New");
+  assert.deepEqual(h.rank("a"), ["account1://New/C"]);
+  assert.deepEqual(h.rank("b"), ["account1://P2"]);
+  h.removeFolder("account1://New");
+  assert.deepEqual(Object.keys(h.toJSON()), ["b"]);
+});

@@ -8,7 +8,7 @@ import { registerShortcuts } from "./bindings.js";
 import { Menus } from "./menus.js";
 import { migrate } from "./migration.js";
 import { log } from "./log.js";
-import { FolderHistory } from "../shared/history.js";
+import { FolderHistory, isInFolder } from "../shared/history.js";
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
 
@@ -184,17 +184,22 @@ class App {
     return this.#folderQueue(() => this.#removeFolder(folder));
   }
 
-  /** A folder moved or was renamed: follow it in bindings and history. */
+  /** A folder moved or was renamed: follow it and its subfolders, which get no events, in bindings and history. */
   async #replaceFolder(oldFolder, newFolder) {
     this.folders.invalidate();
-    const ref = { id: newFolder.id, accountId: newFolder.accountId, path: newFolder.path };
     let changed = false;
     const bindings = this.settings.data.bindings.map(b => {
-      if (b.target?.folder?.id == oldFolder.id) {
-        changed = true;
-        return { ...b, target: { folder: ref } };
+      const folder = b.target?.folder;
+      if (!folder || !isInFolder(folder.id, oldFolder.id)) {
+        return b;
       }
-      return b;
+      changed = true;
+      const moved = {
+        id: newFolder.id + folder.id.slice(oldFolder.id.length),
+        accountId: newFolder.accountId,
+        path: newFolder.path + folder.path.slice(oldFolder.path.length),
+      };
+      return { ...b, target: { folder: moved } };
     });
     if (changed) {
       await this.settings.set({ bindings }); // storage.onChanged → refresh
