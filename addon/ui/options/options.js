@@ -13,7 +13,6 @@ let isMac = false;
 let os = "";
 const display = (shortcut, options) => displayShortcut(shortcut, { ...options, os });
 let bindings = [];
-let bindingErrors = {};
 
 const ACTIONS = [
   { value: "runFilters", label: "runFilters" },
@@ -102,9 +101,6 @@ async function chooseTarget(current) {
 // --- Conflicts -------------------------------------------------------------------------------------------------
 
 async function problemFor(binding) {
-  if (bindingErrors[binding.id]) {
-    return bindingErrors[binding.id];
-  }
   if (!binding.shortcut) {
     return "";
   }
@@ -312,7 +308,6 @@ async function init() {
   isMac = os == "mac";
   const stored = await browser.storage.local.get(["bindings", "debug"]);
   bindings = stored.bindings ?? [];
-  bindingErrors = (await browser.storage.session.get("bindingErrors")).bindingErrors ?? {};
 
   const debug = document.getElementById("debug");
   debug.checked = !!stored.debug;
@@ -324,10 +319,7 @@ async function init() {
   });
 
   browser.storage.onChanged.addListener(async (changes, area) => {
-    if (area == "session" && changes.bindingErrors) {
-      bindingErrors = changes.bindingErrors.newValue ?? {};
-      render();
-    } else if (area == "local" && changes.bindings && !recording) {
+    if (area == "local" && changes.bindings && !recording) {
       // Changed elsewhere (e.g. a folder rename followed by the background).
       if (JSON.stringify(changes.bindings.newValue) != JSON.stringify(bindings)) {
         bindings = changes.bindings.newValue ?? [];

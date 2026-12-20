@@ -81,7 +81,6 @@ const ShortcutKeys = (() => {
   };
 
   const KEY_PATTERN = /^([A-Z0-9]|F[1-9]|F1[0-9]|F2[0-4]|Comma|Period|Slash|Backslash|Semicolon|Quote|BracketLeft|BracketRight|Minus|Equal|Backquote|Space|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Up|Down|Left|Right|Tab|Escape)$/;
-  const NAVIGATION_KEYS = new Set(["Space", "Enter", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown"]);
 
   /** Parses "Ctrl+Shift+M" → {modifiers: Set<canonical>, key}. Throws on syntax errors. */
   function parse(shortcut) {
@@ -117,31 +116,9 @@ const ShortcutKeys = (() => {
     return [...MODIFIER_ORDER.filter(m => modifiers.has(m)), key].join("+");
   }
 
-  function canonical(shortcut) {
-    return format(parse(shortcut));
-  }
-
   /** True if the shortcut has no modifier other than Shift. */
   function isBareOrShiftOnly({ modifiers }) {
     return [...modifiers].every(m => m == "Shift");
-  }
-
-  /** Semantic checks beyond the schema pattern (spec: experiment-extended-shortcuts.md, Validation). */
-  function validate(shortcut, contexts) {
-    const parsed = parse(shortcut);
-    if (parsed.key == "Tab" || parsed.key == "Escape") {
-      throw new Error(`"${shortcut}": Tab and Escape cannot be used`);
-    }
-    if (isBareOrShiftOnly(parsed)) {
-      if (NAVIGATION_KEYS.has(parsed.key)) {
-        throw new Error(`"${shortcut}": navigation keys need a modifier other than Shift`);
-      }
-      const textual = (contexts ?? []).filter(c => ["messageCompose", "content", "chat"].includes(c));
-      if (textual.length) {
-        throw new Error(`"${shortcut}": shortcuts without a non-Shift modifier are not allowed in ${textual.join(", ")}`);
-      }
-    }
-    return parsed;
   }
 
   const XUL_MODIFIERS = { Ctrl: "accel", MacCtrl: "control", Alt: "alt", Shift: "shift", Meta: "meta" };
@@ -217,17 +194,21 @@ const ShortcutKeys = (() => {
     return { shortcut: format({ modifiers: set, key: name }), anyShift };
   }
 
-  return { isMac, parse, format, canonical, validate, toXul, fromXul, isBareOrShiftOnly, NAVIGATION_KEYS };
+  return { parse, format, toXul, fromXul, isBareOrShiftOnly };
 })();
 
-/** Hard-coded toolkit and widget handling (ShortcutUtils.getSystemActionForEvent + list/tree navigation). */
+/**
+ * Keys handled by toolkit and widget code (ShortcutUtils.getSystemActionForEvent, list and tree navigation), which
+ * no API lists.
+ */
+const NAVIGATION_KEYS = ["Space", "Enter", "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown"];
 const SYSTEM_SHORTCUTS = [
-  "Ctrl+Tab", "Ctrl+Shift+Tab", "Ctrl+PageUp", "Ctrl+PageDown", "Ctrl+Shift+PageUp", "Ctrl+Shift+PageDown",
+  ...NAVIGATION_KEYS,
+  ...NAVIGATION_KEYS.map(key => `Shift+${key}`),
+  "Ctrl+PageUp", "Ctrl+PageDown", "Ctrl+Shift+PageUp", "Ctrl+Shift+PageDown",
   ...(AppConstants.platform == "macosx"
     ? ["Ctrl+Alt+Left", "Ctrl+Alt+Right", "Ctrl+Shift+BracketLeft", "Ctrl+Shift+BracketRight"]
     : ["Ctrl+F4"]),
-  "Up", "Down", "Left", "Right", "Home", "End", "PageUp", "PageDown", "Space", "Enter",
-  "Shift+Up", "Shift+Down", "Shift+Home", "Shift+End", "Shift+PageUp", "Shift+PageDown", "Shift+Space",
 ];
 
 /** Localized label of the menu item or button a built-in <key> belongs to, or undefined. */
@@ -356,8 +337,8 @@ function isEditable(element) {
 }
 
 return class extends ExtensionCommon.ExtensionAPIPersistent {
-  /** name → {name, description, shortcut, contexts} */
-  commands = new Map();
+  /** [{name, shortcut}] as passed to setAll() */
+  commands = [];
   emitter = new ExtensionCommon.EventEmitter();
   windows = new Set();
 
@@ -409,23 +390,18 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
     }
   }
 
-  rebuildAll() {
-    for (const win of this.windows) {
-      this.buildKeyset(win);
-    }
-  }
-
   buildKeyset(win) {
     const doc = win.document;
     doc.getElementById(this.keysetId)?.remove();
     const keyset = doc.createXULElement("keyset");
     keyset.id = this.keysetId;
-    const builtIn = this.builtInShortcuts(doc);
-    for (const command of this.commands.values()) {
-      if (!command.shortcut || builtIn.has(command.shortcut)) {
-        // Built-in shortcuts always win (spec); a keydown key would otherwise preempt a keypress built-in.
+    // Thunderbird's own shortcuts always win, and the first of two commands with the same shortcut.
+    const taken = this.builtInShortcuts(doc);
+    for (const command of this.commands) {
+      if (taken.has(command.shortcut)) {
         continue;
       }
+      taken.add(command.shortcut);
       for (const attrs of ShortcutKeys.toXul(ShortcutKeys.parse(command.shortcut))) {
         const key = doc.createXULElement("key");
         key.setAttribute("modifiers", attrs.modifiers);
@@ -440,8 +416,7 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
         key.setAttribute("reserved", "false");
         key.setAttribute("oncommand", "//");
         key.dataset.command = command.name;
-        key.dataset.contexts = command.contexts.join(" ");
-        key.addEventListener("command", () => this.onKey(win, command.name));
+        key.addEventListener("command", () => this.onKey(win, command));
         keyset.appendChild(key);
       }
     }
@@ -451,7 +426,7 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
 
   /** Canonical shortcuts of Thunderbird's own enabled <key> elements in a document. */
   builtInShortcuts(doc) {
-    const result = new Set();
+    const result = new Set(SYSTEM_SHORTCUTS);
     for (const key of doc.querySelectorAll("keyset > key")) {
       if (key.parentElement.id.startsWith("ext-keyset-id") || key.hasAttribute("disabled")) {
         continue;
@@ -472,49 +447,17 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
   }
 
   updateDisabled(win) {
-    const type = activeTabType(win);
+    const active = ["mail", "messageDisplay"].includes(activeTabType(win));
     for (const key of win.document.getElementById(this.keysetId)?.children ?? []) {
-      key.toggleAttribute("disabled", !key.dataset.contexts.split(" ").includes(type));
+      key.toggleAttribute("disabled", !active);
     }
   }
 
-  onKey(win, name) {
-    // Defensive: editors normally consume printable keys before <key> handlers run.
-    const focused = Services.focus.focusedElement;
-    if (isEditable(focused) && ShortcutKeys.isBareOrShiftOnly(ShortcutKeys.parse(this.commands.get(name)?.shortcut ?? "A"))) {
-      return;
-    }
-    const command = this.commands.get(name);
-    if (!command || !command.contexts.includes(activeTabType(win))) {
+  onKey(win, { name, shortcut }) {
+    if (isEditable(Services.focus.focusedElement) && ShortcutKeys.isBareOrShiftOnly(ShortcutKeys.parse(shortcut))) {
       return;
     }
     this.emitter.emit("command", name);
-  }
-
-  validate(definitions) {
-    const merged = new Map(this.commands);
-    for (const def of definitions) {
-      merged.set(def.name, def);
-    }
-    const seen = new Map(); // canonical shortcut → [{name, contexts}]
-    for (const def of merged.values()) {
-      if (!def.shortcut) {
-        continue;
-      }
-      let canonical;
-      try {
-        ShortcutKeys.validate(def.shortcut, def.contexts);
-        canonical = ShortcutKeys.canonical(def.shortcut);
-      } catch (e) {
-        throw new ExtensionError(e.message);
-      }
-      for (const other of seen.get(canonical) ?? []) {
-        if (other.contexts.some(c => def.contexts.includes(c))) {
-          throw new ExtensionError(`"${def.shortcut}" is used by both "${other.name}" and "${def.name}"`);
-        }
-      }
-      seen.set(canonical, [...(seen.get(canonical) ?? []), def]);
-    }
   }
 
   PERSISTENT_EVENTS = {
@@ -536,30 +479,7 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
         },
       };
     },
-    onChanged({ fire }) {
-      const listener = async (event, changeInfo) => {
-        if (fire.wakeup) {
-          await fire.wakeup();
-        }
-        fire.async(changeInfo);
-      };
-      this.emitter.on("changed", listener);
-      return {
-        unregister: () => this.emitter.off("changed", listener),
-        convert(newFire) {
-          fire = newFire;
-        },
-      };
-    },
   };
-
-  canonical(shortcut) {
-    try {
-      return shortcut ? ShortcutKeys.canonical(shortcut) : "";
-    } catch (e) {
-      throw new ExtensionError(e.message);
-    }
-  }
 
   /**
    * Labels of whatever else a key press of the shortcut would trigger: Thunderbird's own shortcuts in open 3-pane and
@@ -606,51 +526,14 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
   }
 
   getAPI(context) {
-    const describe = c => ({ name: c.name, description: c.description, shortcut: c.shortcut, contexts: [...c.contexts] });
     return {
       extendedCommands: {
-        register: async definitions => {
-          const defs = definitions.map(d => ({
-            name: d.name,
-            description: d.description ?? undefined,
-            shortcut: this.canonical(d.shortcut),
-            contexts: [...d.contexts],
-          }));
-          this.validate(defs);
-          for (const def of defs) {
-            const old = this.commands.get(def.name);
-            this.commands.set(def.name, def);
-            if (old && old.shortcut != def.shortcut) {
-              this.emitter.emit("changed", { name: def.name, oldShortcut: old.shortcut, newShortcut: def.shortcut });
-            }
-          }
-          this.rebuildAll();
-        },
-        update: async detail => {
-          const old = this.commands.get(detail.name);
-          if (!old) {
-            throw new ExtensionError(`Unknown command "${detail.name}"`);
-          }
-          const def = {
-            ...old,
-            ...(detail.description != null && { description: detail.description }),
-            ...(detail.shortcut != null && { shortcut: this.canonical(detail.shortcut) }),
-            ...(detail.contexts != null && { contexts: [...detail.contexts] }),
-          };
-          this.validate([def]);
-          this.commands.set(def.name, def);
-          this.rebuildAll();
-          if (old.shortcut != def.shortcut) {
-            this.emitter.emit("changed", { name: def.name, oldShortcut: old.shortcut, newShortcut: def.shortcut });
+        setAll: async commands => {
+          this.commands = commands;
+          for (const win of this.windows) {
+            this.buildKeyset(win);
           }
         },
-        unregister: async names => {
-          for (const name of names ?? [...this.commands.keys()]) {
-            this.commands.delete(name);
-          }
-          this.rebuildAll();
-        },
-        getAll: async () => [...this.commands.values()].map(describe),
         lookup: async shortcut => {
           try {
             return await this.lookup(shortcut);
@@ -664,12 +547,6 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
           module: "extendedCommands",
           event: "onCommand",
           inputHandling: true,
-          extensionApi: this,
-        }).api(),
-        onChanged: new ExtensionCommon.EventManager({
-          context,
-          module: "extendedCommands",
-          event: "onChanged",
           extensionApi: this,
         }).api(),
       },

@@ -6,7 +6,7 @@ the report flags an unresolvable folder, and a second run does not duplicate fil
 Usage: test_migration.py [port]
 """
 import json, sys
-from lib import start, script, bg, wait_for, xpi, check, is_mac
+from lib import start, script, bg, commands, wait_for, xpi, check, is_mac
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 2843
 m, profile = start(PORT, "migration")
@@ -89,8 +89,7 @@ check(b[3]["target"]["folder"]["id"] == "account2://Work", "folder preset in sec
 check(data["debug"] is True, "debug pref carried over")
 check(set(data["history"]) == {"tb", "wo"}, "history migrated, deleted folder dropped")
 
-cmds = bg(m, "return await browser.extendedCommands.getAll();")
-check(sorted(c["shortcut"] for c in cmds) == sorted(x for x in EXPECTED if x),
+check(commands(m) == sorted(x["id"] for x in b if x["shortcut"]),
       "shortcuts registered")
 
 # Second run: clear the marker and run setup again → no duplicate filters.

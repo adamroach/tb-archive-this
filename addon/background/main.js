@@ -4,7 +4,7 @@
 import { Settings } from "./settings.js";
 import { FolderIndex } from "./folders.js";
 import { Actions } from "./actions.js";
-import { BindingManager } from "./bindings.js";
+import { registerShortcuts } from "./bindings.js";
 import { Menus } from "./menus.js";
 import { migrate } from "./migration.js";
 import { log } from "./log.js";
@@ -15,7 +15,6 @@ const t = (key, subs) => browser.i18n.getMessage(key, subs);
 class App {
   settings = new Settings();
   folders = new FolderIndex();
-  bindingManager = new BindingManager();
   menus = new Menus();
   #history = null;
   actions = new Actions({
@@ -86,7 +85,7 @@ class App {
     for (const b of bindings) {
       descriptions.set(b.id, await this.describe(b));
     }
-    await this.bindingManager.sync(bindings, b => descriptions.get(b.id));
+    await registerShortcuts(bindings, { isMac: this.isMac });
     await this.menus.build(bindings, async b => descriptions.get(b.id));
   }
 
@@ -103,7 +102,7 @@ class App {
   }
 
   async onCommand(name, tab) {
-    const binding = BindingManager.find(this.settings.data.bindings, name);
+    const binding = this.settings.data.bindings.find(b => b.id == name);
     if (binding) {
       await this.run(binding, tab, null, { fromKeyboard: true });
     }

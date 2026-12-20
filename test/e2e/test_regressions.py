@@ -55,16 +55,25 @@ def subjects(folder):
 
 # --- Disable and re-enable: shortcuts come back ---
 set_bindings(move_to("a", "Alt+Shift+A"))
-wait_for(lambda: commands(m) == ["b-a"], what="binding registered")
+wait_for(lambda: commands(m) == ["a"], what="binding registered")
 m.js("""const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
 const addon = await AddonManager.getAddonByID(arguments[0]);
 await addon.disable();
 await addon.enable();""", [ADDON_ID])
-wait_for(lambda: commands(m) == ["b-a"], what="shortcuts after disable and enable")
+wait_for(lambda: commands(m) == ["a"], what="shortcuts after disable and enable")
 select(["one"])
 press(m, "Alt+Shift+A")
 wait_for(lambda: subjects("account1://Archive") == ["one"], what="binding after disable and enable")
 check(True, "shortcuts work after disabling and enabling the add-on")
+
+# --- Swapping two shortcuts ---
+set_bindings(move_to("a", "Alt+Shift+1"), move_to("b", "Alt+Shift+2"))
+wait_for(lambda: commands(m) == ["a", "b"], what="two bindings")
+set_bindings(move_to("a", "Alt+Shift+2"), move_to("b", "Alt+Shift+2"))
+wait_for(lambda: commands(m) == ["a"], what="first of two duplicates")
+set_bindings(move_to("a", "Alt+Shift+2"), move_to("b", "Alt+Shift+1"))
+wait_for(lambda: commands(m) == ["a", "b"], what="swapped bindings")
+check(True, "two bindings can swap shortcuts")
 
 m.quit()
 sys.exit(1 if check.failed else 0)

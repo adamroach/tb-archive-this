@@ -3,7 +3,7 @@
 Usage: test_actions.py [port] [screenshot dir]
 """
 import json, os, sys, time
-from lib import start, script, bg, wait_for, xpi, check, window_shot, press as lib_press
+from lib import start, script, bg, commands, wait_for, xpi, check, window_shot, press as lib_press
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 2844
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None
@@ -102,7 +102,7 @@ bg(m, """const {bindings} = await browser.storage.local.get('bindings');
 bindings.push({id: 'archive', shortcut: 'Alt+Shift+A', action: 'moveTo',
                target: {folder: {id: 'account1://Archive', accountId: 'account1', path: '/Archive'}}});
 await browser.storage.local.set({bindings}); return 1;""")
-wait_for(lambda: any(c["name"] == "b-archive" for c in bg(m, "return await browser.extendedCommands.getAll();")),
+wait_for(lambda: "archive" in commands(m),
          what="binding registered")
 select(["unmatched"])
 time.sleep(0.5)
