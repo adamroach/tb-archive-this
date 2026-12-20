@@ -177,7 +177,13 @@ class App {
   #folderQueue = serialQueue();
 
   onFolderReplaced(oldFolder, newFolder) {
-    return this.#folderQueue(() => this.#replaceFolder(oldFolder, newFolder));
+    return this.#folderQueue(async () => {
+      // Deleting a folder moves it to the trash. Following it there would file mail into the trash.
+      const ancestors = await browser.folders.getParentFolders(newFolder.id);
+      return ancestors.some(f => f.specialUse.includes("trash"))
+        ? this.#removeFolder(oldFolder)
+        : this.#replaceFolder(oldFolder, newFolder);
+    });
   }
 
   onFolderDeleted(folder) {

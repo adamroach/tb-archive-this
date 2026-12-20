@@ -116,5 +116,15 @@ press(m, "Alt+Shift+1")
 wait_for(lambda: subjects("account1://Parent2/Child") == ["three"], what="move to the subfolder")
 check(True, "renaming a folder keeps the bindings of its subfolders")
 
+# --- A deleted folder isn't followed into the trash ---
+set_bindings(move_to("d", "Alt+Shift+1", "/Doomed2"), move_to("c", "Alt+Shift+2", "/Other/Child"))
+wait_for(lambda: commands(m) == ["c", "d"], what="binding to the folder to delete")
+m.js("""const root = MailServices.folderLookup.getFolderForURL(arguments[0]);
+const trash = root.getFolderWithFlags(Ci.nsMsgFolderFlags.Trash);
+MailServices.copy.copyFolder(root.getChildNamed("Doomed2"), trash, true, null, null);""", [ROOT_URI])
+wait_for(lambda: bg(m, "return (await browser.folders.query({path: '/Trash/Doomed2'})).length;"), what="folder in the trash")
+time.sleep(1)
+check(get_bindings()["d"]["target"] == folder_target("/Doomed2"), "a binding doesn't follow its folder into the trash")
+
 m.quit()
 sys.exit(1 if check.failed else 0)
