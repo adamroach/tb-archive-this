@@ -11,19 +11,17 @@ const folders = [
 ];
 
 test("substring match with highlight range, current account first", () => {
-  const { items, candidate } = matchFolders(folders, "DEV", { currentAccountId: "a2" });
+  const items = matchFolders(folders, "DEV", { currentAccountId: "a2" });
   assert.deepEqual(items.map(i => i.folder.id), ["2", "1"]);
   assert.deepEqual([items[0].start, items[0].end], [11, 14]);
-  assert.equal(candidate.id, "2");
 });
 
 test("history first; unified first in go mode; empty query → most recent", () => {
   const history = new FolderHistory();
   history.record("dev", "1", 1);
-  assert.deepEqual(matchFolders(folders, "de", { history, currentAccountId: "a2" }).items.map(i => i.folder.id), ["1", "2"]);
-  assert.deepEqual(matchFolders(folders, "inbox", { unifiedFirst: true, currentAccountId: "a2" }).items.map(i => i.folder.id), ["u", "3"]);
+  assert.deepEqual(matchFolders(folders, "de", { history, currentAccountId: "a2" }).map(i => i.folder.id), ["1", "2"]);
+  assert.deepEqual(matchFolders(folders, "inbox", { unifiedFirst: true, currentAccountId: "a2" }).map(i => i.folder.id), ["u", "3"]);
   const r = matchFolders(folders, "", { history, currentAccountId: "a2" });
-  assert.equal(r.items.length, 4);
-  assert.equal(r.candidate.id, "1");
-  assert.equal(matchFolders(folders, "zzz").candidate, null);
+  assert.deepEqual(r.map(i => i.folder.id), ["1", "3", "2", "u"]);
+  assert.deepEqual(matchFolders(folders, "zzz"), []);
 });

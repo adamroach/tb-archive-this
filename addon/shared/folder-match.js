@@ -8,7 +8,7 @@
  * @param {import("./history.js").FolderHistory} [options.history]
  * @param {string} [options.currentAccountId]
  * @param {boolean} [options.unifiedFirst]
- * @returns {{items: Array<{folder, start, end}>, candidate: object|null}}
+ * @returns {Array<{folder, start, end}>} best match first; start and end delimit the matching part of the label
  */
 export function matchFolders(folders, query, { history, currentAccountId, unifiedFirst = false } = {}) {
   const q = query.trim().toLowerCase();
@@ -19,22 +19,17 @@ export function matchFolders(folders, query, { history, currentAccountId, unifie
       items.push({ folder, start, end: start + q.length });
     }
   }
-  const ranked = history ? history.rank(q) : [];
+  // Without a query, the folder chosen last comes first.
+  const ranked = (q ? history?.rank(q) : [history?.mostRecent()]) ?? [];
   const rankOf = id => {
     const i = ranked.indexOf(id);
-    return i < 0 ? Infinity : i;
+    return i < 0 ? ranked.length : i;
   };
   const group = f => (unifiedFirst && f.isUnified ? 0 : f.accountId == currentAccountId ? 1 : 2);
-  items.sort(
+  return items.sort(
     (a, b) =>
       rankOf(a.folder.id) - rankOf(b.folder.id) ||
       group(a.folder) - group(b.folder) ||
       a.folder.label.localeCompare(b.folder.label)
   );
-  let candidate = items[0]?.folder ?? null;
-  if (!q && history) {
-    const recent = history.mostRecent();
-    candidate = items.find(i => i.folder.id == recent)?.folder ?? candidate;
-  }
-  return { items, candidate };
 }

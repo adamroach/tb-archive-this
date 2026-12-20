@@ -120,7 +120,7 @@ export class FolderPicker {
     this.list.hidden = false;
     this.treeEl.hidden = true;
     this.browse.setAttribute("aria-pressed", "false");
-    const { items, candidate } = matchFolders(this.options.folders, this.query, {
+    const items = matchFolders(this.options.folders, this.query, {
       history: this.history,
       currentAccountId: this.options.currentAccountId,
       unifiedFirst: this.options.unifiedFirst,
@@ -137,7 +137,7 @@ export class FolderPicker {
         );
       })
     );
-    this.setActive(candidate?.id ?? null);
+    this.setActive(items[0]?.folder.id ?? null);
   }
 
   // --- Tree ----------------------------------------------------------------------------------------------------
