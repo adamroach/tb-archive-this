@@ -28,6 +28,7 @@
     "messagesRead",
     "messagesMove",
     "menus",
+    "notifications",
     "storage",
     "compose"
   ],

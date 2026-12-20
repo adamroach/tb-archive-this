@@ -224,25 +224,40 @@ class App {
 
 let appPromise = null;
 const getApp = () => (appPromise ??= App.create());
+
+/** Wraps an event handler: passes it the App, and logs what goes wrong. */
 const handle = fn => async (...args) => {
   try {
     return await fn(await getApp(), ...args);
   } catch (e) {
     log.error(e);
-    throw e;
   }
 };
 
-browser.extendedCommands.onCommand.addListener(handle((app, name, tab) => app.onCommand(name, tab)));
-browser.menus.onClicked.addListener(handle((app, info, tab) => app.onMenu(info, tab)));
+/** Like handle(), for something the user asked for: also tells them that it failed. */
+const handleAction = fn =>
+  handle(async (...args) => {
+    try {
+      return await fn(...args);
+    } catch (e) {
+      await notify(e.message);
+      throw e;
+    }
+  });
+
+function notify(message) {
+  return browser.notifications.create({ type: "basic", title: "Archive This", message, iconUrl: "/icon.png" });
+}
+
+const onMessage = handleAction((app, msg) => app.onMessage(msg));
+
+browser.extendedCommands.onCommand.addListener(handleAction((app, name, tab) => app.onCommand(name, tab)));
+browser.menus.onClicked.addListener(handleAction((app, info, tab) => app.onMenu(info, tab)));
 // Nothing to do here, but without a listener Thunderbird wouldn't start the background until the first other event.
 browser.runtime.onStartup.addListener(() => {});
-browser.runtime.onMessage.addListener((msg, sender) => {
-  if (sender.id == browser.runtime.id && msg?.type) {
-    return handle((app, m) => app.onMessage(m))(msg);
-  }
-  return false;
-});
+browser.runtime.onMessage.addListener((msg, sender) =>
+  sender.id == browser.runtime.id && msg?.type ? onMessage(msg) : false
+);
 browser.storage.onChanged.addListener(
   handle((app, changes, area) => (area == "local" ? app.onStorageChanged(changes) : null))
 );

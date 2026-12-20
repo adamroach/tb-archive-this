@@ -188,5 +188,18 @@ check("Local Folders/Archive2" in labels and "Local Folders/Saved" not in labels
 m.js(PICKER_DOC + "doc.getElementById('cancel').click();")
 wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
 
+# --- Failures are shown ---
+def notifications():
+    return [n["message"] for n in bg(m, "return Object.values(await browser.notifications.getAll());")]
+
+
+bg(m, "for (const id of Object.keys(await browser.notifications.getAll())) await browser.notifications.clear(id); return 1;")
+set_bindings(move_to("gone", "Alt+Shift+4", "/Nowhere"))
+wait_for(lambda: commands(m) == ["gone"], what="binding to a missing folder")
+select(["five"])
+press(m, "Alt+Shift+4")
+wait_for(lambda: notifications() == ["INVALID FOLDER: /Nowhere"], what="notification")
+check("five" in subjects("account1://Inbox"), "a binding to a missing folder moves nothing and says so")
+
 m.quit()
 sys.exit(1 if check.failed else 0)

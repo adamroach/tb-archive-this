@@ -106,10 +106,11 @@ export class Actions {
   async transfer(tab, target, { copy = false, messages = null } = {}) {
     messages ??= await this.selection(tab);
     const groups = new Map();
+    let missing = false;
     for (const m of messages) {
       const dest = await this.destination(target, m.folder.accountId);
       if (!dest) {
-        log.warn("no destination for", target, "in", m.folder.accountId);
+        missing = true;
         continue;
       }
       if (dest == m.folder.id && !copy) {
@@ -123,6 +124,9 @@ export class Actions {
     for (const [dest, ids] of groups) {
       log.debug(copy ? "copy" : "move", ids, "→", dest);
       await (copy ? browser.messages.copy : browser.messages.move)(ids, dest, { isUserAction: true });
+    }
+    if (missing) {
+      throw new Error(`${t("invalidFolder")}: ${target?.special ?? target?.folder?.path ?? ""}`);
     }
   }
 
