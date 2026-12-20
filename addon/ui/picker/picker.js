@@ -18,10 +18,13 @@ async function close(folderId = null, query = "") {
     return;
   }
   done = true;
-  await browser.runtime.sendMessage(
-    folderId ? { type: "picker:choose", token, folderId, query } : { type: "picker:closed", token }
-  );
-  window.close();
+  try {
+    await browser.runtime.sendMessage(
+      folderId ? { type: "picker:choose", token, folderId, query } : { type: "picker:closed", token }
+    );
+  } finally {
+    window.close();
+  }
 }
 
 async function init() {
@@ -61,4 +64,7 @@ async function init() {
   picker.focus();
 }
 
-init();
+init().catch(e => {
+  console.error(e);
+  close();
+});

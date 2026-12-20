@@ -143,5 +143,28 @@ time.sleep(1.5)
 check(m.js(PICKERS) == 0, "no picker for a message opened from a file")
 bg(m, "const [tab] = await browser.tabs.query({active: true, currentWindow: true}); await browser.tabs.remove(tab.id); return 1;")
 
+# --- The picker closes even if the action fails ---
+def open_picker():
+    press(m, "Alt+Shift+3")
+    wait_for(lambda: m.js(PICKER_DOC + "return doc?.querySelectorAll('.fp-list li').length;"), what="picker window")
+
+
+def pick(text):
+    m.js(PICKER_DOC + """const input = doc.querySelector(".fp-search");
+input.value = arguments[0];
+input.dispatchEvent(new doc.defaultView.Event("input"));
+doc.getElementById("ok").click();""", [text])
+
+
+script(m, "seed-mail.js", {"folders": [], "messages": [msg(4, "D <d@example.org>", "four")]})
+select(["four"])
+open_picker()
+m.js("""const inbox = MailServices.folderLookup.getFolderForURL(arguments[0]).getChildNamed("Inbox");
+const hdr = [...inbox.msgDatabase.enumerateMessages()].find(h => h.mime2DecodedSubject == "four");
+inbox.deleteMessages([hdr], null, true, false, null, false);""", [ROOT_URI])
+pick("Archive2")
+wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
+check(True, "the picker closes when the move fails")
+
 m.quit()
 sys.exit(1 if check.failed else 0)
