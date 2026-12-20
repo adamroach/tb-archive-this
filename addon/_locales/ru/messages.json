@@ -103,10 +103,6 @@
     "message": "Отмена",
     "description": "Button"
   },
-  "prettyFolderName": {
-    "message": "\"$1\" в $2",
-    "description": "$1 = folder path, $2 = account name"
-  },
   "moveToNamed": {
     "message": "Переместить в $1",
     "description": "Menu item; $1 = folder name"

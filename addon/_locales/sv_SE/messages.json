@@ -103,10 +103,6 @@
     "message": "Avbryt",
     "description": "Button"
   },
-  "prettyFolderName": {
-    "message": "\"$1\" på $2",
-    "description": "$1 = folder path, $2 = account name"
-  },
   "moveToNamed": {
     "message": "Flytta till $1",
     "description": "Menu item; $1 = folder name"

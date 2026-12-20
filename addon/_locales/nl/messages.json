@@ -103,10 +103,6 @@
     "message": "Annuleren",
     "description": "Button"
   },
-  "prettyFolderName": {
-    "message": "\"$1\" op $2",
-    "description": "$1 = folder path, $2 = account name"
-  },
   "moveToNamed": {
     "message": "Verplaatsen naar $1",
     "description": "Menu item; $1 = folder name"

@@ -103,10 +103,6 @@
     "message": "取消",
     "description": "Button"
   },
-  "prettyFolderName": {
-    "message": "\"$1\" 在 $2",
-    "description": "$1 = folder path, $2 = account name"
-  },
   "moveToNamed": {
     "message": "移動到 $1",
     "description": "Menu item; $1 = folder name"

@@ -158,8 +158,6 @@ class App {
         return this.actions.pickerChoose(msg.token, msg.folderId, msg.query);
       case "picker:closed":
         return this.actions.pickerClosed(msg.token);
-      case "describe":
-        return this.describe(msg.binding);
     }
   }
 

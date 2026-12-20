@@ -48,7 +48,6 @@ const MAP = {
   "prefs_credits": ["credits", "Button: show translator credits"],
   "ok": ["ok", "Button"],
   "cancel": ["cancel", "Button"],
-  "prettyNameString": ["prettyFolderName", "$1 = folder path, $2 = account name"],
   "moveToFolderString": ["moveToNamed", "Menu item; $1 = folder name"],
   "moveTitleString": ["moveTitle", "Folder picker window title"],
   "moveToString": ["moveTo", "Folder picker button"],

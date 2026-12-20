@@ -103,10 +103,6 @@
     "message": "キャンセル",
     "description": "Button"
   },
-  "prettyFolderName": {
-    "message": "$2 の \"$1\"",
-    "description": "$1 = folder path, $2 = account name"
-  },
   "moveToNamed": {
     "message": "$1 に移動します",
     "description": "Menu item; $1 = folder name"

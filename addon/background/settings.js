@@ -1,5 +1,4 @@
-// Versioned storage.local settings.
-//   schemaVersion 1
+// The add-on's settings in storage.local:
 //   bindings  [{id, shortcut, action: "runFilters"|"moveTo"|"picker",
 //               target?: {folder: {id, accountId, path}} | {special: "inbox"|"trash"|"sent"|"drafts"|"templates"},
 //               mode?: "move"|"copy"|"go"}]   shortcut "" = menu only
@@ -7,8 +6,7 @@
 //   migration {from: "1.x"|null, at, report?, reportSeen?}   unset until migration/first-run setup has run
 //   history   FolderHistory JSON (kept under its own key: written on every pick)
 
-export const SCHEMA_VERSION = 1;
-const DEFAULTS = { schemaVersion: SCHEMA_VERSION, bindings: [], debug: false, migration: null };
+const DEFAULTS = { bindings: [], debug: false, migration: null };
 
 export class Settings {
   #data = null;
