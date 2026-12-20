@@ -1,0 +1,66 @@
+# Archive This
+
+A Thunderbird add-on for filing mail with the keyboard:
+
+- **Run your filters on demand.** One key runs your Thunderbird message filters on the selected messages. Messages that
+  match nothing stay selected. If a single message matches nothing, Thunderbird's filter editor opens, filled in from
+  that message.
+- **Pick folders by typing.** Press a key, type a few letters of a folder's name, and press Enter to move or copy the
+  messages, or to go to the folder. The picker learns which folders you choose.
+- **Bind any key to any folder.** Keys without modifiers work too, such as 9 for "move to Receipts".
+
+![Folder picker](submission/screenshots/macos/1-folder-picker.png)
+
+## Install
+Requires Thunderbird 153 to 162. The released version is on
+[addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/archive-this/).
+
+To build the add-on yourself you need Node.js 22.2 or later, and nothing else:
+
+```sh
+node tools/build.mjs        # writes dist/archive_this-<version>-tb.xpi
+```
+
+In Thunderbird, open **Add-ons and Themes**, choose **Install Add-on From File…** from the gear menu, and pick the
+`.xpi` file. Thunderbird will say that the add-on has full, unrestricted access. It says this about every add-on that
+includes an [Experiment API](https://developer.thunderbird.net/add-ons/mailextensions/experiments). This one needs
+them to run message filters, to support keys without modifiers, and to import settings from version 1.x.
+
+Upgrading from 1.x? Your settings are imported automatically. The [release notes](RELEASE-NOTES.md) say what works
+differently.
+
+## Use
+
+| Default key | Action |
+|---|---|
+| Ctrl+Alt+F | run the filters on the selected messages |
+| Ctrl+Alt+V | move them to a folder you pick |
+| Ctrl+Alt+C | copy them to a folder you pick |
+| Ctrl+Alt+G | go to a folder you pick |
+
+On macOS, use Command instead of Ctrl. If Thunderbird already uses one of these keys, the add-on chooses another. You
+can change the keys and add more in the add-on's options. The actions are also in the message list's context menu.
+
+Only filters with **Manually Run** ticked under "Apply filter when" (**Tools › Message Filters**) are run, and only
+those of the account that the message is in. All filter actions work except "Fetch Body from POP Server". Filters that
+reply to or forward messages send mail when you run them.
+
+## Privacy
+Archive This collects nothing and makes no network connections of its own. See the
+[privacy policy](submission/privacy-policy.txt).
+
+## Development
+- `addon/` is the add-on: plain JavaScript, with no build step other than zipping.
+  [submission/reviewer-notes.md](submission/reviewer-notes.md) says where to start reading, and why each Experiment is
+  needed.
+- `node --test 'test/unit/*.test.mjs'`: unit tests.
+- `python3 test/e2e/test_actions.py`, and the other `test_*.py` files there: end-to-end tests in a real Thunderbird
+  with a throwaway profile. They never touch your own. Set `TB` to the path of another Thunderbird.
+- [.context/](.context/CONTEXT.md) has notes on the design, and on testing with
+  [Marionette](.context/testing-with-marionette.md) and [on Linux](.context/testing-on-linux.md).
+
+Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, with local folders. The filter actions for POP
+accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts.
+
+## License
+[Mozilla Public License 2.0](LICENSE). Translators are credited on the options page.
