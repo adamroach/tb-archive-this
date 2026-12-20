@@ -90,31 +90,41 @@ const PICKER_MODES = { 10: "move", 11: "copy", 12: "go" };
 /**
  * @param {string|null} presetsPref - 9 folder URIs / "special:Name" joined by "|"
  * @param {string|null} keysPref - 13 "modifiers|key" pairs joined by "|"
+ * @param {object} options
+ * @param {boolean} options.isMac
+ * @param {() => string} options.newId
+ * @param {(action, mode) => string} options.labelFor - localized action name, for the list of skipped keys
  * @returns {{bindings: object[], skipped: Array<{text, reason}>}}
  */
-export function convertBindings(presetsPref, keysPref, folders, { isMac = false, newId } = {}) {
+export function convertBindings(presetsPref, keysPref, folders, { isMac, newId, labelFor }) {
   const presets = (presetsPref ?? "").split("|");
   const keys = (keysPref ?? "").split("|");
-  const shortcutFor = i => fromLegacy(keys[i * 2], keys[i * 2 + 1], { isMac });
   const bindings = [];
   const skipped = [];
-  let n = 0;
-  const id = () => (newId ? newId() : `legacy-${n++}`);
+  /** Shortcut of the i-th key pair; "" if there is none or, with an entry in skipped, if 2.x can't express it. */
+  const shortcutFor = (i, label) => {
+    const [modifiers, key] = [keys[i * 2], keys[i * 2 + 1]];
+    const shortcut = fromLegacy(modifiers, key, { isMac });
+    if (key && !shortcut) {
+      skipped.push({ text: `${label}: ${[modifiers, key].filter(Boolean).join(" ")}`, reason: "unsupportedKey" });
+    }
+    return shortcut;
+  };
 
-  const runFilters = shortcutFor(0);
+  const runFilters = shortcutFor(0, labelFor("runFilters"));
   if (runFilters) {
-    bindings.push({ id: id(), shortcut: runFilters, action: "runFilters" });
+    bindings.push({ id: newId(), shortcut: runFilters, action: "runFilters" });
   }
   for (let i = 1; i <= 9; i++) {
     const preset = presets[i - 1];
     if (!preset) {
       continue;
     }
-    const shortcut = shortcutFor(i);
     if (preset.startsWith("special:")) {
       const special = SPECIAL[preset.slice(8)];
       if (special) {
-        bindings.push({ id: id(), shortcut, action: "moveTo", target: { special } });
+        const shortcut = shortcutFor(i, preset.slice(8));
+        bindings.push({ id: newId(), shortcut, action: "moveTo", target: { special } });
       } else {
         skipped.push({ text: preset, reason: "invalid" });
       }
@@ -126,16 +136,16 @@ export function convertBindings(presetsPref, keysPref, folders, { isMac = false,
       continue;
     }
     bindings.push({
-      id: id(),
-      shortcut,
+      id: newId(),
+      shortcut: shortcutFor(i, folder.name),
       action: "moveTo",
       target: { folder: { id: folder.id, accountId: folder.accountId, path: folder.path } },
     });
   }
   for (const [i, mode] of Object.entries(PICKER_MODES)) {
-    const shortcut = shortcutFor(Number(i));
+    const shortcut = shortcutFor(Number(i), labelFor("picker", mode));
     if (shortcut) {
-      bindings.push({ id: id(), shortcut, action: "picker", mode });
+      bindings.push({ id: newId(), shortcut, action: "picker", mode });
     }
   }
   return { bindings, skipped };

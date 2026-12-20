@@ -46,6 +46,11 @@ test("rules → filter definitions", () => {
   assert.deepEqual(convertRules(null, folders, nameFor), { definitions: [], skipped: [] });
 });
 
+function options(isMac) {
+  let n = 0;
+  return { isMac, newId: () => `legacy-${n++}`, labelFor: (action, mode) => [action, mode].filter(Boolean).join(" ") };
+}
+
 test("presets + keys → bindings", () => {
   const presets = ["mailbox://nobody@Local%20Folders/Lists/foo", "special:Trash", "", "mailbox://nobody@Local%20Folders/Gone", "special:Bogus", "", "", "", ""].join("|");
   const keys = [
@@ -57,7 +62,7 @@ test("presets + keys → bindings", () => {
     "", "", // 11 copy unbound
     "alt", "VK_F9", // 12 go
   ].join("|");
-  const { bindings, skipped } = convertBindings(presets, keys, folders, { isMac: true });
+  const { bindings, skipped } = convertBindings(presets, keys, folders, options(true));
   assert.deepEqual(bindings, [
     { id: "legacy-0", shortcut: "MacCtrl+Alt+F", action: "runFilters" },
     { id: "legacy-1", shortcut: "MacCtrl+1", action: "moveTo", target: { folder: { id: "f1", accountId: "acc1", path: "/Lists/foo" } } },
@@ -66,7 +71,7 @@ test("presets + keys → bindings", () => {
     { id: "legacy-4", shortcut: "Alt+F9", action: "picker", mode: "go" },
   ]);
   assert.deepEqual(skipped.map(s => s.reason), ["invalidFolder", "invalid"]);
-  assert.deepEqual(convertBindings(null, null, {}), { bindings: [], skipped: [] });
+  assert.deepEqual(convertBindings(null, null, {}, options(false)), { bindings: [], skipped: [] });
 });
 
 test("address rules: Thunderbird compares name and address separately", () => {
@@ -83,4 +88,16 @@ test("address rules: Thunderbird compares name and address separately", () => {
   assert.equal(convert("To", 0, "A <a@example.net>, B <b@example.net>"), "invalid");
   assert.equal(convert("From", 1, "N <n@example.net>"), "N <n@example.net>");
   assert.equal(convert("Subject", 0, "a <b>"), "a <b>");
+});
+
+test("keys that can't be expressed are reported", () => {
+  const presets = ["mailbox://nobody@Local%20Folders/Lists/foo"].join("|");
+  const keys = ["alt", "§", "control shift", "é", ...Array(16).fill(""), "", "#"].join("|");
+  const { bindings, skipped } = convertBindings(presets, keys, folders, options(false));
+  assert.deepEqual(bindings.map(b => [b.action, b.shortcut]), [["moveTo", ""]]);
+  assert.deepEqual(skipped, [
+    { text: "runFilters: alt §", reason: "unsupportedKey" },
+    { text: "foo: control shift é", reason: "unsupportedKey" },
+    { text: "picker move: #", reason: "unsupportedKey" },
+  ]);
 });

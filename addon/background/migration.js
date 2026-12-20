@@ -8,6 +8,8 @@ import { log } from "./log.js";
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
 const NAME_KEYS = { is: "filterNameIs", contains: "filterNameContains", beginsWith: "filterNameBeginsWith" };
 
+const PICKER_NAMES = { move: "actionMoveMessage", copy: "actionCopyMessage", go: "actionGoToFolder" };
+
 /** First-run bindings: for each action, the first candidate shortcut Thunderbird doesn't use. */
 export const DEFAULT_CANDIDATES = [
   { action: "runFilters", candidates: ["Ctrl+Alt+F", "Ctrl+Alt+Shift+F", "Alt+Shift+F"] },
@@ -54,7 +56,11 @@ export async function migrate(settings, saveHistory, { isMac }) {
     t(NAME_KEYS[operator], [header, value, folderName])
   );
   const results = rules.definitions.length ? await browser.archiveThisLegacy.createFilters(rules.definitions) : [];
-  const bindings = convertBindings(prefs.presets, prefs.keys, folders, { isMac, newId: () => crypto.randomUUID() });
+  const bindings = convertBindings(prefs.presets, prefs.keys, folders, {
+    isMac,
+    newId: () => crypto.randomUUID(),
+    labelFor: (action, mode) => t(action == "picker" ? PICKER_NAMES[mode] : action),
+  });
   const history = convertHistory(stringmap, folders);
   await saveHistory(history);
 
