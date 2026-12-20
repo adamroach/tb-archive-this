@@ -1,6 +1,6 @@
 # Experiment proposal: `appShortcuts` — enumerate Thunderbird's built-in keyboard shortcuts and look up conflicts
 
-- **Status:** proposal (not implemented)
+- **Status:** upstream proposal. The add-on ships a smaller version: `extendedCommands.lookup()`
 - **Examined:** Thunderbird 148.0.1 (installed build `20260305172141`, sources read from its `omni.ja`), plus current `main` of
   [thunderbird/thunderbird-desktop](https://github.com/thunderbird/thunderbird-desktop) and
   [mozilla-firefox/firefox](https://github.com/mozilla-firefox/firefox) (December 2026). API docs: release 161 / ESR 153.

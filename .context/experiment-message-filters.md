@@ -1,6 +1,6 @@
 # Experiment proposal: `messageFilters`: run the user's filters on chosen messages, and hand filter creation to Thunderbird's UI
 
-- **Status:** proposal (not implemented)
+- **Status:** upstream proposal. The add-on ships a smaller version: `addon/experiments/messageFilters/`
 - **Examined:** Thunderbird 148.0.1 `omni.ja`, and `thunderbird-desktop` `main` (164.0a1, Dec 2026),
   `mailnews/search/`. API docs: release MV3 (TB 161).
 - **Verified by testing:** TB 148 on macOS, through Marionette with a throwaway profile. Details in

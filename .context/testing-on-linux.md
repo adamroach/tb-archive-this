@@ -1,13 +1,16 @@
 # Testing on Linux (Colima container)
 
-Verified 2026-12-07: Thunderbird 148.0.1 linux-x86_64 under Rosetta, on X11 (Xvfb + openbox) and native Wayland
-(headless sway, no XWayland). test_migration.py and test_actions.py pass on both.
+Verified 2026-12-19: Thunderbird 153.9.0esr and 162.0 linux-x86_64 under Rosetta, on X11 (Xvfb + openbox) and native
+Wayland (headless sway, no XWayland). test_migration.py and test_actions.py pass on both.
+- test_regressions.py passes on X11. On Wayland it is flaky: with the focus fix in `lib.press()`, 153 passed 4 of 4 runs
+  and 162 passed 2 of 4 (timeouts after a key press). Suspected, not confirmed: keyboard focus in headless sway.
+- test_filter_actions.py can't run here: its fake servers listen on the host's localhost.
 
 ## Setup (once)
 ```sh
 brew install colima docker
 colima start --vm-type vz --vz-rosetta --cpu 4 --memory 8 --disk 40   # `colima stop` when done
-docker build --platform linux/amd64 -t archive-this-tb:148 test/linux
+docker build --platform linux/amd64 -t archive-this-tb:162 test/linux
 ```
 Mozilla ships no linux-aarch64 Thunderbird release builds, hence amd64 under Rosetta.
 - After a reboot: `colima start` (it remembers the settings above); the image is kept.
@@ -35,7 +38,7 @@ E2E_LINUX=x11 python3 tools/screenshots.py 2855             # → submission/scr
   first for xdotool/wtype). `docker rm -f` it afterwards.
 
 ## Findings
-- Default bindings (Ctrl+Alt+F/V/C/G) are free in Thunderbird on Linux. appShortcuts can't see desktop-environment
+- Default bindings (Ctrl+Alt+F/V/C/G) are free in Thunderbird on Linux. `extendedCommands.lookup` can't see desktop-environment
   shortcuts (GNOME/KDE), so a desktop may still take a combination before Thunderbird sees it. Untested: needs a
   full desktop VM (Lima + GNOME).
 - Fixed: Meta was labeled "Win" on Linux; it now shows "Super" (`metaName(os)` in shared/shortcut.js).

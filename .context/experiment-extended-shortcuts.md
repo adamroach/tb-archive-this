@@ -1,6 +1,6 @@
 # Experiment proposal: `extendedCommands` — single-key, Shift-only and multi-modifier keyboard shortcuts for mail views
 
-- **Status:** proposal (not implemented)
+- **Status:** upstream proposal. The add-on ships a smaller version: `addon/experiments/extendedCommands/`
 - **Examined:** Thunderbird 148.0.1 (installed build `20260305172141`, sources read from its `omni.ja`), plus current `main` of
   [thunderbird/thunderbird-desktop](https://github.com/thunderbird/thunderbird-desktop) and
   [mozilla-firefox/firefox](https://github.com/mozilla-firefox/firefox) (December 2026). API docs: release 161 / ESR 153 (`commands.rst`).

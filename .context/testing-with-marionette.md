@@ -1,6 +1,6 @@
 # Testing / debugging against Thunderbird with Marionette
 
-Verified 2026-12-07 on Thunderbird 148.0.1 (macOS). Tools live in [marionette/](marionette/); they need
+Verified 2026-12-19 on Thunderbird 153.9.0esr and 162.0 (macOS). Tools live in [marionette/](marionette/); they need
 only `python3` (no pip packages) and `nc`.
 
 **Never use the user's real profile.** Always use a throwaway one (`start-tb.sh` creates it).
@@ -26,7 +26,8 @@ Each `mn.py` call opens a new connection and session; that's fine.
   profile, then launches
   `thunderbird -profile <dir> -no-remote -marionette -remote-allow-system-access`.
   - `-remote-allow-system-access` is **required** on current versions. Without it, switching to chrome context fails
-    with "System access is required".
+    with "System access is required". 153+ also needs `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` in the environment.
+  - `MOZ_CRASHREPORTER_DISABLE=1`: no crash dialogs on the user's screen.
   - Prefs it sets:
     - `marionette.port`
     - console to stdout (`devtools.console.stdout.chrome/content`, `browser.dom.window.dump.enabled`), so add-on
@@ -99,7 +100,8 @@ Platform-neutral: the same scripts run locally (macOS) or in the Linux container
 - `window-shot.js`: PNG of a specific window (popup or dialog) via `drawSnapshot`. `mn.py screenshot` only captures
   the current (main) window. `tools/compose-shot.js` composes several windows into one image (used by
   `tools/screenshots.py`).
-- Run: `E2E_DIR=<scratch> python3 test/e2e/test_migration.py 2843`, and `test_actions.py 2844 [shot dir]`.
+- Run: `E2E_DIR=<scratch> python3 test/e2e/test_migration.py 2843`, `test_actions.py 2844 [shot dir]`,
+  `test_regressions.py 2845` and `test_filter_actions.py 2846`.
   - Locally, on failure Thunderbird keeps running; quit it with `mn.py --port N quit`.
   - Containers are removed at exit unless `E2E_KEEP=1`.
 - With `extensions.webextensions.remote=false`, extension pages in about:addons (inline options) and in content
