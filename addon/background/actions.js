@@ -19,7 +19,8 @@ const FIELD_LABELS = { from: "From", to: "To", cc: "Cc", subject: "Subject" };
 
 /** Text for the user about a messageFilters.apply() result with an error. */
 function describeFailure({ error, failedFilter }) {
-  const reason = error == "missingFolder" ? t("invalidFolder") : error;
+  const reasons = { missingFolder: t("invalidFolder"), fetchBody: t("fetchBodyUnsupported") };
+  const reason = reasons[error] ?? error;
   return failedFilter ? t("filterFailed", [failedFilter, reason]) : reason;
 }
 

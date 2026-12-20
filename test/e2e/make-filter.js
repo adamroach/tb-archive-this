@@ -1,6 +1,6 @@
 // Chrome-context: appends a filter to a server's list. arguments[0] =
 //   {server: "Local Folders", name, type: 16, terms: [{header: "List-Id" | "from" | "subject", op: "contains", value}],
-//    target: folderURI}
+//    target: folderURI, actions: [{type: "Reply", value}]}   (target: short for a MoveToFolder action)
 const spec = arguments[0];
 const server = [...MailServices.accounts.allServers].find(s => s.prettyName == spec.server);
 const list = server.getFilterList(null);
@@ -30,10 +30,20 @@ for (const term of spec.terms) {
   t.booleanAnd = true;
   f.appendTerm(t);
 }
-const a = f.createAction();
-a.type = Ci.nsMsgFilterAction.MoveToFolder;
-a.targetFolderUri = spec.target;
-f.appendAction(a);
+for (const { type, value } of spec.actions ?? []) {
+  const action = f.createAction();
+  action.type = Ci.nsMsgFilterAction[type];
+  if (value) {
+    action.strValue = value;
+  }
+  f.appendAction(action);
+}
+if (spec.target) {
+  const a = f.createAction();
+  a.type = Ci.nsMsgFilterAction.MoveToFolder;
+  a.targetFolderUri = spec.target;
+  f.appendAction(a);
+}
 list.insertFilterAt(list.filterCount, f);
 list.saveToDefaultFile();
 return list.filterCount;

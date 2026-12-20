@@ -210,5 +210,9 @@
   "filterFailed": {
     "message": "Filter \"$1\": $2",
     "description": "Notification; $1 = filter name, $2 = what went wrong"
+  },
+  "fetchBodyUnsupported": {
+    "message": "\"Fetch Body from Server\" can't be run from here",
+    "description": "Notification: a filter action that can't be run on demand. Use Thunderbird's own name for the action."
   }
 }

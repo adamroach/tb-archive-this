@@ -49,6 +49,9 @@ const OPERATORS = {
   endsWith: Op.EndsWith,
 };
 
+/** Mark for markMsgsOnPop3Server(); a #define in nsIMsgLocalMailFolder.idl, so scripts can't see it. */
+const POP3_FORCE_DEL = 3;
+
 /** Actions after which Thunderbird evaluates no further filters for the message. */
 const TERMINAL_ACTIONS = new Set([Action.MoveToFolder, Action.Delete, Action.StopExecution]);
 
@@ -132,6 +135,15 @@ function copyMessages(srcFolder, msgHdrs, destFolder, isMove, msgWindow) {
       true /* allowUndo */
     );
   });
+}
+
+function replyWithTemplate(msgHdr, templateUri, server, msgWindow) {
+  const { compose } = MailServices;
+  if (compose.replyWithTemplate.length == 4) {
+    compose.replyWithTemplate(msgHdr, templateUri, msgWindow, server); // Thunderbird 153 ESR
+  } else {
+    compose.replyWithTemplate(msgHdr, templateUri, server);
+  }
 }
 
 /** Wraps API functions so internal errors reach the caller with their message instead of "unexpected error". */
@@ -248,11 +260,55 @@ return class extends ExtensionCommon.ExtensionAPI {
           case Action.Custom:
             action.customAction?.applyAction(msgHdrs, action.strValue, null, FilterType.Manual, msgWindow);
             break;
+          case Action.KillThread:
+          case Action.WatchThread:
+            for (const hdr of msgHdrs) {
+              const db = folder.msgDatabase;
+              const thread = db.getThreadContainingMsgHdr(hdr);
+              // The key only selects the message to notify about. thread.threadKey isn't always a message's key.
+              if (action.type == Action.KillThread) {
+                db.markThreadIgnored(thread, hdr.messageKey, true, null);
+              } else {
+                db.markThreadWatched(thread, hdr.messageKey, true, null);
+              }
+            }
+            break;
+          case Action.KillSubthread:
+            for (const hdr of msgHdrs) {
+              folder.msgDatabase.markKilled(hdr.messageKey, true, null);
+            }
+            break;
+          case Action.Reply:
+            for (const hdr of msgHdrs) {
+              replyWithTemplate(hdr, action.strValue, folder.server, msgWindow);
+            }
+            break;
+          case Action.Forward:
+            for (const hdr of msgHdrs) {
+              const { kForwardAsDefault } = Ci.nsIMsgComposeService;
+              MailServices.compose.forwardMessage(action.strValue, hdr, msgWindow, folder.server, kForwardAsDefault);
+            }
+            break;
+          case Action.DeleteFromPop3Server: {
+            folder.QueryInterface(Ci.nsIMsgLocalMailFolder).markMsgsOnPop3Server(msgHdrs, POP3_FORCE_DEL);
+            // Without the copy on the server, messages of which only the headers were downloaded are useless.
+            const partial = msgHdrs.filter(hdr => hdr.flags & Ci.nsMsgMessageFlags.Partial);
+            if (partial.length) {
+              folder.deleteMessages(partial, msgWindow, true, false, null, false);
+            }
+            break;
+          }
+          case Action.FetchBodyFromPop3Server:
+            // The download replaces the message, so the remaining actions would have to wait for the new one.
+            if (msgHdrs.some(hdr => hdr.flags & Ci.nsMsgMessageFlags.Partial)) {
+              throw new Error("fetchBody");
+            }
+            break;
+          case Action.LeaveOnPop3Server:
           case Action.StopExecution:
             break;
           default:
-            // Reply, Forward, thread kill/watch and POP3 actions are not meaningful for an on-demand run.
-            console.warn(`messageFilters: action type ${action.type} of "${filter.filterName}" not run`);
+            throw new Error(`Unknown filter action ${action.type}`);
         }
       }
       return { movedTo, deleted };

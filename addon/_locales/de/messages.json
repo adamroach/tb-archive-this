@@ -220,5 +220,10 @@
     "message": "Filter „$1“: $2",
     "description": "Notification; $1 = filter name, $2 = what went wrong",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "fetchBodyUnsupported": {
+    "message": "„Nachrichtentext vom Server abrufen“ kann hier nicht ausgeführt werden",
+    "description": "Notification: a filter action that can't be run on demand. Use Thunderbird's own name for the action.",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
   }
 }

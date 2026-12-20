@@ -148,5 +148,20 @@
       "sv_SE": "Filter ”$1”: $2",
       "zh_TW": "篩選器「$1」：$2"
     }
+  },
+  "fetchBodyUnsupported": {
+    "description": "Notification: a filter action that can't be run on demand. Use Thunderbird's own name for the action.",
+    "messages": {
+      "en_US": "\"Fetch Body from Server\" can't be run from here",
+      "de": "„Nachrichtentext vom Server abrufen“ kann hier nicht ausgeführt werden",
+      "fr": "« Récupérer le corps depuis le serveur » ne peut pas être exécuté ici",
+      "ja": "「サーバーから本文を取得する」はここでは実行できません",
+      "nl": "‘Berichttekst van server ophalen’ kan hier niet worden uitgevoerd",
+      "pl": "„Pobierz treść z serwera” nie może zostać tutaj wykonane",
+      "ru": "«Получить тело с сервера» нельзя выполнить отсюда",
+      "es_ES": "«Obtener cuerpo del servidor» no se puede ejecutar desde aquí",
+      "sv_SE": "”Hämta meddelandetext från servern” kan inte köras härifrån",
+      "zh_TW": "無法在此執行「從伺服器取得內文」"
+    }
   }
 }
