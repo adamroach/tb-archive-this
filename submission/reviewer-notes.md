@@ -43,10 +43,6 @@ profile. It never changes or deletes them.
 When the add-on is disabled, removed or updated, the Experiments remove the keysets and listeners, close filter editors
 they opened and invalidate the startup cache.
 
-**Why a maximum version.** The Experiments use internals that change: 153 already needed changes to code that worked in
-148. `messageFilters` can move and delete mail, so it should only run where it has been tested: 153 ESR to 162. We will
-raise the maximum after testing each new version.
-
 **Changes to Thunderbird's data.**
 - Importing 1.x settings adds one filter per rule to the account of its destination folder. They only run manually.
 - Filters on a header such as List-Id need it in `mailnews.customHeaders`, the filter editor's list of headers. The

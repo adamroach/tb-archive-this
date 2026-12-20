@@ -12,7 +12,7 @@ A Thunderbird add-on for filing mail with the keyboard:
 ![Folder picker](submission/screenshots/macos/1-folder-picker.png)
 
 ## Install
-Requires Thunderbird 153 to 162. The released version is on
+Requires Thunderbird 153 or later. The released version is on
 [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/archive-this/).
 
 To build the add-on yourself you need Node.js 22.2 or later, and nothing else:

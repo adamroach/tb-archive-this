@@ -1,8 +1,7 @@
 - Research: done (feature-inventory.md, builtin-filters.md, experiment-*.md).
 - Implementation:
   - Complete; fixes from the submission review are done. Build: `node tools/build.mjs` → `dist/archive_this-2.0.0-tb.xpi`.
-  - Supports 153–162 (`strict_max_version`). To raise it: run all tests on the new version and the ESR, then change the
-    manifest, RELEASE-NOTES.md and submission/reviewer-notes.md.
+  - Supports 153 and later. No `strict_max_version`, by decision of the author (2026-12-20).
   - Tests:
     - `node --test 'test/unit/*.test.mjs'`: pure modules.
     - `test/e2e/test_{migration,actions,regressions}.py`: locally (testing-with-marionette.md) or on Linux with
