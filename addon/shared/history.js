@@ -64,17 +64,11 @@ export class FolderHistory {
     }
     const entries = [...(this.map.get(f) ?? [])];
     const index = entries.findIndex(e => e.folder == folder);
-    if (index == 0) {
-      entries[0] = { folder, time: now };
-    } else if (index == 1 || (index < 0 && entries.length == 0)) {
-      entries.splice(index < 0 ? 0 : 1, index < 0 ? 0 : 1);
-      entries.unshift({ folder, time: now });
-    } else {
-      if (index > 1) {
-        entries.splice(index, 1);
-      }
-      entries.splice(1, 0, { folder, time: now });
+    if (index >= 0) {
+      entries.splice(index, 1);
     }
+    const isFirst = index == 0 || index == 1 || entries.length == 0;
+    entries.splice(isFirst ? 0 : 1, 0, { folder, time: now });
     entries.length = Math.min(entries.length, MAX_PER_FRAGMENT);
     this.map.delete(f);
     this.map.set(f, entries); // re-insert: Map order doubles as recency for pruning
@@ -110,26 +104,18 @@ export class FolderHistory {
    * Rows whose folder no longer exists are dropped.
    */
   static fromLegacy(rows, folders) {
-    const grouped = new Map();
-    for (const row of [...rows].sort((a, b) => a.timestamp - b.timestamp)) {
-      const folder = folders[row.folder];
-      if (!folder || !row.fragment) {
-        continue;
-      }
-      const f = row.fragment.toLowerCase();
-      if (!grouped.has(f)) {
-        grouped.set(f, []);
-      }
-      grouped.get(f).push({ folder: folder.id, time: row.timestamp, priority: row.priority });
-    }
+    const known = rows.filter(row => row.fragment && folders[row.folder]);
+    const oldestFirst = known.sort((a, b) => a.timestamp - b.timestamp); // see record(): Map order is recency
     const data = {};
-    for (const [f, entries] of grouped) {
-      const seen = new Set();
-      data[f] = entries
-        .sort((a, b) => a.priority - b.priority)
-        .filter(e => !seen.has(e.folder) && seen.add(e.folder))
-        .slice(0, MAX_PER_FRAGMENT)
-        .map(({ folder, time }) => ({ folder, time }));
+    for (const [fragment, group] of Map.groupBy(oldestFirst, row => row.fragment.toLowerCase())) {
+      const entries = new Map();
+      for (const row of group.sort((a, b) => a.priority - b.priority)) {
+        const folder = folders[row.folder].id;
+        if (!entries.has(folder)) {
+          entries.set(folder, { folder, time: row.timestamp });
+        }
+      }
+      data[fragment] = [...entries.values()].slice(0, MAX_PER_FRAGMENT);
     }
     return new FolderHistory(data);
   }

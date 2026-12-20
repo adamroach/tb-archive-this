@@ -118,7 +118,11 @@ export class FolderIndex {
     if (!ref) {
       return null;
     }
-    const c = await this.#get();
-    return c.flat.find(f => f.id == ref.id) ?? c.flat.find(f => f.accountId == ref.accountId && f.path == ref.path) ?? null;
+    const { flat } = await this.#get();
+    return (
+      flat.find(f => f.id == ref.id) ??
+      flat.find(f => f.accountId == ref.accountId && f.path == ref.path) ??
+      null
+    );
   }
 }

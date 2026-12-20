@@ -2,18 +2,10 @@
 // create a filter from a message.
 
 import { log } from "./log.js";
+import { allMessages } from "./message-list.js";
 import { suggestFilter } from "./rule-suggest.js";
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
-
-async function listAll(list) {
-  const messages = [...list.messages];
-  while (list.id) {
-    list = await browser.messages.continueList(list.id);
-    messages.push(...list.messages);
-  }
-  return messages;
-}
 
 const FIELD_LABELS = { from: "From", to: "To", cc: "Cc", subject: "Subject" };
 
@@ -25,7 +17,12 @@ function describeFailure({ error, failedFilter }) {
 }
 
 export class Actions {
-  /** @param {{folders: import("./folders.js").FolderIndex, history: () => Promise<import("../shared/history.js").FolderHistory>, saveHistory: () => Promise<void>}} deps */
+  /**
+   * @param {object} deps
+   * @param {import("./folders.js").FolderIndex} deps.folders
+   * @param {() => Promise<import("../shared/history.js").FolderHistory>} deps.history
+   * @param {() => Promise<void>} deps.saveHistory
+   */
   constructor({ folders, history, saveHistory }) {
     this.folders = folders;
     this.history = history;
@@ -43,10 +40,10 @@ export class Actions {
   async #displayed(tab) {
     try {
       if (tab?.type == "mail") {
-        return await listAll(await browser.mailTabs.getSelectedMessages(tab.id));
+        return await allMessages(await browser.mailTabs.getSelectedMessages(tab.id));
       }
       if (tab?.type == "messageDisplay") {
-        return await listAll(await browser.messageDisplay.getDisplayedMessages(tab.id));
+        return await allMessages(await browser.messageDisplay.getDisplayedMessages(tab.id));
       }
     } catch (e) {
       log.warn("selection failed", e);
@@ -121,14 +118,15 @@ export class Actions {
       if (dest == m.folder.id && !copy) {
         continue;
       }
-      if (!groups.has(dest)) {
-        groups.set(dest, []);
-      }
-      groups.get(dest).push(m.id);
+      groups.set(dest, [...(groups.get(dest) ?? []), m.id]);
     }
     for (const [dest, ids] of groups) {
       log.debug(copy ? "copy" : "move", ids, "→", dest);
-      await (copy ? browser.messages.copy : browser.messages.move)(ids, dest, { isUserAction: true });
+      if (copy) {
+        await browser.messages.copy(ids, dest, { isUserAction: true });
+      } else {
+        await browser.messages.move(ids, dest, { isUserAction: true });
+      }
     }
     if (missing) {
       throw new Error(`${t("invalidFolder")}: ${target?.special ?? target?.folder?.path ?? ""}`);

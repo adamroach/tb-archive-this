@@ -54,7 +54,8 @@ export class FolderPicker {
     });
     this.browse = el("button", { type: "button", className: "fp-browse", textContent: t("browseFolders") });
     this.list = el("ul", { className: "fp-list", role: "listbox", id: `${this.prefix}-list`, tabIndex: -1 });
-    this.treeEl = el("ul", { className: "fp-tree", role: "tree", id: `${this.prefix}-tree`, tabIndex: -1, hidden: true });
+    this.treeEl = el("ul", { className: "fp-tree", role: "tree", id: `${this.prefix}-tree`, tabIndex: -1 });
+    this.treeEl.hidden = true;
     this.input.setAttribute("aria-controls", this.list.id);
     container.classList.add("folder-picker");
     container.append(el("div", { className: "fp-bar" }, this.input, this.browse), this.list, this.treeEl);
@@ -176,7 +177,8 @@ export class FolderPicker {
     for (let p = item?.parentElement?.closest("[role=treeitem]"); p; p = p.parentElement.closest("[role=treeitem]")) {
       p.setAttribute("aria-expanded", "true");
     }
-    this.setActive(item ? this.active : this.visibleItems().find(i => i.dataset.id)?.dataset.id ?? null);
+    const initial = item ?? this.visibleItems().find(i => i.dataset.id);
+    this.setActive(initial?.dataset.id ?? null);
     this.treeEl.focus();
   }
 

@@ -5,17 +5,18 @@
 
 export const MODIFIERS = ["Ctrl", "MacCtrl", "Alt", "Shift", "Meta"];
 
-const KEY_PATTERN =
-  /^([A-Z0-9]|F[1-9]|F1[0-9]|F2[0-4]|Comma|Period|Slash|Backslash|Semicolon|Quote|BracketLeft|BracketRight|Minus|Equal|Backquote|Space|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Up|Down|Left|Right)$/;
-
-/** Keys offered in the key dropdown, in display order. */
-export const KEYS = [
-  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
-  ...Array.from({ length: 12 }, (_, i) => `F${i + 1}`),
+const NAMED_KEYS = [
   "Comma", "Period", "Slash", "Backslash", "Semicolon", "Quote", "BracketLeft", "BracketRight", "Minus", "Equal",
   "Backquote", "Space", "Enter", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown",
   "Up", "Down", "Left", "Right",
 ];
+const functionKeys = count => Array.from({ length: count }, (_, i) => `F${i + 1}`);
+
+/** Keys offered in the key dropdown, in display order. */
+export const KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", ...functionKeys(12), ...NAMED_KEYS];
+
+/** Keys a shortcut can have. Some keyboards have more function keys, which can be recorded. */
+const VALID_KEYS = new Set([...KEYS, ...functionKeys(24)]);
 
 const KEY_LABELS = {
   Comma: ",", Period: ".", Slash: "/", Backslash: "\\", Semicolon: ";", Quote: "'", BracketLeft: "[",
@@ -29,7 +30,7 @@ export function parse(shortcut, { isMac = false } = {}) {
   }
   const parts = shortcut.split("+");
   const key = parts.pop();
-  if (!KEY_PATTERN.test(key)) {
+  if (!VALID_KEYS.has(key)) {
     return null;
   }
   const modifiers = new Set();
@@ -69,7 +70,8 @@ export function display(shortcut, { isMac = false, os = isMac ? "mac" : "win" } 
   const key = KEY_LABELS[parsed.key] ?? parsed.key;
   if (isMac) {
     const symbols = { MacCtrl: "⌃", Alt: "⌥", Shift: "⇧", Ctrl: "⌘" };
-    return ["MacCtrl", "Alt", "Shift", "Ctrl"].filter(m => parsed.modifiers.has(m)).map(m => symbols[m]).join("") + key;
+    const order = ["MacCtrl", "Alt", "Shift", "Ctrl"];
+    return order.filter(m => parsed.modifiers.has(m)).map(m => symbols[m]).join("") + key;
   }
   const names = { Ctrl: "Ctrl", Alt: "Alt", Shift: "Shift", Meta: metaName(os) };
   return [...MODIFIERS.filter(m => parsed.modifiers.has(m)).map(m => names[m]), key].join("+");

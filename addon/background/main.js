@@ -8,6 +8,7 @@ import { registerShortcuts } from "./bindings.js";
 import { Menus } from "./menus.js";
 import { migrate } from "./migration.js";
 import { log } from "./log.js";
+import { allMessages } from "./message-list.js";
 import { FolderHistory, isInFolder } from "../shared/history.js";
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
@@ -124,14 +125,7 @@ class App {
 
   async onMenu(info, tab) {
     const id = String(info.menuItemId);
-    let messages = null;
-    if (info.selectedMessages) {
-      messages = [...info.selectedMessages.messages];
-      for (let list = info.selectedMessages; list.id; ) {
-        list = await browser.messages.continueList(list.id);
-        messages.push(...list.messages);
-      }
-    }
+    const messages = info.selectedMessages ? await allMessages(info.selectedMessages) : null;
     if (id == "runFilters") {
       return this.actions.runFilters(tab, messages);
     }
