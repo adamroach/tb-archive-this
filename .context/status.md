@@ -1,7 +1,9 @@
 - Research: done (feature-inventory.md, builtin-filters.md, docs/).
 - Implementation:
-  - Complete; fixes from the submission review are done. Build: `node tools/build.mjs` → `dist/archive_this-2.0.0-tb.xpi`.
-  - Supports 153 and later. No `strict_max_version`, by decision of the author (2026-12-20).
+  - Complete, reviewed (submission-review.md) and published on GitHub. Not yet submitted to ATN.
+  - Before submitting: `make build` (dist/ isn't in git), then enter `submission/privacy-policy.txt` and
+    `submission/reviewer-notes.md` on ATN. Recommended first: upgrade a real 1.5.0.0 install.
+  - Supports 153 and later. All tests pass on 153.9.0esr, 162.0 and 163.0b4 (macOS, 2026-12-20). No `strict_max_version`, by decision of the author (2026-12-20).
   - Tests:
     - Commands: run `make` for a list. `make check` runs everything on the local Thunderbird.
     - `test/unit/`: pure modules.
@@ -10,6 +12,7 @@
     - `test/e2e/test_filter_actions.py`: reply, forward, POP and thread actions, with fake servers (mail_servers.py).
       macOS only: the container can't reach them. Timed out once on 162 at "reply and forward"; not reproduced.
   - Not yet verified:
+    - The `extensionDescription` translations (by Claude) need a native speaker's check;
     - Browse tree keyboard navigation (picker and options chooser);
     - IMAP accounts;
     - Windows shortcut handling; Linux desktop-environment shortcut conflicts (needs a full desktop VM);
@@ -28,8 +31,10 @@
     `archiveThisLegacy` (read-only).
   - All filter actions except Fetch Body (reported to the user). LeaveOnPop3Server does nothing, as in Thunderbird.
   - Failures of filters and commands are shown as notifications (`notifications` permission).
-  - The options don't list other add-ons' shortcuts (no `management` permission).
-  - License MPL-2.0. Source: https://github.com/adamroach/tb-archive-this
+  - The options name other add-ons only where their shortcut conflicts (no `management` permission).
+  - License MPL-2.0. Source: https://github.com/adamroach/tb-archive-this, branch `main`. The tag `v1.5.0.0` is the last
+    1.x state, with its old layout.
+  - Translations: change `v1/` or `tools/l10n-additions.json`, then `make locales`. Don't edit `addon/_locales`.
   - "Run filters" = all enabled Manual filters of the message's account.
   - Migrated rules get the Manual trigger only, in the target folder's account. Requirements: requirements.md.
   - Settings (storage.local): `bindings [{id, shortcut, action: runFilters|moveTo|picker, target?, mode?}]`,

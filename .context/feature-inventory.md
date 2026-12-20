@@ -97,8 +97,7 @@ Plan:
 ### Behavior changes forced by the platform (acceptable)
 - Dialogs become non-modal popup windows.
 - The folder picker becomes an HTML list of folder paths (search plus history makes this better than the TB 68 workaround).
-- Shortcuts are limited to the commands-API grammar (unless the Experiment in §3 is adopted).
-- Shortcut editing can be delegated to Thunderbird's own extension-shortcut page (`commands.openShortcutSettings()`) or done in-page with `commands.update`.
+- Shortcuts use the Experiment in §3, and are edited in the options page.
 
 ## 3. Gaps that need Experiments
 
@@ -110,11 +109,8 @@ testing on TB 148. One Experiment, `extendedCommands`, closes both (filters: see
 | Shortcuts with no modifier, Shift only, ≥3 modifiers, `Meta`, or punctuation keys | F10 | The manifest `commands` key and `commands.update` both validate through toolkit `ShortcutUtils.validate()`. TB adds no validation of its own (`MailExtensionShortcuts.sys.mjs`). No other API sees keys in the mail UI. | [extendedCommands.md](../docs/extendedCommands.md) (`setAll`, `onCommand`) |
 | Enumerate / test Thunderbird's built-in shortcuts (conflict warning, bug-report dump) | F11, F15 | `commands.getAll` returns only the caller's commands. `commands.update` does no conflict check. The Manage Extension Shortcuts page checks only `<key>` elements in the 3-pane, by exact string match, so it misses `"accel, shift"`-style keys, JS-handled shortcuts (Spaces, search) and other window types. | [extendedCommands.md](../docs/extendedCommands.md) (`lookup`) |
 
-Using either Experiment changes the install prompt to "full, unrestricted access". Recommended plan:
-1. Ship v2.0 on standard APIs only, using the `commands` grammar with conflict-free defaults (below) and
-   `commands.openShortcutSettings()`.
-2. Propose both APIs upstream (discuss.thunderbird.net + bugzilla, per the "Proposing APIs" process).
-3. Adopt the Experiments only if bare-key shortcuts are judged essential before the APIs land.
+Using an Experiment changes the install prompt to "full, unrestricted access". Accepted: the migration needs it anyway
+(requirements.md).
 
 ### Legacy default shortcuts clash with Thunderbird (tested, TB 148)
 When a built-in shortcut and an extension shortcut collide, which one fires depends on the key, and the shortcut
