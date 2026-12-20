@@ -22,7 +22,10 @@ each account.
 Also note:
 - "Run Filters" runs **all** enabled manual filters of the message's account, in their list order, not
   only the ones imported from Archive This.
-- Mailing-list conditions such as List-Id now match when filters are run by hand, too.
+- Mailing-list conditions such as List-Id now match when filters are run by hand, too. For filters that
+  need such a header, Archive This adds it to the list of headers in Thunderbird's filter editor.
+- All filter actions work, including replying and forwarding, except "Fetch Body from POP Server". If a
+  filter fails, a notification tells you which one and why.
 - Rules whose destination folder no longer exists cannot be imported. They are listed on the options
   page.
 - "Create Filter from Message" now opens Thunderbird's own filter editor, filled in from the message.
@@ -36,7 +39,8 @@ Also note:
   the lists.
 - Conflicts with Thunderbird's own shortcuts, or between your own bindings, are shown next to the
   binding.
-- Keys without modifiers work as before, unless Thunderbird itself already uses that key.
+- Keys without modifiers work as before, unless Thunderbird itself already uses that key. They are off
+  while you type in a text field.
 
 ## Folder picker
 
@@ -48,6 +52,10 @@ click **Browse…** to pick from the full folder tree.
 Archive This 2.0 asks for full access to Thunderbird when it is installed. It needs this to import
 your 1.x settings, to run Thunderbird's message filters, and to support key bindings without
 modifier keys. None of these is possible with the standard add-on permissions.
+
+Archive This collects nothing and makes no network connections of its own. "File Bug Report" opens a
+draft for you to review, with your key bindings (including folder names), the number of imported rules,
+account types, Thunderbird version, operating system and language.
 
 ## Translations
 
