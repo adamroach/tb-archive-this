@@ -11,6 +11,7 @@ project documentation are, and what the add-on does. The bar for both: volunteer
   vcard, experiments, and manifestV3 (only under `/mv3/`). Use the version that matches the manifest; list the guides
   read and any that couldn't be found.
 - The review policy: https://thunderbird.github.io/atn-review-policy/
+- The guide for reviewers: https://addons-reviewer-guide.thunderbird.net/add-on-review-guide.md
 - For Experiments: https://developer.thunderbird.net/add-ons/mailextensions/experiments
 
 Check every requirement and recommendation, in particular: need for and size of Experiments, and their cleanup; each
