@@ -11,7 +11,7 @@ const ATTR = { from: Ci.nsMsgSearchAttrib.Sender, subject: Ci.nsMsgSearchAttrib.
 const OPS = { contains: Ci.nsMsgSearchOp.Contains, is: Ci.nsMsgSearchOp.Is };
 for (const term of spec.terms) {
   const t = f.createTerm();
-  if (ATTR[term.header]) {
+  if (term.header in ATTR) {
     t.attrib = ATTR[term.header];
   } else {
     let custom = Services.prefs.getCharPref("mailnews.customHeaders", "").split(": ").filter(Boolean);

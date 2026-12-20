@@ -63,10 +63,13 @@ function isCustomHeaderAttrib(attrib) {
   return attrib >= Attrib.OtherHeader && attrib < Attrib.kNumMsgSearchAttributes;
 }
 
+/** Headers the user can pick in the filter editor. Filters refer to them by their position in this list. */
+const CUSTOM_HEADERS_PREF = "mailnews.customHeaders";
+
 /** Header names configured for the filter/search UI ("Customize…"), in attribute order. */
 function customHeaders() {
   return Services.prefs
-    .getCharPref("mailnews.customHeaders", "")
+    .getCharPref(CUSTOM_HEADERS_PREF, "")
     .split(":")
     .map(h => h.trim())
     .filter(Boolean);
@@ -78,7 +81,7 @@ function customHeaderAttrib(header) {
   let index = headers.findIndex(h => h.toLowerCase() == header.toLowerCase());
   if (index < 0) {
     headers.push(header);
-    Services.prefs.setCharPref("mailnews.customHeaders", headers.join(": "));
+    Services.prefs.setCharPref(CUSTOM_HEADERS_PREF, headers.join(": "));
     index = headers.length - 1;
   }
   return Attrib.OtherHeader + 1 + index;
@@ -412,8 +415,13 @@ return class extends ExtensionCommon.ExtensionAPI {
 
         async openEditor(accountId, prefill) {
           prefill ??= {};
+          const parent = mailWindow();
+          if (!parent) {
+            throw new ExtensionError("No mail window is open");
+          }
           const server = serverForAccount(accountId);
           const list = server.getEditableFilterList(null);
+          const headersBefore = Services.prefs.getCharPref(CUSTOM_HEADERS_PREF, "");
           const filter = list.createFilter(prefill.name ?? "");
           filter.enabled = true;
           filter.filterType = (prefill.triggers ?? ["incoming", "manual"]).reduce(
@@ -456,10 +464,7 @@ return class extends ExtensionCommon.ExtensionAPI {
             filter.appendAction(action);
           }
 
-          const parent = mailWindow();
-          if (!parent) {
-            throw new ExtensionError("No mail window is open");
-          }
+          const headersAdded = Services.prefs.getCharPref(CUSTOM_HEADERS_PREF, "");
           // "Edit" mode shows the prefilled filter without inserting it; we insert it ourselves on OK.
           const args = { filter, filterList: list };
           const dialog = parent.openDialog(
@@ -472,6 +477,10 @@ return class extends ExtensionCommon.ExtensionAPI {
           await new Promise(resolve => dialog.addEventListener("load", resolve, { once: true }));
           await new Promise(resolve => dialog.addEventListener("unload", resolve, { once: true }));
           if (!args.refresh) {
+            // Cancelled: take back the header added above, unless the user has changed the list in the editor.
+            if (Services.prefs.getCharPref(CUSTOM_HEADERS_PREF, "") == headersAdded) {
+              Services.prefs.setCharPref(CUSTOM_HEADERS_PREF, headersBefore);
+            }
             return { saved: false };
           }
           list.insertFilterAt(list.filterCount, filter);

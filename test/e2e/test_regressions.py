@@ -210,5 +210,19 @@ press(m, "Alt+Shift+5")
 wait_for(lambda: notifications() == ['Filter "lost": INVALID FOLDER'], what="notification")
 check(True, "a filter whose target folder is gone says so")
 
+# --- Cancelling the prefilled filter editor changes nothing ---
+HEADERS = "return Services.prefs.getCharPref('mailnews.customHeaders', '');"
+EDITOR = "return Services.wm.getMostRecentWindow('mailnews:filtereditor')?.document.readyState == 'complete';"
+script(m, "seed-mail.js", {"folders": [], "messages": [msg(6, "L <l@example.org>", "six", "X-List-Name: l1\r\n")]})
+select(["six"])
+press(m, "Alt+Shift+5")
+wait_for(lambda: m.js(EDITOR), what="filter editor")
+check(m.js(HEADERS) == "X-List-Name", "the filter editor offers the message's list header")
+m.js("""const w = Services.wm.getMostRecentWindow("mailnews:filtereditor");
+w.setTimeout(() => w.document.querySelector("dialog").getButton("cancel").click());""")
+wait_for(lambda: not m.js(EDITOR), what="filter editor closing")
+wait_for(lambda: m.js(HEADERS) == "", what="header list restored")
+check(True, "cancelling the filter editor leaves the header list alone")
+
 m.quit()
 sys.exit(1 if check.failed else 0)
