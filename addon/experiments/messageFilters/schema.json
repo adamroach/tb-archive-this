@@ -56,7 +56,8 @@
           "messageId": { "type": "integer" },
           "matched": { "type": "array", "items": { "$ref": "MatchedFilter" } },
           "folderId": { "type": "string", "optional": true },
-          "error": { "type": "string", "optional": true }
+          "error": { "type": "string", "optional": true, "description": "\"missingFolder\" (the filter's target folder is gone) or an error message." },
+          "failedFilter": { "type": "string", "optional": true, "description": "Name of the filter that caused the error." }
         }
       }
     ],

@@ -17,6 +17,12 @@ async function listAll(list) {
 
 const FIELD_LABELS = { from: "From", to: "To", cc: "Cc", subject: "Subject" };
 
+/** Text for the user about a messageFilters.apply() result with an error. */
+function describeFailure({ error, failedFilter }) {
+  const reason = error == "missingFolder" ? t("invalidFolder") : error;
+  return failedFilter ? t("filterFailed", [failedFilter, reason]) : reason;
+}
+
 export class Actions {
   /** @param {{folders: import("./folders.js").FolderIndex, history: () => Promise<import("../shared/history.js").FolderHistory>, saveHistory: () => Promise<void>}} deps */
   constructor({ folders, history, saveHistory }) {
@@ -57,9 +63,6 @@ export class Actions {
       messages.map(m => m.id),
       { trigger: "manual" }
     );
-    for (const r of results.filter(r => r.error)) {
-      log.warn("filter error", r.messageId, r.error);
-    }
     log.debug("run filters", results);
     const unmatched = results.filter(r => !r.matched.length && !r.error).map(r => r.messageId);
     if (suggest && messages.length == 1 && unmatched.length == 1) {
@@ -69,6 +72,10 @@ export class Actions {
     if (tab?.type == "mail" && unmatched.length && unmatched.length < messages.length) {
       // Leave the messages that stayed behind selected, as 1.x did.
       await browser.mailTabs.setSelectedMessages(tab.id, unmatched).catch(e => log.debug("reselect", e));
+    }
+    const failures = new Set(results.filter(r => r.error).map(describeFailure));
+    if (failures.size) {
+      throw new Error([...failures].join("\n"));
     }
   }
 

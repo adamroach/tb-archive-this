@@ -208,7 +208,10 @@ return class extends ExtensionCommon.ExtensionAPI {
           case Action.MoveToFolder:
           case Action.CopyToFolder: {
             const dest = MailServices.folderLookup.getFolderForURL(action.targetFolderUri);
-            if (!dest || !dest.parent || !dest.canFileMessages || dest == folder) {
+            if (!dest?.parent || !dest.canFileMessages) {
+              throw new Error("missingFolder");
+            }
+            if (dest == folder) {
               break;
             }
             const isMove = action.type == Action.MoveToFolder;
@@ -343,6 +346,7 @@ return class extends ExtensionCommon.ExtensionAPI {
                 console.error(e);
                 for (const { id } of filterHits) {
                   results.get(id).error = String(e.message ?? e);
+                  results.get(id).failedFilter = filter.filterName;
                 }
               }
             }

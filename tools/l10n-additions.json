@@ -133,5 +133,20 @@
       "sv_SE": "$1 (i meddelandets konto)",
       "zh_TW": "$1（郵件所屬帳號）"
     }
+  },
+  "filterFailed": {
+    "description": "Notification; $1 = filter name, $2 = what went wrong",
+    "messages": {
+      "en_US": "Filter \"$1\": $2",
+      "de": "Filter „$1“: $2",
+      "fr": "Filtre « $1 » : $2",
+      "ja": "フィルター「$1」: $2",
+      "nl": "Filter ‘$1’: $2",
+      "pl": "Filtr „$1”: $2",
+      "ru": "Фильтр «$1»: $2",
+      "es_ES": "Filtro «$1»: $2",
+      "sv_SE": "Filter ”$1”: $2",
+      "zh_TW": "篩選器「$1」：$2"
+    }
   }
 }

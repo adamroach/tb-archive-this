@@ -215,5 +215,10 @@
     "message": "$1 (i meddelandets konto)",
     "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
+  },
+  "filterFailed": {
+    "message": "Filter ”$1”: $2",
+    "description": "Notification; $1 = filter name, $2 = what went wrong",
+    "comment": "this field has been machine translated and not yet checked by a human native speaker."
   }
 }

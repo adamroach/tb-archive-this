@@ -206,5 +206,9 @@
   "specialFolderTarget": {
     "message": "$1 (of the message's account)",
     "description": "Binding target that resolves per message; $1 = folder name such as Inbox or Trash"
+  },
+  "filterFailed": {
+    "message": "Filter \"$1\": $2",
+    "description": "Notification; $1 = filter name, $2 = what went wrong"
   }
 }
