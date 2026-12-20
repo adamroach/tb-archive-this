@@ -12,4 +12,4 @@ Current topics include:
 * [testing-with-marionette.md](testing-with-marionette.md) - How to launch a throwaway Thunderbird and drive/inspect it (and add-ons) via Marionette; tools in marionette/
 * [testing-on-linux.md](testing-on-linux.md) - Running the E2E tests and screenshots on Linux (X11/Wayland) in a Colima container
 * [submission-review.md](submission-review.md) - How to review the add-on with two agents before submitting it to ATN
-* experiment-*.md - Proposals for upstream APIs, one per confirmed gap (linked from feature-inventory.md §3). The shipped Experiments are smaller: see `addon/experiments/*/schema.json`
+* [../docs/](../docs/) - experiment-*.md: proposals for upstream APIs, one per confirmed gap (linked from feature-inventory.md §3). The shipped Experiments are smaller: see `addon/experiments/*/schema.json`

@@ -4,7 +4,7 @@
 - **Examined:** Thunderbird 148.0.1 `omni.ja`, and `thunderbird-desktop` `main` (164.0a1, Dec 2026),
   `mailnews/search/`. API docs: release MV3 (TB 161).
 - **Verified by testing:** TB 148 on macOS, through Marionette with a throwaway profile. Details in
-  [builtin-filters.md](builtin-filters.md).
+  [builtin-filters.md](../.context/builtin-filters.md).
 - Related request: [bug 1590025](https://bugzilla.mozilla.org/show_bug.cgi?id=1590025) "[API Request] Filtering API" (open).
 
 ---

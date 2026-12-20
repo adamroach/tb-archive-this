@@ -42,8 +42,8 @@ None of this is specific to Archive This. Any add-on for sorting, tagging or nav
 people who find it hard to press several keys at once. We therefore kept this Experiment general: it knows nothing about
 folders or filters, only names, shortcuts and an event, much like `commands`. We hope that Thunderbird adds a similar
 API, for the benefit of many add-ons, and would gladly switch to it. Our proposals are in the repository:
-[extended shortcuts](https://github.com/adamroach/tb-archive-this/blob/main/.context/experiment-extended-shortcuts.md)
-and [shortcut lookup](https://github.com/adamroach/tb-archive-this/blob/main/.context/experiment-builtin-shortcut-lookup.md).
+[extended shortcuts](https://github.com/adamroach/tb-archive-this/blob/main/docs/experiment-extended-shortcuts.md)
+and [shortcut lookup](https://github.com/adamroach/tb-archive-this/blob/main/docs/experiment-builtin-shortcut-lookup.md).
 
 Like `commands`, the Experiment adds a `<keyset>` to the main and message windows. It never overrides a shortcut of
 Thunderbird, and keys without modifiers are off while a text field has focus.

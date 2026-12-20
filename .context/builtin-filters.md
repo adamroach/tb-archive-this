@@ -102,7 +102,7 @@ point.
   6. No rule creation from a message (G4) and no global rules (G3).
 
 ### B. Experiment `messageFilters` (narrow): restores C1–C8 except global rules
-Proposal: [experiment-message-filters.md](experiment-message-filters.md).
+Proposal: [experiment-message-filters.md](../docs/experiment-message-filters.md).
 - `apply(messageIds, {trigger, dryRun})` runs each message's own account's filters for the given trigger, and
   **supplies raw headers**, so List-Id works without the pref. It returns, per message, the matching filter and its
   actions, and leaves unmatched messages alone.

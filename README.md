@@ -57,6 +57,9 @@ Archive This collects nothing and makes no network connections of its own. See t
 - `make e2e`: end-to-end tests in a real Thunderbird with a throwaway profile. They never touch your own. Add
   `MOZ_HEADLESS=1` to run them without windows, and `TB=<path>` to use another Thunderbird.
 - `make` lists the other commands.
+- [docs/](docs/) has proposals for Thunderbird APIs that would replace the Experiments: for
+  [message filters](docs/experiment-message-filters.md), [shortcuts](docs/experiment-extended-shortcuts.md) and
+  [shortcut lookup](docs/experiment-builtin-shortcut-lookup.md).
 - [.context/](.context/CONTEXT.md) has notes on the design, and on testing with
   [Marionette](.context/testing-with-marionette.md) and [on Linux](.context/testing-on-linux.md).
 
