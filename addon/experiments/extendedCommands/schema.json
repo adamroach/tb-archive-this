@@ -56,7 +56,7 @@
       {
         "name": "onCommand",
         "type": "function",
-        "description": "Fired when a registered shortcut is pressed in one of its contexts. Counts as a user action (allows opening popups, grants activeTab).",
+        "description": "Fired when a shortcut of this extension is pressed in a mail or message tab, or in a message window. Counts as a user action.",
         "parameters": [
           {
             "name": "name",
