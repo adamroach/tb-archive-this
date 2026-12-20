@@ -1,6 +1,6 @@
 - Research: done (feature-inventory.md, builtin-filters.md, docs/).
 - Implementation:
-  - Complete, reviewed (submission-review.md) and published on GitHub. Not yet submitted to ATN.
+  - Complete, reviewed (submission-review.md) and published on GitHub (release `v2.0.0`, with the xpi). Not yet submitted to ATN.
   - Before submitting: `make build` (dist/ isn't in git), then enter `submission/privacy-policy.txt` and
     `submission/reviewer-notes.md` on ATN.
   - Supports 148 and later (the author uses 148). All tests pass on 148.0.1, 153.9.0esr, 162.0 and 163.0b4 (macOS,

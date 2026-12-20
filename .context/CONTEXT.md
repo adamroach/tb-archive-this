@@ -12,4 +12,5 @@ Current topics include:
 * [testing-with-marionette.md](testing-with-marionette.md) - How to launch a throwaway Thunderbird and drive/inspect it (and add-ons) via Marionette; tools in marionette/
 * [testing-on-linux.md](testing-on-linux.md) - Running the E2E tests and screenshots on Linux (X11/Wayland) in a Colima container
 * [submission-review.md](submission-review.md) - How to review the add-on with two agents before submitting it to ATN
+* [releasing.md](releasing.md) - How to publish a release (tag + xpi) on GitHub
 * [../docs/](../docs/) - One document per shipped Experiment: purpose, API, behavior, evidence, ideas for a built-in API. Update it with the code
