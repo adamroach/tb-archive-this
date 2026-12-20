@@ -24,8 +24,17 @@ and open the Message Filters window. It runs the filters itself instead of calli
 Message", because that command doesn't report which messages matched, and ignores conditions on headers such as List-Id
 (bug 622307). The actions follow `nsMsgFilterAfterTheFact::ApplyFilter()` in Thunderbird's `nsMsgFilterService.cpp`.
 
-`extendedCommands`: the `commands` API rejects shortcuts without Ctrl, Alt or Meta, which users of 1.x have, and can't
-tell which shortcuts Thunderbird uses itself. Like that API, the Experiment adds a `<keyset>` to the main and message
+Some of these actions also exist as WebExtension APIs: move, copy, delete, mark as read, unread, starred or junk, and tag.
+The Experiment runs them too, because a filter is a list of actions that run in order, and can mix these with actions
+that have no API, such as setting the priority, ignoring a thread or replying with a template. Splitting one filter
+between the Experiment and the background would make its order and its error handling harder to get right, and to
+review. Everything outside of filters uses the standard APIs: the keys and menu items that move or copy messages call
+`messages.move()` and `messages.copy()`.
+
+`extendedCommands`: the `commands` API can't replace it, for three reasons. It rejects shortcuts without Ctrl, Alt or
+Meta, which users of 1.x have. Its commands are a fixed list in the manifest, while users can bind keys to as many
+folders as they like. And it can't tell which shortcuts Thunderbird uses itself, so the options couldn't warn about
+conflicts. Like that API, the Experiment adds a `<keyset>` to the main and message
 windows. It never overrides a shortcut of Thunderbird, and keys without modifiers are off while a text field has focus.
 
 `archiveThisLegacy`: one function that reads the preferences `archive-this.*` and the file `archive_this.sqlite` in the
