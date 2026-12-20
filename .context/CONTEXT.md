@@ -3,7 +3,7 @@ details in separate markdown files in the same directory. Add files as needed
 and ensure all files are kept up to date
 
 Project: from-scratch Manifest V3 MailExtension rewrite of the legacy XUL add-on
-"Archive This" (source: ../tb-archive-this).
+"Archive This" (source: ../v1/, kept unchanged).
 
 Current topics include:
 * [status.md](status.md) - The current status of the project

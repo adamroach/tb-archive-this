@@ -9,7 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const legacy = process.argv[2] ?? join(root, "..", "tb-archive-this", "archive-this@roach.at");
+const legacy = process.argv[2] ?? join(root, "v1", "archive-this@roach.at");
 
 // legacy chrome locale dir → WebExtension _locales dir
 export const LOCALES = {

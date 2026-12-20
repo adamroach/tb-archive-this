@@ -1,5 +1,5 @@
 - Research: done (feature-inventory.md, builtin-filters.md, experiment-*.md).
-- Implementation (plan: ~/.claude/plans/fuzzy-imagining-russell-of-ee6851ba-17f2-4867-941b-26ca2b93543a.md):
+- Implementation:
   - Complete; fixes from the submission review are done. Build: `node tools/build.mjs` → `dist/archive_this-2.0.0-tb.xpi`.
   - Supports 153–162 (`strict_max_version`). To raise it: run all tests on the new version and the ESR, then change the
     manifest, RELEASE-NOTES.md and submission/reviewer-notes.md.
@@ -18,6 +18,7 @@
 - ATN listing assets: `submission/` (reviewer notes, privacy policy, summary, about, captions, screenshots/{macos,linux}). Regenerate the screenshots with
   `E2E_DIR=<scratch> [E2E_LINUX=x11] python3 tools/screenshots.py [port]` (throwaway profile, light mode, 1280×800).
 - Layout:
+  - `v1/` (Archive This 1.x with its history; not shipped);
   - `addon/background/` (main.js wires events → `App`);
   - `addon/shared/` (pure: shortcut, history, folder-match);
   - `addon/ui/{picker,options,shared}`;

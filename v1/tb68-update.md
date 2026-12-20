@@ -9,7 +9,7 @@ I've submitted the new add-on to the Thunderbird add-ons website, and it
 should become available as soon as it is approved (this may take a bit of
 time -- as of January 13th, there are 18 add-ons in line for review ahead of mine).
 
-In the interim, you can use [this XPI file](https://github.com/adamroach/tb-archive-this/raw/master/archive_this-1.5.0.0-tb.xpi) to install the add-on
+In the interim, you can use [this XPI file](https://github.com/adamroach/tb-archive-this/raw/v1.5.0.0/archive_this-1.5.0.0-tb.xpi) to install the add-on
 manually. (In the add-ons manager, click on the gear icon near the upper-right
 corner, and select "Install add-on from file".)
 

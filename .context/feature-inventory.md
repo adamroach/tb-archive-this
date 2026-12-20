@@ -1,6 +1,6 @@
 # Feature inventory and MailExtension API mapping
 
-Legacy source: `../tb-archive-this/archive-this@roach.at/` (v1.5.0.0, XUL overlay add-on for TB 68).
+Legacy source: `v1/archive-this@roach.at/` (v1.5.0.0, XUL overlay add-on for TB 68).
 Target: Manifest V3 MailExtension. API references are to the release-channel MV3 docs
 (<https://webextension-api.thunderbird.net/en/mv3/>, generated for TB 161; ESR 153 docs agree for
 everything used here). "TB n" = the version in which the API was added.

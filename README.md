@@ -62,5 +62,10 @@ Archive This collects nothing and makes no network connections of its own. See t
 Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, with local folders. The filter actions for POP
 accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts.
 
+## Archive This 1.x
+[v1/](v1/) has the old version, for Thunderbird 68, with its history. It is no longer maintained. `make` in that folder
+builds it. The tag [v1.5.0.0](https://github.com/adamroach/tb-archive-this/tree/v1.5.0.0) is the last state of the
+repository before version 2.0.
+
 ## License
 [Mozilla Public License 2.0](LICENSE). Translators are credited on the options page.

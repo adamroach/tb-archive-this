@@ -6,7 +6,8 @@ rewrite of the XUL add-on Archive This 1.x and imports its settings.
 
 **Source.** The package contains the original source: nothing is minified, generated or from third parties, except that
 `_locales/` is converted from the translations of 1.x (`tools/convert-locales.mjs`). The build (`node tools/build.mjs`)
-only zips the folder `addon/`. Repository: https://github.com/adamroach/tb-archive-this
+only zips the folder `addon/`. Repository: https://github.com/adamroach/tb-archive-this (its folder `v1/` is the old
+version, and not in the package)
 
 **Where to start reading.**
 1. `background/main.js`: how events are connected to actions.
