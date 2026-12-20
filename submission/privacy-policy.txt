@@ -1,0 +1,7 @@
+Archive This collects no data and makes no network connections of its own.
+
+Your settings, and the folders you choose in the folder picker, are stored only in your Thunderbird profile.
+
+If you click "File Bug Report" in the options, a draft e-mail to the developer opens. It contains your key bindings (including folder names), the number of rules imported from Archive This 1.x, the types of your accounts (such as IMAP), your Thunderbird version, operating system and language. You can read and change it. It is only sent if you send it.
+
+Archive This runs the message filters you have set up in Thunderbird. If one of them replies to or forwards messages, running it sends that mail, just as Thunderbird would.
