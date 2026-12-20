@@ -102,7 +102,7 @@ point.
   6. No rule creation from a message (G4) and no global rules (G3).
 
 ### B. Experiment `messageFilters` (narrow): restores C1–C8 except global rules
-Proposal: [experiment-message-filters.md](../docs/experiment-message-filters.md).
+Proposal: [messageFilters.md](../docs/messageFilters.md).
 - `apply(messageIds, {trigger, dryRun})` runs each message's own account's filters for the given trigger, and
   **supplies raw headers**, so List-Id works without the pref. It returns, per message, the matching filter and its
   actions, and leaves unmatched messages alone.
@@ -135,7 +135,7 @@ Not solvable with standard APIs. Mitigations:
   - per-account filter lists.
   
   Drop F3 and F5; F4 becomes "use Tools → Message Filters".
-- Propose `messageFilters` upstream (comment on bug 1590025) together with the two shortcut proposals. If
+- Propose `messageFilters` upstream (comment on bug 1590025) together with `extendedCommands`. If
   Experiments are adopted anyway (see the shortcut decision in [status.md](status.md)), bundle `messageFilters`
   with them, since the access prompt is paid only once. That restores the leave-in-place behavior, F3, F5 and
   List-Id without user configuration.

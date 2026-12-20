@@ -31,6 +31,10 @@ between the Experiment and the background would make its order and its error han
 review. Everything outside of filters uses the standard APIs: the keys and menu items that move or copy messages call
 `messages.move()` and `messages.copy()`.
 
+Other add-ons that file mail could use the user's filters in the same way, instead of each bringing its own rules. We
+hope that Thunderbird adds an API for this too ([bug 1590025](https://bugzilla.mozilla.org/show_bug.cgi?id=1590025) asks
+for one). Details and ideas: https://github.com/adamroach/tb-archive-this/blob/main/docs/messageFilters.md
+
 `extendedCommands`: Thunderbird itself is fast to use because single keys do the work: A archives, J marks as junk, 1 to 9
 set tags. Add-ons can't offer the same. The `commands` API has three limits:
 - Except for function keys, it rejects shortcuts without Ctrl or Alt (or Command on macOS). That makes sense in a
@@ -41,9 +45,8 @@ set tags. Add-ons can't offer the same. The `commands` API has three limits:
 None of this is specific to Archive This. Any add-on for sorting, tagging or navigating mail has the same need, and so do
 people who find it hard to press several keys at once. We therefore kept this Experiment general: it knows nothing about
 folders or filters, only names, shortcuts and an event, much like `commands`. We hope that Thunderbird adds a similar
-API, for the benefit of many add-ons, and would gladly switch to it. Our proposals are in the repository:
-[extended shortcuts](https://github.com/adamroach/tb-archive-this/blob/main/docs/experiment-extended-shortcuts.md)
-and [shortcut lookup](https://github.com/adamroach/tb-archive-this/blob/main/docs/experiment-builtin-shortcut-lookup.md).
+API, for the benefit of many add-ons, and would gladly switch to it. Details, and ideas for such an API:
+https://github.com/adamroach/tb-archive-this/blob/main/docs/extendedCommands.md
 
 Like `commands`, the Experiment adds a `<keyset>` to the main and message windows. It never overrides a shortcut of
 Thunderbird, and keys without modifiers are off while a text field has focus.

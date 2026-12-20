@@ -1,4 +1,4 @@
-- Research: done (feature-inventory.md, builtin-filters.md, docs/experiment-*.md).
+- Research: done (feature-inventory.md, builtin-filters.md, docs/).
 - Implementation:
   - Complete; fixes from the submission review are done. Build: `node tools/build.mjs` → `dist/archive_this-2.0.0-tb.xpi`.
   - Supports 153 and later. No `strict_max_version`, by decision of the author (2026-12-20).

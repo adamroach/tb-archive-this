@@ -103,12 +103,12 @@ Plan:
 ## 3. Gaps that need Experiments
 
 Both gaps were confirmed by reading the source (TB 148 `omni.ja`, thunderbird-desktop/firefox `main`) and by
-testing on TB 148. There is one proposal per gap:
+testing on TB 148. One Experiment, `extendedCommands`, closes both (filters: see builtin-filters.md):
 
 | Gap | Feature | Evidence (short) | Proposal |
 |---|---|---|---|
-| Shortcuts with no modifier, Shift only, ≥3 modifiers, `Meta`, or punctuation keys | F10 | The manifest `commands` key and `commands.update` both validate through toolkit `ShortcutUtils.validate()`. TB adds no validation of its own (`MailExtensionShortcuts.sys.mjs`). No other API sees keys in the mail UI. | [experiment-extended-shortcuts.md](../docs/experiment-extended-shortcuts.md) (`extendedCommands`) |
-| Enumerate / test Thunderbird's built-in shortcuts (conflict warning, bug-report dump) | F11, F15 | `commands.getAll` returns only the caller's commands. `commands.update` does no conflict check. The Manage Extension Shortcuts page checks only `<key>` elements in the 3-pane, by exact string match, so it misses `"accel, shift"`-style keys, JS-handled shortcuts (Spaces, search) and other window types. | [experiment-builtin-shortcut-lookup.md](../docs/experiment-builtin-shortcut-lookup.md) (`appShortcuts`) |
+| Shortcuts with no modifier, Shift only, ≥3 modifiers, `Meta`, or punctuation keys | F10 | The manifest `commands` key and `commands.update` both validate through toolkit `ShortcutUtils.validate()`. TB adds no validation of its own (`MailExtensionShortcuts.sys.mjs`). No other API sees keys in the mail UI. | [extendedCommands.md](../docs/extendedCommands.md) (`setAll`, `onCommand`) |
+| Enumerate / test Thunderbird's built-in shortcuts (conflict warning, bug-report dump) | F11, F15 | `commands.getAll` returns only the caller's commands. `commands.update` does no conflict check. The Manage Extension Shortcuts page checks only `<key>` elements in the 3-pane, by exact string match, so it misses `"accel, shift"`-style keys, JS-handled shortcuts (Spaces, search) and other window types. | [extendedCommands.md](../docs/extendedCommands.md) (`lookup`) |
 
 Using either Experiment changes the install prompt to "full, unrestricted access". Recommended plan:
 1. Ship v2.0 on standard APIs only, using the `commands` grammar with conflict-free defaults (below) and
@@ -129,4 +129,4 @@ page doesn't catch most of these clashes:
 
 Choose new defaults that are free on every platform before shipping (for example `Alt+Shift+<digit>` or
 `Ctrl+Alt+<digit>`, then verify them with the Marionette harness). See
-[experiment-builtin-shortcut-lookup.md](../docs/experiment-builtin-shortcut-lookup.md) §3–4 for the precedence rules.
+[extendedCommands.md](../docs/extendedCommands.md#evidence) for which side wins.
