@@ -1,15 +1,17 @@
 Archive This helps you file mail quickly, mostly without touching the mouse.
 
 RUN YOUR FILTERS ON DEMAND
-Select some messages and press one key. Archive This runs the account's manual message filters (Tools > Message Filters) on them. Matching messages go to their folders, and anything that didn't match stays selected so you can deal with it. Mailing-list conditions such as List-Id work too. All filter actions work except "Fetch Body from POP Server"; you get a notification if a filter fails.
+Select some messages and press Ctrl+Alt+F. Archive This runs the account's manual message filters (Tools > Message Filters) on them. Matching messages go to their folders, and anything that didn't match stays selected so you can deal with it. Mailing-list conditions such as List-Id work too. All filter actions work except "Fetch Body from POP Server"; you get a notification if a filter fails.
 
 If a single message matches nothing, Thunderbird's filter editor opens already filled in: Archive This picks the mailing-list header (or the sender) and guesses a destination folder from it. Check it, click OK, and next time that message files itself.
 
 A FOLDER PICKER YOU CAN TYPE INTO
-Press a key, type a few letters of a folder name, and press Enter. The list learns which folders you choose for what you type, so your usual folders come first. Prefer to look? Click "Browse…" for the full folder tree in the same window. The same picker copies messages or jumps to a folder.
+Press Ctrl+Alt+V, type a few letters of a folder name, and press Enter to move the selected messages there. The list learns which folders you choose for what you type, so your usual folders come first. Prefer to look? Click "Browse…" for the full folder tree in the same window. The same picker copies messages (Ctrl+Alt+C) or jumps to a folder (Ctrl+Alt+G).
 
 KEY BINDINGS FOR EVERYTHING
-Bind as many keys as you like: run filters, move to a particular folder (or to the Trash, Inbox, Sent, Drafts or Templates of whichever account the message is in), or open the picker. To set a key, click its button and press the combination. Keys without modifiers work, unless Thunderbird already uses them, and are off while you type in a text field. If a key clashes with one of Thunderbird's own shortcuts, the options page tells you. Everything is also in the message list's right-click menu.
+On macOS, press Command instead of Ctrl in the keys above, and Option for Alt. If Thunderbird already uses one of them, Archive This picks another, which the options show.
+
+You can change the default keys and bind as many others as you like in the options (Add-ons and Themes > Archive This > Preferences): run filters, move to a particular folder (or to the Trash, Inbox, Sent, Drafts or Templates of whichever account the message is in), or open the picker. To set a key, click its button and press the combination. Keys without modifiers work, unless Thunderbird already uses them, and are off while you type in a text field. If a key clashes with one of Thunderbird's own shortcuts, the options page tells you. Everything, including the options, is also in the message list's right-click menu, under "Archive This".
 
 UPGRADING FROM ARCHIVE THIS 1.x
 Your settings are imported automatically: rules, presets, keys, and the folders the picker had learned. One thing works differently: Thunderbird keeps a separate filter list for each account, so each of your old rules is put into the account that holds its destination folder, and it only runs on mail in that account. If you need to have a filter available in more than one account, create a matching filter rule in every account you wish to have it available in. The options page has a "Message Filters" button for each account.
