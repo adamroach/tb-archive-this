@@ -30,6 +30,6 @@
     (migration.js `DEFAULT_CANDIDATES`). On TB 148 macOS and Linux: Ctrl+Alt+F run filters, +V move, +C copy,
     +G go (Ctrl = ⌘ on macOS).
   - Special-folder names come from TB's localized folder names, so no new strings are needed.
-- Experiment test add-ons: `node test/e2e/make-test-addon.mjs <dir> <experiment...>` (+ copy experiments/shared).
+- Experiment test add-ons: `node test/e2e/make-test-addon.mjs <dir> <experiment...>`.
 - Gotcha: all Experiment parent scripts of an add-on share one global. Each parent.js keeps its helpers in a closure
   (`var api = (() => {...; return class ...})()`); otherwise same-named helpers silently override each other.

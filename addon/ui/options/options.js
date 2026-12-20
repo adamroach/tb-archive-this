@@ -116,11 +116,8 @@ async function problemFor(binding) {
     }
   }
   try {
-    const found = await browser.appShortcuts.lookup(binding.shortcut, {
-      windowTypes: ["normal", "messageDisplay"],
-      includeExtensions: true,
-    });
-    users.push(...found.filter(f => !f.disabled).map(f => f.label ?? f.extensionId ?? "Thunderbird"));
+    const found = await browser.extendedCommands.lookup(binding.shortcut);
+    users.push(...found.map(label => label || "Thunderbird"));
   } catch {
     // Lookup unavailable: only own duplicates are reported.
   }

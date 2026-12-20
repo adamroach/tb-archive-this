@@ -34,15 +34,6 @@ async function build(permission) {
       .map(e => `${e.name} ${e.version}${e.enabled ? "" : " (disabled)"}`)
       .join(", ");
   }
-  let shortcuts = "";
-  try {
-    const list = await browser.appShortcuts.getAll({ includeExtensions: true });
-    shortcuts = list
-      .map(s => `  ${s.shortcut}${s.anyShift ? " (any shift)" : ""}: ${s.label ?? s.id ?? ""} [${s.source}/${s.handler}]`)
-      .join("\n");
-  } catch (e) {
-    shortcuts = `  (unavailable: ${e.message})`;
-  }
   return [
     t("bugInstructions"),
     "\n\n\n\n",
@@ -61,8 +52,5 @@ async function build(permission) {
     `language:   ${browser.i18n.getUILanguage()}`,
     `add-on:     Archive This ${browser.runtime.getManifest().version}`,
     `extensions: ${extensions}`,
-    "",
-    "Keybindings:",
-    shortcuts,
   ].join("\n");
 }

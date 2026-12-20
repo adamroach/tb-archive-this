@@ -21,7 +21,7 @@ async function defaultBindings() {
   for (const { action, mode, candidates } of DEFAULT_CANDIDATES) {
     let shortcut = "";
     for (const c of candidates) {
-      const users = await browser.appShortcuts.lookup(c, { includeExtensions: true }).catch(() => []);
+      const users = await browser.extendedCommands.lookup(c).catch(() => []);
       if (!users.length) {
         shortcut = c;
         break;

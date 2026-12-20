@@ -144,6 +144,18 @@
         "async": true,
         "description": "Returns all commands registered by this extension.",
         "parameters": []
+      },
+      {
+        "name": "lookup",
+        "type": "function",
+        "async": true,
+        "description": "Returns the labels of Thunderbird's and other extensions' shortcuts that a press of the given shortcut would trigger. A label may be empty. An empty array means the shortcut is free.",
+        "parameters": [
+          {
+            "name": "shortcut",
+            "type": "string"
+          }
+        ]
       }
     ],
     "events": [

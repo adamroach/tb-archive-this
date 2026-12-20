@@ -39,8 +39,11 @@ defaults = {(b["action"], b.get("mode")): b["shortcut"] for b in data["bindings"
 print("defaults:", defaults)
 check(data["migration"]["from"] is None and len(data["bindings"]) == 4, "first run: 4 default bindings")
 for shortcut in defaults.values():
-    users = bg(m, "return await browser.appShortcuts.lookup(arg, {includeExtensions: true});", shortcut)
+    users = bg(m, "return await browser.extendedCommands.lookup(arg);", shortcut)
     check(shortcut and not users, f"default {shortcut} is free")
+
+check(bg(m, "return await browser.extendedCommands.lookup('Ctrl+Shift+K');") != [], "lookup finds a built-in shortcut")
+
 
 def press(shortcut, focus="threadTree"):
     lib_press(m, shortcut, focus)
