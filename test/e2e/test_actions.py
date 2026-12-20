@@ -42,7 +42,11 @@ for shortcut in defaults.values():
     users = bg(m, "return await browser.extendedCommands.lookup(arg);", shortcut)
     check(shortcut and not users, f"default {shortcut} is free")
 
-check(bg(m, "return await browser.extendedCommands.lookup('Ctrl+Shift+K');") != [], "lookup finds a built-in shortcut")
+lookup = {s: bg(m, "return await browser.extendedCommands.lookup(arg);", s)
+          for s in ("Ctrl+Shift+K", "Ctrl+N", "Delete", "Space", "Shift+Home", "J", "Ctrl+Equal", "Ctrl+Alt+9")}
+print("lookup:", lookup)
+check(all(lookup[s] for s in ("Ctrl+Shift+K", "Ctrl+N", "Delete", "Space", "Shift+Home", "J")), "lookup finds shortcuts")
+check(lookup["Ctrl+Alt+9"] == [], "lookup finds nothing for a free shortcut")
 
 
 def press(shortcut, focus="threadTree"):

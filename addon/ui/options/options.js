@@ -112,7 +112,7 @@ async function problemFor(binding) {
     }
   }
   try {
-    const found = await browser.extendedCommands.lookup(binding.shortcut);
+    const found = await browser.extendedCommands.lookup(mine);
     users.push(...found.map(label => label || "Thunderbird"));
   } catch {
     // Lookup unavailable: only own duplicates are reported.

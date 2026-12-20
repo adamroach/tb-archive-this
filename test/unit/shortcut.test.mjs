@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parse, canonical, display, fromKeyboardEvent, fromLegacy } from "../../addon/shared/shortcut.js";
+import { readFileSync } from "node:fs";
+import { KEYS, parse, canonical, display, fromKeyboardEvent, fromLegacy } from "../../addon/shared/shortcut.js";
 
 test("parse/canonical", () => {
   assert.equal(canonical("Shift+Ctrl+M"), "Ctrl+Shift+M");
@@ -47,4 +48,15 @@ test("fromLegacy", () => {
   assert.equal(fromLegacy("alt", "/"), "Alt+Slash");
   assert.equal(fromLegacy("alt", ""), "");
   assert.equal(fromLegacy("alt", "§"), "");
+});
+
+test("the extendedCommands Experiment accepts every key the options page offers", () => {
+  const dir = new URL("../../addon/experiments/extendedCommands/", import.meta.url);
+  const [{ types }] = JSON.parse(readFileSync(new URL("schema.json", dir), "utf8"));
+  const pattern = new RegExp(types.find(type => type.id == "Shortcut").pattern);
+  const script = readFileSync(new URL("parent.js", dir), "utf8");
+  for (const key of KEYS) {
+    assert.match(`Ctrl+Alt+${key}`, pattern);
+    assert.ok(/^([A-Z0-9]|F\d+)$/.test(key) || script.includes(`    ${key}: "VK_`), `${key} has a key code`);
+  }
 });

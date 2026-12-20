@@ -47,7 +47,7 @@
         "parameters": [
           {
             "name": "shortcut",
-            "type": "string"
+            "$ref": "Shortcut"
           }
         ]
       }

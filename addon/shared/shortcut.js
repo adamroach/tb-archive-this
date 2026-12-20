@@ -1,6 +1,7 @@
 // Shortcut strings in the extendedCommands grammar ("Ctrl+Shift+M", "Q", "Alt+Slash"): parsing, canonical form,
 // display, recording from keyboard events, and conversion from Archive This 1.x key prefs.
-// Pure module: used by the background, the options page and the unit tests.
+// Pure module: used by the background, the options page and the unit tests. Experiments can't import it, so
+// experiments/extendedCommands has its own table of key codes.
 
 export const MODIFIERS = ["Ctrl", "MacCtrl", "Alt", "Shift", "Meta"];
 
