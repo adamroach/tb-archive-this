@@ -6,6 +6,21 @@ import { FolderHistory } from "../shared/history.js";
 
 const OPERATORS = { 0: "is", 1: "contains", 2: "beginsWith" };
 
+const ADDRESS_HEADERS = ["From", "To", "Cc", "To or Cc", "To/Cc/From/Bcc", "To/From"];
+
+/**
+ * 1.x compared "is" and "begins with" to the whole header ("Name <user@host>"). Thunderbird compares the name and the
+ * address separately, so such a value must be reduced to the address. Returns null if the value names several people,
+ * which no Thunderbird filter can match.
+ */
+function addressValue(value) {
+  const [name, address, ...more] = value.split("<");
+  if (more.length) {
+    return null;
+  }
+  return address?.replace(/>.*/, "").trim() || name.trim();
+}
+
 /** Legacy rule header → filter conditions (one or two) and whether they are OR-ed. */
 function conditionsFor(header, operator, value) {
   switch (header) {
@@ -48,15 +63,16 @@ export function convertRules(filtersPref, folders, nameFor) {
     if (!text) {
       continue;
     }
-    const [header, comparator, value, uri] = text.split("|");
+    const [header, comparator, rawValue, uri] = text.split("|");
     const operator = OPERATORS[comparator];
+    const value = operator != "contains" && ADDRESS_HEADERS.includes(header) ? addressValue(rawValue ?? "") : rawValue;
     const folder = folders[uri];
     if (!header || !value || !operator) {
       skipped.push({ text, reason: "invalid" });
       continue;
     }
     if (!folder) {
-      skipped.push({ text: `${header}: ${value} → ${uri}`, reason: "invalidFolder" });
+      skipped.push({ text: `${header}: ${rawValue} → ${uri}`, reason: "invalidFolder" });
       continue;
     }
     definitions.push({

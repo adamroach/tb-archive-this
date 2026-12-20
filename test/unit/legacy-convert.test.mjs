@@ -68,3 +68,19 @@ test("presets + keys → bindings", () => {
   assert.deepEqual(skipped.map(s => s.reason), ["invalidFolder", "invalid"]);
   assert.deepEqual(convertBindings(null, null, {}), { bindings: [], skipped: [] });
 });
+
+test("address rules: Thunderbird compares name and address separately", () => {
+  const uri = "imap://me@imap.example.com/INBOX/bar";
+  const convert = (header, comparator, value) => {
+    const { definitions, skipped } = convertRules(`${header}|${comparator}|${value}|${uri}`, folders, nameFor);
+    return definitions[0]?.conditions[0].value ?? skipped[0].reason;
+  };
+  assert.equal(convert("From", 0, "N <n@example.net>"), "n@example.net");
+  assert.equal(convert("From", 2, "N <n@example"), "n@example");
+  assert.equal(convert("To", 2, "<n@example"), "n@example");
+  assert.equal(convert("Cc", 2, "N <"), "N");
+  assert.equal(convert("From", 0, "n@example.net"), "n@example.net");
+  assert.equal(convert("To", 0, "A <a@example.net>, B <b@example.net>"), "invalid");
+  assert.equal(convert("From", 1, "N <n@example.net>"), "N <n@example.net>");
+  assert.equal(convert("Subject", 0, "a <b>"), "a <b>");
+});
