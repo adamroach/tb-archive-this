@@ -314,7 +314,11 @@ var extendedCommands = (() => {
       const isActive = isMailTabActive(win);
       const isTyping = isTextFieldFocused();
       for (const key of win.document.getElementById(this.keysetId)?.children ?? []) {
-        key.toggleAttribute("disabled", !isActive || (isTyping && key.dataset.bare == "true"));
+        if (!isActive || (isTyping && key.dataset.bare == "true")) {
+          key.setAttribute("disabled", "true"); // Thunderbird 148 ignores other values
+        } else {
+          key.removeAttribute("disabled");
+        }
       }
     };
 
