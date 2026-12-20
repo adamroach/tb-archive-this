@@ -93,5 +93,21 @@ press(m, "0")
 wait_for(lambda: subjects("account1://Archive") == ["one", "two"], what="bare key in the message list")
 check(True, "a bare digit works in the message list")
 
+# --- Folder changes are followed ---
+RENAME = """const root = MailServices.folderLookup.getFolderForURL(arguments[0]);
+for (const [path, name] of arguments[1]) {
+  let folder = root;
+  for (const part of path.split("/")) folder = folder.getChildNamed(part);
+  folder.rename(name, null);
+}"""
+ROOT_URI = "mailbox://nobody@Local%20Folders"
+set_bindings(move_to("p", "Alt+Shift+1", "/Archive"), move_to("d", "Alt+Shift+2", "/Doomed"))
+wait_for(lambda: commands(m) == ["d", "p"], what="folder bindings")
+bg(m, """await browser.storage.local.set({history: {}}); return 1;""")
+m.js(RENAME, [ROOT_URI, [["Archive", "Archive2"], ["Doomed", "Doomed2"]]])
+wait_for(lambda: {k: b["target"]["folder"]["path"] for k, b in get_bindings().items()} == {"p": "/Archive2", "d": "/Doomed2"},
+         what="both renames followed")
+check(True, "two renames in a row are both followed")
+
 m.quit()
 sys.exit(1 if check.failed else 0)

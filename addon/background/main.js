@@ -12,6 +12,16 @@ import { FolderHistory } from "../shared/history.js";
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
 
+/** Returns a function that runs async tasks one after another, in the order they were passed. */
+function serialQueue() {
+  let last = Promise.resolve();
+  return task => {
+    const result = last.then(task);
+    last = result.catch(() => {});
+    return result;
+  };
+}
+
 class App {
   settings = new Settings();
   folders = new FolderIndex();
@@ -31,20 +41,25 @@ class App {
     return app;
   }
 
-  async history() {
-    this.#history ??= new FolderHistory((await browser.storage.local.get("history")).history ?? {});
+  /** The one FolderHistory everybody shares. Only the background changes it. */
+  history() {
+    this.#history ??= browser.storage.local.get("history").then(({ history }) => new FolderHistory(history));
     return this.#history;
   }
 
-  async saveHistory(history = this.#history) {
-    this.#history = history;
-    await browser.storage.local.set({ history: history.toJSON() });
+  async saveHistory() {
+    await browser.storage.local.set({ history: (await this.history()).toJSON() });
+  }
+
+  async replaceHistory(history) {
+    this.#history = Promise.resolve(history);
+    await this.saveHistory();
   }
 
   /** Migrates once, then registers shortcuts and menus. Harmless to repeat. */
   async setup() {
     try {
-      await migrate(this.settings, h => this.saveHistory(h), { isMac: this.isMac });
+      await migrate(this.settings, h => this.replaceHistory(h), { isMac: this.isMac });
     } catch (e) {
       log.error("migration failed", e);
     }
@@ -71,12 +86,11 @@ class App {
     return binding.action;
   }
 
-  #refreshing = Promise.resolve();
+  #refreshQueue = serialQueue();
 
   /** Serialized: storage changes and setup may ask for it concurrently. */
   refresh() {
-    this.#refreshing = this.#refreshing.then(() => this.#refresh()).catch(e => log.error("refresh", e));
-    return this.#refreshing;
+    return this.#refreshQueue(() => this.#refresh());
   }
 
   async #refresh() {
@@ -151,9 +165,6 @@ class App {
 
   async onStorageChanged(changes) {
     const keys = this.settings.applyChanges(changes);
-    if (changes.history) {
-      this.#history = null;
-    }
     if (keys.includes("debug")) {
       log.enabled = this.settings.data.debug;
     }
@@ -162,8 +173,19 @@ class App {
     }
   }
 
+  /** Folder events come in bursts. Each handler reads, changes and writes settings, so they must not overlap. */
+  #folderQueue = serialQueue();
+
+  onFolderReplaced(oldFolder, newFolder) {
+    return this.#folderQueue(() => this.#replaceFolder(oldFolder, newFolder));
+  }
+
+  onFolderDeleted(folder) {
+    return this.#folderQueue(() => this.#removeFolder(folder));
+  }
+
   /** A folder moved or was renamed: follow it in bindings and history. */
-  async onFolderReplaced(oldFolder, newFolder) {
+  async #replaceFolder(oldFolder, newFolder) {
     this.folders.invalidate();
     const ref = { id: newFolder.id, accountId: newFolder.accountId, path: newFolder.path };
     let changed = false;
@@ -174,14 +196,14 @@ class App {
       }
       return b;
     });
-    (await this.history()).replaceFolder(oldFolder.id, newFolder.id);
-    await this.saveHistory();
     if (changed) {
       await this.settings.set({ bindings }); // storage.onChanged → refresh
     }
+    (await this.history()).replaceFolder(oldFolder.id, newFolder.id);
+    await this.saveHistory();
   }
 
-  async onFolderDeleted(folder) {
+  async #removeFolder(folder) {
     this.folders.invalidate();
     (await this.history()).removeFolder(folder.id);
     await this.saveHistory();
