@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Verplaatst geselecteerde berichten naar de juiste archiefmap",
+    "message": "Berichten archiveren met het toetsenbord: filters uitvoeren, berichten verplaatsen of kopiëren door een map te zoeken en toetsen aan mappen koppelen",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Przenosi zaznaczone wiadomości do odpowiedniego folderu archiwum",
+    "message": "Porządkuj pocztę z klawiatury: uruchamiaj filtry, przenoś i kopiuj wiadomości, wyszukując folder, i przypisuj klawisze do folderów",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

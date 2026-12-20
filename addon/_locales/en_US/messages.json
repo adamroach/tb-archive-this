@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Moves selected messages into the appropriate archive folder",
+    "message": "File mail with the keyboard: run message filters, move or copy messages with a folder picker, and bind keys to folders",
     "description": "Add-on description shown in the Add-ons Manager"
   },
   "recordShortcut": {

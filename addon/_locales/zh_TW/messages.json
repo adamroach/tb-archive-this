@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "將選取的郵件移至適當的封存資料夾",
+    "message": "用鍵盤整理郵件：執行規則表、搜尋資料夾以移動或複製郵件，並為資料夾指定快速鍵",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

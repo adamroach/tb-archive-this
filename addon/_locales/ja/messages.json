@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "選択したメッセージを適切なアーカイブフォルダーへ移動します",
+    "message": "キーボードでメールを整理します。フィルタの実行、フォルダを検索してのメッセージの移動とコピー、フォルダへのキーの割り当てができます",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

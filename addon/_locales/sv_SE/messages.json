@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Flyttar markerade meddelanden till lämplig arkivmapp",
+    "message": "Sortera e-post med tangentbordet: kör filter, flytta eller kopiera meddelanden genom att söka efter en mapp och koppla tangenter till mappar",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

@@ -2,16 +2,16 @@
   "extensionDescription": {
     "description": "Add-on description shown in the Add-ons Manager",
     "messages": {
-      "en_US": "Moves selected messages into the appropriate archive folder",
-      "de": "Verschiebt ausgewählte Nachrichten in den passenden Archivordner",
-      "fr": "Déplace les messages sélectionnés vers le dossier d'archive approprié",
-      "ja": "選択したメッセージを適切なアーカイブフォルダーへ移動します",
-      "nl": "Verplaatst geselecteerde berichten naar de juiste archiefmap",
-      "pl": "Przenosi zaznaczone wiadomości do odpowiedniego folderu archiwum",
-      "ru": "Перемещает выбранные сообщения в подходящую папку архива",
-      "es_ES": "Mueve los mensajes seleccionados a la carpeta de archivo adecuada",
-      "sv_SE": "Flyttar markerade meddelanden till lämplig arkivmapp",
-      "zh_TW": "將選取的郵件移至適當的封存資料夾"
+      "en_US": "File mail with the keyboard: run message filters, move or copy messages with a folder picker, and bind keys to folders",
+      "de": "Nachrichten mit der Tastatur ablegen: Filter anwenden, Nachrichten per Ordnersuche verschieben oder kopieren und Tasten mit Ordnern belegen",
+      "fr": "Classez vos messages au clavier : exécutez les filtres, déplacez ou copiez des messages en cherchant un dossier, et associez des touches à des dossiers",
+      "ja": "キーボードでメールを整理します。フィルタの実行、フォルダを検索してのメッセージの移動とコピー、フォルダへのキーの割り当てができます",
+      "nl": "Berichten archiveren met het toetsenbord: filters uitvoeren, berichten verplaatsen of kopiëren door een map te zoeken en toetsen aan mappen koppelen",
+      "pl": "Porządkuj pocztę z klawiatury: uruchamiaj filtry, przenoś i kopiuj wiadomości, wyszukując folder, i przypisuj klawisze do folderów",
+      "ru": "Раскладывайте почту с клавиатуры: выполняйте фильтры, перемещайте и копируйте сообщения с поиском папки, назначайте клавиши папкам",
+      "es_ES": "Archive el correo con el teclado: aplique filtros, mueva o copie mensajes buscando una carpeta y asigne teclas a carpetas",
+      "sv_SE": "Sortera e-post med tangentbordet: kör filter, flytta eller kopiera meddelanden genom att söka efter en mapp och koppla tangenter till mappar",
+      "zh_TW": "用鍵盤整理郵件：執行規則表、搜尋資料夾以移動或複製郵件，並為資料夾指定快速鍵"
     }
   },
   "recordShortcut": {

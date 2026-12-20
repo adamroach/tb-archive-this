@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Перемещает выбранные сообщения в подходящую папку архива",
+    "message": "Раскладывайте почту с клавиатуры: выполняйте фильтры, перемещайте и копируйте сообщения с поиском папки, назначайте клавиши папкам",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Mueve los mensajes seleccionados a la carpeta de archivo adecuada",
+    "message": "Archive el correo con el teclado: aplique filtros, mueva o copie mensajes buscando una carpeta y asigne teclas a carpetas",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

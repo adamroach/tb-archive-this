@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Déplace les messages sélectionnés vers le dossier d'archive approprié",
+    "message": "Classez vos messages au clavier : exécutez les filtres, déplacez ou copiez des messages en cherchant un dossier, et associez des touches à des dossiers",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },

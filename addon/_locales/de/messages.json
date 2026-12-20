@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {
-    "message": "Verschiebt ausgewählte Nachrichten in den passenden Archivordner",
+    "message": "Nachrichten mit der Tastatur ablegen: Filter anwenden, Nachrichten per Ordnersuche verschieben oder kopieren und Tasten mit Ordnern belegen",
     "description": "Add-on description shown in the Add-ons Manager",
     "comment": "this field has been machine translated and not yet checked by a human native speaker."
   },
