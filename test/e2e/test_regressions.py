@@ -224,6 +224,24 @@ wait_for(lambda: not m.js(EDITOR), what="filter editor closing")
 wait_for(lambda: m.js(HEADERS) == "", what="header list restored")
 check(True, "cancelling the filter editor leaves the header list alone")
 
+# --- The options page keeps keyboard focus ---
+bg(m, "browser.windows.create({type: 'popup', url: '/ui/options/options.html', width: 900, height: 900}); return 1;")
+OPTIONS_DOC = """const win = [...Services.wm.getEnumerator(null)].find(w =>
+    w.document.querySelector("browser")?.currentURI?.spec.includes("options.html"));
+const doc = win?.document.querySelector("browser").contentDocument;
+"""
+wait_for(lambda: m.js(OPTIONS_DOC + "return doc?.querySelectorAll('.binding').length;"), what="options page")
+old = m.js(OPTIONS_DOC + """const box = doc.querySelector(".binding input[value=Alt]");
+doc.defaultView.oldRow = box.closest(".binding");
+box.focus();
+box.click();""")
+wait_for(lambda: m.js(OPTIONS_DOC + "return !doc.defaultView.oldRow.isConnected;"), what="row being replaced")
+check(m.js(OPTIONS_DOC + "return doc.activeElement.value;") == "Alt", "changing a binding keeps keyboard focus")
+m.js(OPTIONS_DOC + "win.close();")
+set_bindings({"id": "run", "shortcut": "Alt+Shift+5", "action": "runFilters"})
+wait_for(lambda: commands(m) == ["run"], what="run filters binding")
+time.sleep(1)
+
 # --- Disabling the add-on closes its filter editor ---
 press(m, "Alt+Shift+5")
 wait_for(lambda: m.js(EDITOR), what="filter editor")

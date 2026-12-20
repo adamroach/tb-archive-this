@@ -156,6 +156,7 @@ function onRecordKey(e) {
 async function renderRow(binding) {
   const row = document.getElementById("binding-row").content.firstElementChild.cloneNode(true);
   localize(row);
+  row.dataset.id = binding.id;
   const parsed = parse(binding.shortcut, { isMac });
 
   const record = row.querySelector(".record");
@@ -250,8 +251,21 @@ async function render() {
     rows.push(await renderRow(b));
   }
   if (seq == renderSeq) {
-    document.getElementById("bindings").replaceChildren(...rows);
+    const list = document.getElementById("bindings");
+    const focused = focusedControl(list);
+    list.replaceChildren(...rows);
+    if (focused) {
+      (controls(rows.find(r => r.dataset.id == focused.id))[focused.index] ?? document.getElementById("add-binding")).focus();
+    }
   }
+}
+
+const controls = row => [...(row?.querySelectorAll("button, input, select") ?? [])];
+
+/** Binding id of the row that has focus, and which of its controls, to restore focus after rendering. */
+function focusedControl(list) {
+  const row = document.activeElement.closest(".binding");
+  return list.contains(row) ? { id: row.dataset.id, index: controls(row).indexOf(document.activeElement) } : null;
 }
 
 async function update() {
