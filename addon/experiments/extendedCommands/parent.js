@@ -341,6 +341,8 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
       win.removeEventListener("keydown", this.onKeyDown, true);
     }
     this.windows.clear();
+    // Covers all Experiments of this add-on: an update must not run the old version's cached scripts.
+    Services.obs.notifyObservers(null, "startupcache-invalidate");
   }
 
   get listenerId() {
