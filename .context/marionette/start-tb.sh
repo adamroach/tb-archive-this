@@ -26,6 +26,8 @@ user_pref("mail.winsearch.firstRunDone", true);
 user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("toolkit.telemetry.reportingpolicy.firstRun", false);
 PREFS
+# Thunderbird 153+ ignores -remote-allow-system-access without this.
+export MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1
 LOG="$(dirname "$PROFILE")/tb-$PORT.log"
 "$TB" -profile "$PROFILE" -no-remote -marionette -remote-allow-system-access >"$LOG" 2>&1 &
 echo "pid=$! profile=$PROFILE log=$LOG"
