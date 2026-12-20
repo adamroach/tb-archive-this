@@ -2,7 +2,7 @@
 - Implementation:
   - Complete, reviewed (submission-review.md) and published on GitHub. Not yet submitted to ATN.
   - Before submitting: `make build` (dist/ isn't in git), then enter `submission/privacy-policy.txt` and
-    `submission/reviewer-notes.md` on ATN. Recommended first: upgrade a real 1.5.0.0 install.
+    `submission/reviewer-notes.md` on ATN.
   - Supports 153 and later. All tests pass on 153.9.0esr, 162.0 and 163.0b4 (macOS, 2026-12-20). No `strict_max_version`, by decision of the author (2026-12-20).
   - Tests:
     - Commands: run `make` for a list. `make check` runs everything on the local Thunderbird.
@@ -11,12 +11,13 @@
       `E2E_LINUX=x11|wayland` (testing-on-linux.md). Run both platforms after UI or shortcut changes.
     - `test/e2e/test_filter_actions.py`: reply, forward, POP and thread actions, with fake servers (mail_servers.py).
       macOS only: the container can't reach them. Timed out once on 162 at "reply and forward"; not reproduced.
+  - Upgrade from a real 1.5.0.0 install: verified 2026-12-20 on a copy of the author's profile (162.0, network blocked):
+    all rules with an existing folder, keys and learned folders imported; the rest reported; nothing repeated on restart.
   - Not yet verified:
     - The `extensionDescription` translations (by Claude) need a native speaker's check;
     - Browse tree keyboard navigation (picker and options chooser);
-    - IMAP accounts;
+    - IMAP accounts while connected;
     - Windows shortcut handling; Linux desktop-environment shortcut conflicts (needs a full desktop VM);
-    - an upgrade over a real 1.5.0.0 install (prefs migration itself is covered by test_migration.py);
     - out-of-process (`extensions.webextensions.remote=true`) runs.
 - ATN listing assets: `submission/` (reviewer notes, privacy policy, summary, about, captions, screenshots/{macos,linux}). Regenerate the screenshots with
   `E2E_DIR=<scratch> [E2E_LINUX=x11] python3 tools/screenshots.py [port]` (throwaway profile, light mode, 1280×800).

@@ -64,7 +64,7 @@ Archive This collects nothing and makes no network connections of its own. See t
   [Marionette](.context/testing-with-marionette.md) and [on Linux](.context/testing-on-linux.md).
 
 Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, and 163.0 beta 4 on macOS, with local folders. The
-filter actions for POP accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts.
+filter actions for POP accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts while connected to a server.
 
 ## Archive This 1.x
 [v1/](v1/) has the old version, for Thunderbird 68, with its history. It is no longer maintained. `make` in that folder

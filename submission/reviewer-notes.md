@@ -104,5 +104,6 @@ language. Only the user can send it.
 
 **Tested with** Thunderbird 153.9.0 ESR, 162.0 and 163.0 beta 4 on macOS, and 153.9.0 ESR and 162.0 on
 Linux (X11 and Wayland), with local folders. The
-actions for POP accounts and for sending mail were tested on macOS with local test servers. The import was tested with
-1.x settings written to a new profile. Not tested yet: Windows, and IMAP accounts.
+actions for POP accounts and for sending mail were tested on macOS with local test servers. The import was
+tested with a copy of a real profile that had 1.5.0.0 installed, and with 1.x settings written to a new profile. Not tested yet: Windows, and IMAP
+accounts while connected to a server.
