@@ -126,5 +126,22 @@ wait_for(lambda: bg(m, "return (await browser.folders.query({path: '/Trash/Doome
 time.sleep(1)
 check(get_bindings()["d"]["target"] == folder_target("/Doomed2"), "a binding doesn't follow its folder into the trash")
 
+# --- A message opened from a file has no folder ---
+PICKERS = """return [...Services.wm.getEnumerator(null)].filter(w =>
+    w.document.querySelector("browser")?.currentURI?.spec.includes("/ui/picker/picker.html")).length;"""
+PICKER_DOC = """const win = [...Services.wm.getEnumerator(null)].find(w =>
+    w.document.querySelector("browser")?.currentURI?.spec.includes("/ui/picker/picker.html"));
+const doc = win?.document.querySelector("browser").contentDocument;
+"""
+set_bindings({"id": "pick", "shortcut": "Alt+Shift+3", "action": "picker", "mode": "move"})
+wait_for(lambda: commands(m) == ["pick"], what="picker binding")
+bg(m, """const file = new File([arg], "x.eml", {type: "message/rfc822"});
+await browser.messageDisplay.open({file, location: "tab", active: true}); return 1;""", msg(9, "F <f@x.org>", "file")["raw"])
+time.sleep(1)
+press(m, "Alt+Shift+3", focus=None)
+time.sleep(1.5)
+check(m.js(PICKERS) == 0, "no picker for a message opened from a file")
+bg(m, "const [tab] = await browser.tabs.query({active: true, currentWindow: true}); await browser.tabs.remove(tab.id); return 1;")
+
 m.quit()
 sys.exit(1 if check.failed else 0)

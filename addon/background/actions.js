@@ -25,8 +25,15 @@ export class Actions {
     this.saveHistory = saveHistory;
   }
 
-  /** Selected messages of a mail tab, or the displayed message(s) of a message tab/window. */
+  /**
+   * Selected messages of a mail tab, or the displayed message(s) of a message tab/window. Messages opened from a file
+   * are left out: they have no folder to move from and no account whose filters could run.
+   */
   async selection(tab) {
+    return (await this.#displayed(tab)).filter(m => m.folder);
+  }
+
+  async #displayed(tab) {
     try {
       if (tab?.type == "mail") {
         return await listAll(await browser.mailTabs.getSelectedMessages(tab.id));
