@@ -13,7 +13,6 @@ var extendedCommands = (() => {
 
 var { ExtensionCommon } = ChromeUtils.importESModule("resource://gre/modules/ExtensionCommon.sys.mjs");
 var { AppConstants } = ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs");
-var { ExtensionParent } = ChromeUtils.importESModule("resource://gre/modules/ExtensionParent.sys.mjs");
 var { ExtensionSupport } = ChromeUtils.importESModule("resource:///modules/ExtensionSupport.sys.mjs");
 var { ExtensionError } = ChromeUtils.importESModule("resource://gre/modules/ExtensionUtils.sys.mjs").ExtensionUtils;
 
@@ -394,7 +393,7 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
         key.setAttribute("oncommand", "//");
         key.dataset.command = command.name;
         key.dataset.bare = ShortcutKeys.isBareOrShiftOnly(parsed);
-        key.addEventListener("command", () => this.emitter.emit("command", command.name));
+        key.addEventListener("command", () => this.onCommandKey(win, command.name));
         keyset.appendChild(key);
       }
     }
@@ -423,16 +422,19 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
     return result;
   }
 
+  onCommandKey(win, name) {
+    // Look the tab up now: waking the background takes time, in which the user may switch windows or tabs.
+    const nativeTab = win.document.getElementById("tabmail")?.selectedTab ?? win;
+    this.emitter.emit("command", name, this.extension.tabManager.convert(nativeTab));
+  }
+
   PERSISTENT_EVENTS = {
     onCommand({ fire }) {
-      const { extension } = this;
-      const listener = async (event, name) => {
+      const listener = async (event, name, tab) => {
         if (fire.wakeup) {
           await fire.wakeup();
         }
-        const { tabTracker } = ExtensionParent.apiManager.global;
-        const nativeTab = tabTracker.activeTab;
-        fire.async(name, nativeTab ? extension.tabManager.convert(nativeTab) : null);
+        fire.async(name, tab);
       };
       this.emitter.on("command", listener);
       return {
