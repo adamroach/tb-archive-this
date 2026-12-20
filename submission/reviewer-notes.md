@@ -42,9 +42,13 @@ set tags. Add-ons can't offer the same. The `commands` API has three limits:
 - Its commands are a fixed list in the manifest, so users can't add their own, such as one key per folder.
 - It can't tell which shortcuts are already in use, so an add-on can't warn about conflicts.
 
-None of this is specific to Archive This. Any add-on for sorting, tagging or navigating mail has the same need, and so do
-people who find it hard to press several keys at once. We therefore kept this Experiment general: it knows nothing about
-folders or filters, only names, shortcuts and an event, much like `commands`. We hope that Thunderbird adds a similar
+None of this is specific to Archive This. Any add-on for sorting, tagging or navigating mail has the same need. It
+matters most for accessibility: for people who find a mouse slow, painful or impossible to use, one key press can
+replace dragging a message to a small target in a long folder list, or steering through nested menus, for every message.
+That takes a key for each thing they do often, which `commands` can't offer.
+
+We therefore kept this Experiment general: it knows nothing about folders or filters, only names, shortcuts and an
+event, much like `commands`. We hope that Thunderbird adds a similar
 API, for the benefit of many add-ons, and would gladly switch to it. Details, and ideas for such an API:
 https://github.com/adamroach/tb-archive-this/blob/main/docs/extendedCommands.md
 

@@ -29,7 +29,11 @@ only run in the message body, and extension pages only see keys while they have 
 - **Filing and triage:** "press 1 to 9 to file into a folder" (Archive This, and add-ons like Quick Folder Move).
 - **Navigation** in the style of Gmail or Vim: `j`, `k`, `e`, `#`.
 - **Tags and templates:** one key for each of the user's own.
-- **Accessibility:** people who find it hard to press several keys at once need single keys.
+- **Accessibility:** for people who find a mouse slow, painful or impossible to use, a key can replace the hardest
+  parts of handling mail: dragging a message to a small target in a long folder list, or steering through nested menus.
+  That is one key press instead of a series of precise movements, for every message. It only works if the user can have a
+  key for each thing they do often, such as each folder they file to. Single keys help further: Sticky Keys makes
+  combinations possible, but each modifier is still another key press.
 - **Any add-on with configurable shortcuts** needs to warn about conflicts.
 
 ## The API
