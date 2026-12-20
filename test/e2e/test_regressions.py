@@ -39,6 +39,19 @@ def move_to(id, shortcut, path="/Archive"):
     return {"id": id, "shortcut": shortcut, "action": "moveTo", "target": folder_target(path)}
 
 
+def notifications():
+    return [n["message"] for n in bg(m, "return Object.values(await browser.notifications.getAll());")]
+
+
+def clear_notifications():
+    """Also needed before pressing keys on Wayland, where Thunderbird's own alert window takes the focus."""
+    bg(m, """for (const id of Object.keys(await browser.notifications.getAll())) {
+  await browser.notifications.clear(id);
+}
+return 1;""")
+    time.sleep(0.5)
+
+
 def select(subjects):
     return bg(m, """
 const tab = (await browser.mailTabs.query({active: true, currentWindow: true}))[0];
@@ -164,7 +177,8 @@ const hdr = [...inbox.msgDatabase.enumerateMessages()].find(h => h.mime2DecodedS
 inbox.deleteMessages([hdr], null, true, false, null, false);""", [ROOT_URI])
 pick("Archive2")
 wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
-check(True, "the picker closes when the move fails")
+check(len(wait_for(notifications, what="notification")) == 1, "the picker closes when the move fails, and the user is told")
+clear_notifications()
 
 # --- Search folders are offered for "go", not as a destination ---
 m.js("""const { VirtualFolderHelper } = ChromeUtils.importESModule("resource:///modules/VirtualFolderWrapper.sys.mjs");
@@ -189,18 +203,15 @@ m.js(PICKER_DOC + "doc.getElementById('cancel').click();")
 wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
 
 # --- Failures are shown ---
-def notifications():
-    return [n["message"] for n in bg(m, "return Object.values(await browser.notifications.getAll());")]
-
-
-bg(m, "for (const id of Object.keys(await browser.notifications.getAll())) await browser.notifications.clear(id); return 1;")
+clear_notifications()
 set_bindings(move_to("gone", "Alt+Shift+4", "/Nowhere"))
 wait_for(lambda: commands(m) == ["gone"], what="binding to a missing folder")
 select(["five"])
 press(m, "Alt+Shift+4")
 wait_for(lambda: notifications() == ["INVALID FOLDER: /Nowhere"], what="notification")
+clear_notifications()
 check("five" in subjects("account1://Inbox"), "a binding to a missing folder moves nothing and says so")
-bg(m, "for (const id of Object.keys(await browser.notifications.getAll())) await browser.notifications.clear(id); return 1;")
+clear_notifications()
 script(m, "make-filter.js", {"server": "Local Folders", "name": "lost", "target": ROOT_URI + "/Nowhere",
                              "terms": [{"header": "subject", "op": "contains", "value": "five"}]})
 set_bindings({"id": "run", "shortcut": "Alt+Shift+5", "action": "runFilters"})
@@ -209,6 +220,7 @@ select(["five"])
 press(m, "Alt+Shift+5")
 wait_for(lambda: notifications() == ['Filter "lost": INVALID FOLDER'], what="notification")
 check(True, "a filter whose target folder is gone says so")
+clear_notifications()
 
 # --- Cancelling the prefilled filter editor changes nothing ---
 HEADERS = "return Services.prefs.getCharPref('mailnews.customHeaders', '');"

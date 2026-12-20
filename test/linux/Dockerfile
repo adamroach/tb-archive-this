@@ -2,7 +2,7 @@
 # (Xvfb + openbox) or a headless Wayland compositor (sway), with xdotool / wtype for real key presses.
 # Marionette is relayed by socat from 127.0.0.1:2828 to 0.0.0.0:2900. See .context/testing-on-linux.md.
 FROM --platform=linux/amd64 ubuntu:24.04
-ARG TB_VERSION=148.0.1
+ARG TB_VERSION=162.0
 ENV DEBIAN_FRONTEND=noninteractive LANG=en_US.UTF-8 TZ=UTC
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl xz-utils locales netcat-openbsd socat procps python3 \

@@ -17,6 +17,8 @@ user_pref("extensions.logging.enabled", true);
 user_pref("xpinstall.signatures.required", false);
 // Run extension pages in the parent process so bg-eval.js can reach the background page.
 user_pref("extensions.webextensions.remote", ${TB_EXT_REMOTE:-false});
+// Notifications in Thunderbird windows: the test container has no notification service.
+user_pref("alerts.useSystemBackend", false);
 user_pref("app.update.enabled", false);
 user_pref("app.update.auto", false);
 user_pref("mail.shell.checkDefaultClient", false);

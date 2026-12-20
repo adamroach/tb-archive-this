@@ -14,7 +14,7 @@ E2E_DIR = os.environ.get("E2E_DIR") or os.path.join(os.environ.get("TMPDIR", "/t
 
 
 LINUX = os.environ.get("E2E_LINUX")  # "x11" | "wayland": run Thunderbird in the test/linux container
-IMAGE = os.environ.get("E2E_IMAGE", "archive-this-tb:148")
+IMAGE = os.environ.get("E2E_IMAGE", "archive-this-tb:162")
 CONTAINER = None
 
 
@@ -84,6 +84,9 @@ def press(m, shortcut, focus="threadTree"):
         k = XDO_KEYS.get(key, key.lower() if len(key) == 1 else key)
         if LINUX == "wayland":
             args = " ".join(f"-M {names[x]}" for x in mods) + f" -k {k} " + " ".join(f"-m {names[x]}" for x in reversed(mods))
+            # Sway doesn't let a window raise itself, so give the 3-pane window the keyboard focus first.
+            in_container("""SWAYSOCK=$(ls $XDG_RUNTIME_DIR/sway-ipc.*) swaymsg '[title="Mozilla Thunderbird$"] focus'""")
+            time.sleep(0.3)
             in_container(f"wtype {args}")
         else:
             in_container("xdotool search --onlyvisible --class thunderbird windowactivate --sync %1 2>/dev/null; "
