@@ -31,11 +31,22 @@ between the Experiment and the background would make its order and its error han
 review. Everything outside of filters uses the standard APIs: the keys and menu items that move or copy messages call
 `messages.move()` and `messages.copy()`.
 
-`extendedCommands`: the `commands` API can't replace it, for three reasons. It rejects shortcuts without Ctrl, Alt or
-Meta, which users of 1.x have. Its commands are a fixed list in the manifest, while users can bind keys to as many
-folders as they like. And it can't tell which shortcuts Thunderbird uses itself, so the options couldn't warn about
-conflicts. Like that API, the Experiment adds a `<keyset>` to the main and message
-windows. It never overrides a shortcut of Thunderbird, and keys without modifiers are off while a text field has focus.
+`extendedCommands`: Thunderbird itself is fast to use because single keys do the work: A archives, J marks as junk, 1 to 9
+set tags. Add-ons can't offer the same. The `commands` API has three limits:
+- It rejects shortcuts without Ctrl, Alt or Meta. That makes sense in a browser, where keys belong to web pages, but
+  less so in a message list, where Thunderbird uses such keys throughout.
+- Its commands are a fixed list in the manifest, so users can't add their own, such as one key per folder.
+- It can't tell which shortcuts are already in use, so an add-on can't warn about conflicts.
+
+None of this is specific to Archive This. Any add-on for sorting, tagging or navigating mail has the same need, and so do
+people who find it hard to press several keys at once. We therefore kept this Experiment general: it knows nothing about
+folders or filters, only names, shortcuts and an event, much like `commands`. We hope that Thunderbird adds a similar
+API, for the benefit of many add-ons, and would gladly switch to it. Our proposals are in the repository:
+[extended shortcuts](https://github.com/adamroach/tb-archive-this/blob/main/.context/experiment-extended-shortcuts.md)
+and [shortcut lookup](https://github.com/adamroach/tb-archive-this/blob/main/.context/experiment-builtin-shortcut-lookup.md).
+
+Like `commands`, the Experiment adds a `<keyset>` to the main and message windows. It never overrides a shortcut of
+Thunderbird, and keys without modifiers are off while a text field has focus.
 
 `archiveThisLegacy`: one function that reads the preferences `archive-this.*` and the file `archive_this.sqlite` in the
 profile. It never changes or deletes them.
