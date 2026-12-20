@@ -3,7 +3,8 @@
   - Complete; fixes from the submission review are done. Build: `node tools/build.mjs` → `dist/archive_this-2.0.0-tb.xpi`.
   - Supports 153 and later. No `strict_max_version`, by decision of the author (2026-12-20).
   - Tests:
-    - `node --test 'test/unit/*.test.mjs'`: pure modules.
+    - Commands: run `make` for a list. `make check` runs everything on the local Thunderbird.
+    - `test/unit/`: pure modules.
     - `test/e2e/test_{migration,actions,regressions}.py`: locally (testing-with-marionette.md) or on Linux with
       `E2E_LINUX=x11|wayland` (testing-on-linux.md). Run both platforms after UI or shortcut changes.
     - `test/e2e/test_filter_actions.py`: reply, forward, POP and thread actions, with fake servers (mail_servers.py).

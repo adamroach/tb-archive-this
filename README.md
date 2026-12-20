@@ -18,7 +18,7 @@ Requires Thunderbird 153 or later. The released version is on
 To build the add-on yourself you need Node.js 22.2 or later, and nothing else:
 
 ```sh
-node tools/build.mjs        # writes dist/archive_this-<version>-tb.xpi
+make build        # or: node tools/build.mjs; writes dist/archive_this-<version>-tb.xpi
 ```
 
 In Thunderbird, open **Add-ons and Themes**, choose **Install Add-on From File…** from the gear menu, and pick the
@@ -53,14 +53,15 @@ Archive This collects nothing and makes no network connections of its own. See t
 - `addon/` is the add-on: plain JavaScript, with no build step other than zipping.
   [submission/reviewer-notes.md](submission/reviewer-notes.md) says where to start reading, and why each Experiment is
   needed.
-- `node --test 'test/unit/*.test.mjs'`: unit tests.
-- `python3 test/e2e/test_actions.py`, and the other `test_*.py` files there: end-to-end tests in a real Thunderbird
-  with a throwaway profile. They never touch your own. Set `TB` to the path of another Thunderbird.
+- `make test`: unit tests.
+- `make e2e`: end-to-end tests in a real Thunderbird with a throwaway profile. They never touch your own. Add
+  `MOZ_HEADLESS=1` to run them without windows, and `TB=<path>` to use another Thunderbird.
+- `make` lists the other commands.
 - [.context/](.context/CONTEXT.md) has notes on the design, and on testing with
   [Marionette](.context/testing-with-marionette.md) and [on Linux](.context/testing-on-linux.md).
 
-Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, with local folders. The filter actions for POP
-accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts.
+Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, and 163.0 beta 4 on macOS, with local folders. The
+filter actions for POP accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts.
 
 ## Archive This 1.x
 [v1/](v1/) has the old version, for Thunderbird 68, with its history. It is no longer maintained. `make` in that folder
