@@ -3,7 +3,9 @@
   - Complete, reviewed (submission-review.md) and published on GitHub. Not yet submitted to ATN.
   - Before submitting: `make build` (dist/ isn't in git), then enter `submission/privacy-policy.txt` and
     `submission/reviewer-notes.md` on ATN.
-  - Supports 153 and later. All tests pass on 153.9.0esr, 162.0 and 163.0b4 (macOS, 2026-12-20). No `strict_max_version`, by decision of the author (2026-12-20).
+  - Supports 148 and later (the author uses 148). All tests pass on 148.0.1, 153.9.0esr, 162.0 and 163.0b4 (macOS,
+    2026-12-20); 149 to 152 are untested. No `strict_max_version`, by decision of the author.
+  - On 148, a `<key>` is only disabled by `disabled="true"`, not by an empty attribute.
   - Tests:
     - Commands: run `make` for a list. `make check` runs everything on the local Thunderbird.
     - `test/unit/`: pure modules.
@@ -11,7 +13,7 @@
       `E2E_LINUX=x11|wayland` (testing-on-linux.md). Run both platforms after UI or shortcut changes.
     - `test/e2e/test_filter_actions.py`: reply, forward, POP and thread actions, with fake servers (mail_servers.py).
       macOS only: the container can't reach them. Timed out once on 162 at "reply and forward"; not reproduced.
-  - Upgrade from a real 1.5.0.0 install: verified 2026-12-20 on a copy of the author's profile (162.0, network blocked):
+  - Upgrade from a real 1.5.0.0 install: verified 2026-12-20 on a copy of the author's profile (148.0.1 and 162.0, network blocked):
     all rules with an existing folder, keys and learned folders imported; the rest reported; nothing repeated on restart.
   - Not yet verified:
     - The `extensionDescription` translations (by Claude) need a native speaker's check;

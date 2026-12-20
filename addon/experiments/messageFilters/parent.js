@@ -144,7 +144,7 @@ var messageFilters = (() => {
     const template = action.strValue;
     for (const hdr of msgHdrs) {
       if (compose.replyWithTemplate.length == 4) {
-        compose.replyWithTemplate(hdr, template, msgWindow, folder.server); // Thunderbird 153 ESR
+        compose.replyWithTemplate(hdr, template, msgWindow, folder.server); // up to Thunderbird 153 ESR
       } else {
         compose.replyWithTemplate(hdr, template, folder.server);
       }

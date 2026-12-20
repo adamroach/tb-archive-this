@@ -12,7 +12,7 @@ A Thunderbird add-on for filing mail with the keyboard:
 ![Folder picker](submission/screenshots/macos/1-folder-picker.png)
 
 ## Install
-Requires Thunderbird 153 or later. The released version is on
+Requires Thunderbird 148 or later. The released version is on
 [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/archive-this/).
 
 To build the add-on yourself you need Node.js 22.2 or later, and nothing else:
@@ -63,7 +63,7 @@ Archive This collects nothing and makes no network connections of its own. See t
 - [.context/](.context/CONTEXT.md) has notes on the design, and on testing with
   [Marionette](.context/testing-with-marionette.md) and [on Linux](.context/testing-on-linux.md).
 
-Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, and 163.0 beta 4 on macOS, with local folders. The
+Tested with Thunderbird 153.9.0 ESR and 162.0 on macOS and Linux, and 148.0.1 and 163.0 beta 4 on macOS, with local folders. The
 filter actions for POP accounts and for sending mail were only tested on macOS. Not tested yet: Windows, and IMAP accounts while connected to a server.
 
 ## Archive This 1.x

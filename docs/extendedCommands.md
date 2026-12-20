@@ -4,7 +4,7 @@
   [schema.json](../addon/experiments/extendedCommands/schema.json)
 - **Proposed for Thunderbird:** yes, as an API or as additions to `commands`
 - **Evidence:** behavior tested on Thunderbird 148 (macOS); the source it depends on was checked again in 153.9 ESR and
-  162. The Experiment itself is tested on 153.9 ESR, 162 and 163 beta 4.
+  162. The Experiment itself is tested on 148, 153.9 ESR, 162 and 163 beta 4.
 
 ## The problem
 Thunderbird is fast to use because single keys do the work: `A` archives, `J` marks as junk, `1` to `9` set tags.

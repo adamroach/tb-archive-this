@@ -1,6 +1,6 @@
 # Archive This 2.0.0
 
-Archive This has been rewritten for current Thunderbird (version 153 or later). Your settings from
+Archive This has been rewritten for current Thunderbird (version 148 or later). Your settings from
 Archive This 1.x are imported automatically the first time 2.0 starts. A summary of what was imported
 appears at the top of the Archive This options page.
 

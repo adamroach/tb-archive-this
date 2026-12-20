@@ -5,7 +5,7 @@
 - **Proposed for Thunderbird:** yes. Related request:
   [bug 1590025](https://bugzilla.mozilla.org/show_bug.cgi?id=1590025), "[API Request] Filtering API".
 - **Evidence:** behavior tested on Thunderbird 148 (macOS); the source it depends on was checked again in 153.9 ESR and
-  162. The Experiment itself is tested on 153.9 ESR, 162 and 163 beta 4. Background:
+  162. The Experiment itself is tested on 148, 153.9 ESR, 162 and 163 beta 4. Background:
   [builtin-filters.md](../.context/builtin-filters.md)
 
 ## The problem
