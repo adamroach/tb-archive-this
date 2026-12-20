@@ -5,7 +5,15 @@
 import { localize, t } from "../shared/i18n.js";
 import { FolderPicker } from "../shared/folder-picker.js";
 import { FolderIndex, SPECIALS } from "../../background/folders.js";
-import { KEYS, parse, format, canonical, display as displayShortcut, fromKeyboardEvent, metaName } from "../../shared/shortcut.js";
+import {
+  KEYS,
+  parse,
+  format,
+  canonical,
+  display as displayShortcut,
+  fromKeyboardEvent,
+  metaName,
+} from "../../shared/shortcut.js";
 import { openBugReport } from "./bug-report.js";
 
 const folders = new FolderIndex();
@@ -157,90 +165,95 @@ async function renderRow(binding) {
   const row = document.getElementById("binding-row").content.firstElementChild.cloneNode(true);
   localize(row);
   row.dataset.id = binding.id;
-  const parsed = parse(binding.shortcut, { isMac });
-
-  const record = row.querySelector(".record");
-  record.textContent = binding.shortcut ? display(binding.shortcut, { isMac }) : t("recordShortcut");
-  record.addEventListener("click", () => {
-    stopRecording();
-    recording = { binding, button: record };
-    record.classList.add("recording");
-    record.textContent = t("recordingShortcut");
-    window.addEventListener("keydown", onRecordKey, true);
-  });
-
-  const modifiers = row.querySelector(".modifiers");
-  const keySelect = row.querySelector(".key");
-  const fromControls = () => {
-    const set = new Set(
-      [...modifiers.querySelectorAll("input:checked")].map(i => i.value)
-    );
-    binding.shortcut = keySelect.value ? format({ modifiers: set, key: keySelect.value }) : "";
-    update();
-  };
-  for (const [name, label] of modifierList()) {
-    const box = Object.assign(document.createElement("input"), {
-      type: "checkbox",
-      value: name,
-      checked: !!parsed?.modifiers.has(name),
-    });
-    box.addEventListener("change", fromControls);
-    const l = document.createElement("label");
-    l.append(box, label);
-    modifiers.append(l);
-  }
-  keySelect.append(new Option("—", ""));
-  for (const key of KEYS) {
-    keySelect.append(new Option(display(key, { isMac }), key, false, parsed?.key == key));
-  }
-  keySelect.addEventListener("change", fromControls);
-
-  const actionSelect = row.querySelector(".action");
-  for (const a of ACTIONS) {
-    actionSelect.append(new Option(t(a.label), a.value, false, a.value == actionValue(binding)));
-  }
-  actionSelect.addEventListener("change", async () => {
-    const [action, mode] = actionSelect.value.split(":");
-    binding.action = action;
-    delete binding.mode;
-    if (mode) {
-      binding.mode = mode;
-    }
-    if (action == "moveTo" && !binding.target) {
-      binding.target = (await chooseTarget(null)) ?? undefined;
-    }
-    if (action != "moveTo") {
-      delete binding.target;
-    }
-    update();
-  });
-
-  const target = row.querySelector(".target");
-  if (binding.action == "moveTo") {
-    const label = await targetLabel(binding.target);
-    target.textContent = label.text;
-    target.classList.toggle("invalid", !!label.invalid);
-    target.addEventListener("click", async () => {
-      const chosen = await chooseTarget(binding.target);
-      if (chosen) {
-        binding.target = chosen;
-        update();
-      }
-    });
-  } else {
-    target.hidden = true;
-  }
-
+  renderRecordButton(row.querySelector(".record"), binding);
+  renderKeyControls(row.querySelector(".modifiers"), row.querySelector(".key"), binding);
+  renderActionSelect(row.querySelector(".action"), binding);
+  await renderTarget(row.querySelector(".target"), binding);
   row.querySelector(".remove").addEventListener("click", () => {
     bindings = bindings.filter(b => b != binding);
     update();
   });
-
-  const problem = await problemFor(binding);
-  const p = row.querySelector(".problem");
-  p.textContent = problem;
-  p.hidden = !problem;
+  const problem = row.querySelector(".problem");
+  problem.textContent = await problemFor(binding);
+  problem.hidden = !problem.textContent;
   return row;
+}
+
+/** Button that shows the shortcut, and records a new one when clicked. */
+function renderRecordButton(button, binding) {
+  button.textContent = binding.shortcut ? display(binding.shortcut, { isMac }) : t("recordShortcut");
+  button.addEventListener("click", () => {
+    stopRecording();
+    recording = { binding, button };
+    button.classList.add("recording");
+    button.textContent = t("recordingShortcut");
+    window.addEventListener("keydown", onRecordKey, true);
+  });
+}
+
+/** Modifier checkboxes and key dropdown: the other way to set the shortcut. */
+function renderKeyControls(modifiers, keySelect, binding) {
+  const shortcut = parse(binding.shortcut, { isMac });
+  for (const [name, label] of modifierList()) {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.value = name;
+    box.checked = !!shortcut?.modifiers.has(name);
+    const labelElement = document.createElement("label");
+    labelElement.append(box, label);
+    modifiers.append(labelElement);
+  }
+  keySelect.append(new Option("—", ""));
+  for (const key of KEYS) {
+    keySelect.append(new Option(display(key, { isMac }), key, false, shortcut?.key == key));
+  }
+  const onChange = () => {
+    const checked = [...modifiers.querySelectorAll("input:checked")].map(box => box.value);
+    binding.shortcut = keySelect.value ? format({ modifiers: new Set(checked), key: keySelect.value }) : "";
+    update();
+  };
+  modifiers.addEventListener("change", onChange);
+  keySelect.addEventListener("change", onChange);
+}
+
+function renderActionSelect(select, binding) {
+  for (const { value, label } of ACTIONS) {
+    select.append(new Option(t(label), value, false, value == actionValue(binding)));
+  }
+  select.addEventListener("change", async () => {
+    const [action, mode] = select.value.split(":");
+    binding.action = action;
+    delete binding.mode;
+    delete binding.target;
+    if (mode) {
+      binding.mode = mode;
+    }
+    if (action == "moveTo") {
+      const target = await chooseTarget(null);
+      if (target) {
+        binding.target = target;
+      }
+    }
+    update();
+  });
+}
+
+/** Button that shows the target folder of a moveTo binding, and opens the folder chooser. */
+async function renderTarget(button, binding) {
+  button.hidden = binding.action != "moveTo";
+  if (button.hidden) {
+    return;
+  }
+  const { text, invalid } = await targetLabel(binding.target);
+  button.textContent = text;
+  button.classList.toggle("invalid", !!invalid);
+  button.addEventListener("click", async () => {
+    const chosen = await chooseTarget(binding.target);
+    if (chosen) {
+      binding.target = chosen;
+      update();
+    }
+  });
 }
 
 let renderSeq = 0;
@@ -255,7 +268,8 @@ async function render() {
     const focused = focusedControl(list);
     list.replaceChildren(...rows);
     if (focused) {
-      (controls(rows.find(r => r.dataset.id == focused.id))[focused.index] ?? document.getElementById("add-binding")).focus();
+      const control = controls(rows.find(row => row.dataset.id == focused.id))[focused.index];
+      (control ?? document.getElementById("add-binding")).focus();
     }
   }
 }
