@@ -60,13 +60,10 @@ export class Actions {
     if (!messages.length) {
       return;
     }
-    const results = await browser.messageFilters.apply(
-      messages.map(m => m.id),
-      { trigger: "manual" }
-    );
+    const results = await browser.messageFilters.apply(messages.map(m => m.id));
     log.debug("run filters", results);
-    const unmatched = results.filter(r => !r.matched.length && !r.error).map(r => r.messageId);
-    if (suggest && messages.length == 1 && unmatched.length == 1) {
+    const unmatched = messages.filter((m, i) => !results[i].matched).map(m => m.id);
+    if (suggest && messages.length == 1 && unmatched.length == 1 && !results[0].error) {
       await this.suggestFilter(messages[0]);
       return;
     }

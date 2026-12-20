@@ -36,7 +36,6 @@ test("suggestFilter", () => {
     name: "List-Id:bob.example.com:bob",
     matchAll: true,
     conditions: [{ field: "List-Id", value: "bob.example.com", operator: "contains" }],
-    actions: [{ type: "move", folderId: "z" }],
-    triggers: ["manual"],
+    folderId: "z",
   });
 });

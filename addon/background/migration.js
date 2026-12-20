@@ -1,5 +1,5 @@
 // One-time import of Archive This 1.x settings (prefs + archive_this.sqlite), or first-run defaults.
-// Runs while settings.migration is unset; re-running is harmless (filters are de-duplicated by createFilters).
+// Runs while settings.migration is unset; re-running is harmless (filters are de-duplicated by addFilters).
 // Legacy prefs are never deleted.
 
 import { convertRules, convertBindings, convertHistory } from "./legacy-convert.js";
@@ -55,7 +55,7 @@ export async function migrate(settings, saveHistory, { isMac }) {
   const rules = convertRules(prefs.filters, folders, (operator, header, value, folderName) =>
     t(NAME_KEYS[operator], [header, value, folderName])
   );
-  const results = rules.definitions.length ? await browser.archiveThisLegacy.createFilters(rules.definitions) : [];
+  const results = rules.definitions.length ? await browser.messageFilters.addFilters(rules.definitions) : [];
   const bindings = convertBindings(prefs.presets, prefs.keys, folders, {
     isMac,
     newId: () => crypto.randomUUID(),

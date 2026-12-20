@@ -49,7 +49,7 @@ export function guessFolder(folders, value, accountId) {
   return hits.find(f => f.accountId == accountId) ?? hits[0] ?? null;
 }
 
-/** Prefill for messageFilters.openEditor. */
+/** FilterDefinition for messageFilters.openEditor(). */
 export function suggestFilter({ headers, author, accountId, folders, nameFor }) {
   const condition = pickCondition(headers, author);
   const folder = guessFolder(folders, condition.value, accountId);
@@ -57,7 +57,6 @@ export function suggestFilter({ headers, author, accountId, folders, nameFor }) 
     name: nameFor(condition.field, condition.value, folder?.name),
     matchAll: true,
     conditions: [{ ...condition, operator: "contains" }],
-    actions: folder ? [{ type: "move", folderId: folder.id }] : [],
-    triggers: ["manual"],
+    folderId: folder?.id,
   };
 }
