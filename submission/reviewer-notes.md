@@ -33,8 +33,8 @@ review. Everything outside of filters uses the standard APIs: the keys and menu 
 
 `extendedCommands`: Thunderbird itself is fast to use because single keys do the work: A archives, J marks as junk, 1 to 9
 set tags. Add-ons can't offer the same. The `commands` API has three limits:
-- It rejects shortcuts without Ctrl, Alt or Meta. That makes sense in a browser, where keys belong to web pages, but
-  less so in a message list, where Thunderbird uses such keys throughout.
+- Except for function keys, it rejects shortcuts without Ctrl or Alt (or Command on macOS). That makes sense in a
+  browser, where keys belong to web pages, but less so in a message list, where Thunderbird uses such keys throughout.
 - Its commands are a fixed list in the manifest, so users can't add their own, such as one key per folder.
 - It can't tell which shortcuts are already in use, so an add-on can't warn about conflicts.
 
