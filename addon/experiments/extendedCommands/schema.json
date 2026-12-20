@@ -6,7 +6,7 @@
       {
         "id": "Shortcut",
         "type": "string",
-        "pattern": "^((Alt|Ctrl|Command|MacCtrl|Shift|Meta)\\+){0,4}([A-Z0-9]|F[1-9]|F1[0-9]|F2[0-4]|Comma|Period|Slash|Backslash|Semicolon|Quote|BracketLeft|BracketRight|Minus|Equal|Backquote|Space|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Up|Down|Left|Right)$",
+        "pattern": "^((Ctrl|MacCtrl|Alt|Shift|Meta)\\+){0,4}([A-Z0-9]|F[1-9]|F1[0-9]|F2[0-4]|Comma|Period|Slash|Backslash|Semicolon|Quote|BracketLeft|BracketRight|Minus|Equal|Backquote|Space|Enter|Backspace|Delete|Insert|Home|End|PageUp|PageDown|Up|Down|Left|Right)$",
         "description": "Modifiers in the order Ctrl, MacCtrl, Alt, Shift, Meta, then a key, joined with '+'."
       },
       {
