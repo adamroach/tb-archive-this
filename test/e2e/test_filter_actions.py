@@ -66,7 +66,11 @@ check(flags("subthread") & IGNORED, "Ignore Subthread")
 check(flags("watch") & WATCHED, "Watch Thread")
 check(not flags("keep") & (IGNORED | WATCHED), "other messages are left alone")
 
-wait_for(lambda: len(smtp.sent) == 2, timeout=30, what="reply and forward")
+try:
+    wait_for(lambda: len(smtp.sent) == 2, timeout=30, what="reply and forward")
+except AssertionError:
+    print("sent only", [to for to, _ in smtp.sent], m.js("return [...Services.wm.getEnumerator(null)].map(w => w.location.href + \" \" + w.document.title);"))
+    raise
 sent = {to[0]: text for to, text in smtp.sent}
 check("I am away" in sent.get("s3@example.org", ""), "Reply with Template answers the sender")
 check("body 4" in sent.get("other@example.net", ""), "Forward sends the message on")
