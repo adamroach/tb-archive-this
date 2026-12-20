@@ -42,7 +42,7 @@ class App {
     await browser.storage.local.set({ history: history.toJSON() });
   }
 
-  /** Startup/install: migrate once, then (re)register shortcuts and menus. */
+  /** Migrates once, then registers shortcuts and menus. Harmless to repeat. */
   async setup() {
     try {
       await migrate(this.settings, h => this.saveHistory(h), { isMac: this.isMac });
@@ -203,8 +203,8 @@ const handle = fn => async (...args) => {
 
 browser.extendedCommands.onCommand.addListener(handle((app, name, tab) => app.onCommand(name, tab)));
 browser.menus.onClicked.addListener(handle((app, info, tab) => app.onMenu(info, tab)));
-browser.runtime.onInstalled.addListener(handle(app => app.setup()));
-browser.runtime.onStartup.addListener(handle(app => app.setup()));
+// Nothing to do here, but without a listener Thunderbird wouldn't start the background until the first other event.
+browser.runtime.onStartup.addListener(() => {});
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (sender.id == browser.runtime.id && msg?.type) {
     return handle((app, m) => app.onMessage(m))(msg);
@@ -221,3 +221,7 @@ browser.folders.onCreated.addListener(handle(app => app.folders.invalidate()));
 browser.accounts.onCreated.addListener(handle(app => app.folders.invalidate()));
 browser.accounts.onDeleted.addListener(handle(app => app.folders.invalidate()));
 browser.accounts.onUpdated.addListener(handle(app => app.folders.invalidate()));
+
+// On every background start, not from onInstalled/onStartup: neither fires when a disabled add-on is enabled again,
+// and the Experiment forgets its shortcuts when the add-on is disabled.
+handle(app => app.setup())();

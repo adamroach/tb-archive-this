@@ -121,6 +121,13 @@ def bg(m, body, arg=None):
     raise last
 
 
+def commands(m):
+    """Names of the add-on's commands that have an active <key> in the 3-pane window."""
+    return m.js("""const win = Services.wm.getMostRecentWindow("mail:3pane");
+        const keys = win.document.querySelectorAll('keyset[id^="ext-keyset-id-"][id$="-xc"] > key');
+        return [...new Set([...keys].map(k => k.dataset.command))].sort();""")
+
+
 def wait_for(fn, timeout=15, step=0.5, what="condition"):
     end = time.time() + timeout
     while time.time() < end:
