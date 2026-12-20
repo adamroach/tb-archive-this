@@ -224,5 +224,13 @@ wait_for(lambda: not m.js(EDITOR), what="filter editor closing")
 wait_for(lambda: m.js(HEADERS) == "", what="header list restored")
 check(True, "cancelling the filter editor leaves the header list alone")
 
+# --- Disabling the add-on closes its filter editor ---
+press(m, "Alt+Shift+5")
+wait_for(lambda: m.js(EDITOR), what="filter editor")
+m.js("""const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+await (await AddonManager.getAddonByID(arguments[0])).disable();""", [ADDON_ID])
+wait_for(lambda: not m.js(EDITOR), what="filter editor closing")
+check(commands(m) == [], "disabling the add-on closes the filter editor and removes the shortcuts")
+
 m.quit()
 sys.exit(1 if check.failed else 0)

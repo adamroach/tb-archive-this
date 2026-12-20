@@ -170,8 +170,20 @@ function exposeErrors(api) {
 }
 
 return class extends ExtensionCommon.ExtensionAPI {
+  /** Filter editor windows opened by openEditor(). */
+  editors = new Set();
+
+  onShutdown(isAppShutdown) {
+    if (!isAppShutdown) {
+      for (const editor of this.editors) {
+        editor.close();
+      }
+    }
+  }
+
   getAPI(context) {
     const { extension } = context;
+    const { editors } = this;
 
     const folderId = folder => extension.folderManager.convert(folder).id;
 
@@ -474,8 +486,10 @@ return class extends ExtensionCommon.ExtensionAPI {
             args
           );
           // The new window first holds about:blank, whose unload must not count as "closed".
+          editors.add(dialog);
           await new Promise(resolve => dialog.addEventListener("load", resolve, { once: true }));
           await new Promise(resolve => dialog.addEventListener("unload", resolve, { once: true }));
+          editors.delete(dialog);
           if (!args.refresh) {
             // Cancelled: take back the header added above, unless the user has changed the list in the editor.
             if (Services.prefs.getCharPref(CUSTOM_HEADERS_PREF, "") == headersAdded) {
