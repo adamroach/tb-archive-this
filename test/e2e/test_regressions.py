@@ -75,5 +75,23 @@ set_bindings(move_to("a", "Alt+Shift+2"), move_to("b", "Alt+Shift+1"))
 wait_for(lambda: commands(m) == ["a", "b"], what="swapped bindings")
 check(True, "two bindings can swap shortcuts")
 
+# --- Keys without modifiers don't swallow what is typed into a text field ---
+set_bindings(move_to("slash", "Slash"), move_to("zero", "0"), move_to("q", "Q"))
+wait_for(lambda: commands(m) == ["q", "slash", "zero"], what="bare keys")
+KEYS = {"a": ("KeyA", 65), "q": ("KeyQ", 81), "/": ("Slash", 191), "0": ("Digit0", 48), "7": ("Digit7", 55)}
+select(["two"])
+script(m, "press-key.js", {"focus": "searchInput", "presses": [
+    {"key": k, "code": KEYS[k][0], "keyCode": KEYS[k][1]} for k in "aq/07"]})
+typed = m.js("""const win = Services.wm.getMostRecentWindow("mail:3pane");
+const input = Services.focus.focusedElement;
+const value = input.value;
+input.value = "";
+return value;""")
+check(typed == "aq/07", f"typing in the search field keeps every character: {typed!r}")
+check(subjects("account1://Archive") == ["one"], "typing runs no binding")
+press(m, "0")
+wait_for(lambda: subjects("account1://Archive") == ["one", "two"], what="bare key in the message list")
+check(True, "a bare digit works in the message list")
+
 m.quit()
 sys.exit(1 if check.failed else 0)

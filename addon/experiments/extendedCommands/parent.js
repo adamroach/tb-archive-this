@@ -2,10 +2,9 @@
  * API (no modifier, Shift only, up to four modifiers, punctuation), scoped to tab types.
  * Spec: .context/experiment-extended-shortcuts.md.
  *
- * Shortcuts are XUL <key> elements in an extension keyset appended after Thunderbird's own keysets, using the
- * default keypress phase so built-in shortcuts keep precedence. Editors consume printable keys before <key>
- * handlers run, so bare keys never fire while typing. Keys outside their contexts are disabled (and disabled keys
- * don't swallow the event). Registrations live as long as the extension runs; the add-on re-registers on startup. */
+ * Shortcuts are XUL <key> elements in an extension keyset appended after Thunderbird's own keysets. Thunderbird's own
+ * shortcuts keep precedence. Registrations live as long as the extension runs: the background calls setAll() again
+ * whenever it starts. */
 
 "use strict";
 
@@ -295,34 +294,12 @@ function scriptShortcuts() {
 const WINDOW_URLS = [
   "chrome://messenger/content/messenger.xhtml",
   "chrome://messenger/content/messageWindow.xhtml",
-  "chrome://messenger/content/messengercompose/messengercompose.xhtml",
 ];
 
-const TAB_MODE_TYPES = {
-  mail3PaneTab: "mail",
-  mailMessageTab: "messageDisplay",
-  addressBookTab: "addressBook",
-  calendar: "calendar",
-  calendarEvent: "calendar",
-  tasks: "tasks",
-  calendarTask: "tasks",
-  chat: "chat",
-};
-
-/** Tab type (tabs.Tab.type vocabulary) of the active tab in a window. */
-function activeTabType(win) {
-  switch (win.document.documentElement.getAttribute("windowtype")) {
-    case "mail:messageWindow":
-      return "messageDisplay";
-    case "msgcompose":
-      return "messageCompose";
-    case "mail:3pane": {
-      const mode = win.document.getElementById("tabmail")?.currentTabInfo?.mode?.name;
-      return TAB_MODE_TYPES[mode] ?? "content";
-    }
-    default:
-      return null;
-  }
+/** Whether the window shows mail: a message window, or a 3-pane window with a folder or message tab in front. */
+function isMailTabActive(win) {
+  const tabmail = win.document.getElementById("tabmail");
+  return !tabmail || ["mail3PaneTab", "mailMessageTab"].includes(tabmail.currentTabInfo?.mode?.name);
 }
 
 function isEditable(element) {
@@ -362,7 +339,7 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
     }
     for (const win of this.windows) {
       win.document.getElementById(this.keysetId)?.remove();
-      this.detachTabListener(win);
+      win.removeEventListener("keydown", this.onKeyDown, true);
     }
     this.windows.clear();
   }
@@ -373,22 +350,21 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
 
   attach(win) {
     this.windows.add(win);
-    const tabmail = win.document.getElementById("tabmail");
-    if (tabmail && !win[this.listenerId]) {
-      const onTabSelect = () => this.updateDisabled(win);
-      win[this.listenerId] = onTabSelect;
-      tabmail.tabContainer.addEventListener("TabSelect", onTabSelect);
-    }
+    win.addEventListener("keydown", this.onKeyDown, true);
     this.buildKeyset(win);
   }
 
-  detachTabListener(win) {
-    const listener = win[this.listenerId];
-    if (listener) {
-      win.document.getElementById("tabmail")?.tabContainer.removeEventListener("TabSelect", listener);
-      delete win[this.listenerId];
+  /**
+   * Runs before any <key> handler: turns our keys on or off for this key press. Keys without Ctrl, Alt or Meta are
+   * off while a text field has focus. Most of them act on keydown, which would otherwise swallow the character.
+   */
+  onKeyDown = ({ currentTarget: win }) => {
+    const active = isMailTabActive(win);
+    const typing = isEditable(Services.focus.focusedElement);
+    for (const key of win.document.getElementById(this.keysetId)?.children ?? []) {
+      key.toggleAttribute("disabled", !active || (typing && key.dataset.bare == "true"));
     }
-  }
+  };
 
   buildKeyset(win) {
     const doc = win.document;
@@ -402,7 +378,8 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
         continue;
       }
       taken.add(command.shortcut);
-      for (const attrs of ShortcutKeys.toXul(ShortcutKeys.parse(command.shortcut))) {
+      const parsed = ShortcutKeys.parse(command.shortcut);
+      for (const attrs of ShortcutKeys.toXul(parsed)) {
         const key = doc.createXULElement("key");
         key.setAttribute("modifiers", attrs.modifiers);
         if (attrs.key) {
@@ -416,12 +393,12 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
         key.setAttribute("reserved", "false");
         key.setAttribute("oncommand", "//");
         key.dataset.command = command.name;
-        key.addEventListener("command", () => this.onKey(win, command));
+        key.dataset.bare = ShortcutKeys.isBareOrShiftOnly(parsed);
+        key.addEventListener("command", () => this.emitter.emit("command", command.name));
         keyset.appendChild(key);
       }
     }
     doc.documentElement.appendChild(keyset);
-    this.updateDisabled(win);
   }
 
   /** Canonical shortcuts of Thunderbird's own enabled <key> elements in a document. */
@@ -444,20 +421,6 @@ return class extends ExtensionCommon.ExtensionAPIPersistent {
       }
     }
     return result;
-  }
-
-  updateDisabled(win) {
-    const active = ["mail", "messageDisplay"].includes(activeTabType(win));
-    for (const key of win.document.getElementById(this.keysetId)?.children ?? []) {
-      key.toggleAttribute("disabled", !active);
-    }
-  }
-
-  onKey(win, { name, shortcut }) {
-    if (isEditable(Services.focus.focusedElement) && ShortcutKeys.isBareOrShiftOnly(ShortcutKeys.parse(shortcut))) {
-      return;
-    }
-    this.emitter.emit("command", name);
   }
 
   PERSISTENT_EVENTS = {
