@@ -237,6 +237,19 @@ box.focus();
 box.click();""")
 wait_for(lambda: m.js(OPTIONS_DOC + "return !doc.defaultView.oldRow.isConnected;"), what="row being replaced")
 check(m.js(OPTIONS_DOC + "return doc.activeElement.value;") == "Alt", "changing a binding keeps keyboard focus")
+
+# --- The bug report opens as a draft without private migration details ---
+bg(m, """const {migration} = await browser.storage.local.get("migration");
+migration.report = {filters: 1, duplicates: 0, bindings: 2,
+                    skipped: [{text: "From: secret@example.org", reason: "invalidFolder"}]};
+await browser.storage.local.set({migration}); return 1;""")
+m.js(OPTIONS_DOC + "doc.getElementById('bug-report').click();")
+BODY = """const win = Services.wm.getMostRecentWindow("msgcompose");
+return win?.document.getElementById("messageEditor")?.contentDocument?.body?.innerText ?? "";"""
+wait_for(lambda: "add-on:" in m.js(BODY), what="bug report draft")
+body = m.js(BODY)
+check("skipped: invalidFolder" in body and "secret@example.org" not in body, "bug report leaves out skipped rules")
+m.js("Services.wm.getMostRecentWindow('msgcompose').close();")
 m.js(OPTIONS_DOC + "win.close();")
 set_bindings({"id": "run", "shortcut": "Alt+Shift+5", "action": "runFilters"})
 wait_for(lambda: commands(m) == ["run"], what="run filters binding")

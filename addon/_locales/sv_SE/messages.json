@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "bugEnvironment": {
-    "message": "Nedan följer information om din datormiljö, vilket kommer att bidra vid felsökningen av problemet. Ändra ingenting och ta inte bort den här informationen.",
+    "message": "Nedan följer information om din datormiljö, vilket kommer att bidra vid felsökningen av problemet.",
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {

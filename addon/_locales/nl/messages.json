@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "bugEnvironment": {
-    "message": "Het volgende is informatie over uw omgeving, die zal helpen bij het oplossen van uw probleem. Gelieve niet wijzigen of verwijderen.",
+    "message": "Het volgende is informatie over uw omgeving, die zal helpen bij het oplossen van uw probleem.",
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {

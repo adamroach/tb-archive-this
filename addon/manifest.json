@@ -29,11 +29,7 @@
     "messagesMove",
     "menus",
     "notifications",
-    "storage",
-    "compose"
-  ],
-  "optional_permissions": [
-    "management"
+    "storage"
   ],
   "experiment_apis": {
     "messageFilters": {

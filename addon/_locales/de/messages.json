@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "bugEnvironment": {
-    "message": "Die folgenden Informationen über Ihre Umwelt, die bei der Fehlerbeseitigung bei Ihrem Problem. Bitte nicht ändern oder entfernen.",
+    "message": "Die folgenden Informationen über Ihre Umwelt, die bei der Fehlerbeseitigung bei Ihrem Problem.",
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {

@@ -111,6 +111,8 @@ function convert() {
       if (!(legacyId in strings)) throw new Error(`${chromeLocale}: missing ${legacyId}`);
       messages[name] = { message: toWebExtMessage(strings[legacyId]), description };
     }
+    // Keep the first sentence. The second asks users not to change or remove anything; they may do both.
+    messages.bugEnvironment.message = messages.bugEnvironment.message.replace(/(?<=[.。]).*/s, "");
     for (const [name, entry] of Object.entries(additions)) {
       const text = entry.messages[dir];
       if (text === undefined) throw new Error(`l10n-additions: ${name} has no ${dir} translation`);

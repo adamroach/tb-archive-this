@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "bugEnvironment": {
-    "message": "The following is information about your environment, which will assist in troubleshooting your problem. Please do not modify or remove it.",
+    "message": "The following is information about your environment, which will assist in troubleshooting your problem.",
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {

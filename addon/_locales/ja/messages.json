@@ -168,7 +168,7 @@
     "description": "Bug report e-mail body"
   },
   "bugEnvironment": {
-    "message": "以下はあなたの環境の情報です。問題を解決するために、できるだけ変更したり削除したりしないでください。",
+    "message": "以下はあなたの環境の情報です。",
     "description": "Bug report e-mail body"
   },
   "extensionDescription": {

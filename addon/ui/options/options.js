@@ -6,7 +6,7 @@ import { localize, t } from "../shared/i18n.js";
 import { FolderPicker } from "../shared/folder-picker.js";
 import { FolderIndex, SPECIALS } from "../../background/folders.js";
 import { KEYS, parse, format, canonical, display as displayShortcut, fromKeyboardEvent, metaName } from "../../shared/shortcut.js";
-import { sendBugReport } from "./bug-report.js";
+import { openBugReport } from "./bug-report.js";
 
 const folders = new FolderIndex();
 let isMac = false;
@@ -326,7 +326,7 @@ async function init() {
   const debug = document.getElementById("debug");
   debug.checked = !!stored.debug;
   debug.addEventListener("change", () => browser.storage.local.set({ debug: debug.checked }));
-  document.getElementById("bug-report").addEventListener("click", () => sendBugReport());
+  document.getElementById("bug-report").addEventListener("click", openBugReport);
   document.getElementById("add-binding").addEventListener("click", () => {
     bindings.push({ id: crypto.randomUUID(), shortcut: "", action: "runFilters" });
     update();
