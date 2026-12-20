@@ -341,9 +341,20 @@ async function init() {
       }
     }
   });
-  browser.folders.onRenamed.addListener(() => folders.invalidate());
-  browser.folders.onDeleted.addListener(() => folders.invalidate());
-  browser.folders.onMoved.addListener(() => folders.invalidate());
+  const { onCreated, onRenamed, onMoved, onDeleted } = browser.folders;
+  for (const event of [onCreated, onRenamed, onMoved, onDeleted]) {
+    event.addListener(() => {
+      folders.invalidate();
+      render();
+    });
+  }
+  for (const event of [browser.accounts.onCreated, browser.accounts.onUpdated, browser.accounts.onDeleted]) {
+    event.addListener(() => {
+      folders.invalidate();
+      render();
+      renderFilterButtons();
+    });
+  }
 
   await Promise.all([renderMigration(), render(), renderFilterButtons()]);
 }
