@@ -9,7 +9,8 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "archive-this@roach.at",
-      "strict_min_version": "147.0"
+      "strict_min_version": "153.0",
+      "strict_max_version": "162.*"
     }
   },
   "icons": {
