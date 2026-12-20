@@ -166,6 +166,7 @@ export class Actions {
       return null;
     }
     const { mode, tab, messages } = session;
+    this.folders.invalidate(); // Thunderbird sends no event for new search folders
     const folders = mode == "go" ? await this.folders.listForGo() : await this.folders.list();
     const accounts = await this.folders.accounts();
     const one = (values, fallback = "") =>

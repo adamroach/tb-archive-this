@@ -12,6 +12,7 @@ export class FolderIndex {
 
   async #build() {
     const accounts = await browser.accounts.list(true);
+    const fileable = new Set((await browser.folders.query({ canAddMessages: true })).map(f => f.id));
     const flat = [];
     const tree = [];
     const specials = new Map();
@@ -24,6 +25,7 @@ export class FolderIndex {
         name: folder.name,
         label,
         specialUse: folder.specialUse ?? [],
+        canAddMessages: fileable.has(folder.id),
       };
       flat.push(entry);
       for (const use of entry.specialUse) {
@@ -77,9 +79,9 @@ export class FolderIndex {
     return (await this.#get()).accounts;
   }
 
-  /** Folders that can receive messages (moveTo/copy targets). */
+  /** Folders that can receive messages (moveTo/copy targets). Leaves out search folders, for example. */
   async list() {
-    return (await this.#get()).flat;
+    return (await this.#get()).flat.filter(f => f.canAddMessages);
   }
 
   /** Folders for "Go to": unified folders too. */

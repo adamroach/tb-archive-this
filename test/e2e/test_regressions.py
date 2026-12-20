@@ -166,5 +166,27 @@ pick("Archive2")
 wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
 check(True, "the picker closes when the move fails")
 
+# --- Search folders are offered for "go", not as a destination ---
+m.js("""const { VirtualFolderHelper } = ChromeUtils.importESModule("resource:///modules/VirtualFolderWrapper.sys.mjs");
+const root = MailServices.folderLookup.getFolderForURL(arguments[0]);
+VirtualFolderHelper.createNewVirtualFolder("Saved", root, [root.getChildNamed("Inbox")], "ALL", false);""", [ROOT_URI])
+LABELS = PICKER_DOC + "return [...doc.querySelectorAll('.fp-list li')].map(li => li.textContent);"
+script(m, "seed-mail.js", {"folders": [], "messages": [msg(5, "E <e@example.org>", "five")]})
+set_bindings({"id": "pick", "shortcut": "Alt+Shift+3", "action": "picker", "mode": "go"})
+wait_for(lambda: get_bindings()["pick"]["mode"] == "go", what="go binding")
+time.sleep(1)
+select(["five"])
+open_picker()
+check("Local Folders/Saved" in m.js(LABELS), "go-to picker offers a search folder")
+m.js(PICKER_DOC + "doc.getElementById('cancel').click();")
+wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
+set_bindings({"id": "pick", "shortcut": "Alt+Shift+3", "action": "picker", "mode": "move"})
+time.sleep(1)
+open_picker()
+labels = m.js(LABELS)
+check("Local Folders/Archive2" in labels and "Local Folders/Saved" not in labels, "move picker leaves the search folder out")
+m.js(PICKER_DOC + "doc.getElementById('cancel').click();")
+wait_for(lambda: m.js(PICKERS) == 0, what="picker closing")
+
 m.quit()
 sys.exit(1 if check.failed else 0)
