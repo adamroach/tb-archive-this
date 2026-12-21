@@ -14,6 +14,10 @@ A Thunderbird add-on for filing mail with the keyboard:
 ## Install
 Requires Thunderbird 148 or later. The released version is on
 [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/archive-this/).
+> [!NOTE]
+> Version 2.0.0 has not been submitted for review yet -- I need to review it more carefully
+> before it is ready. If you are feeling brave, you can install this version from the
+> "releases" section on the right.
 
 To build the add-on yourself you need Node.js 22.2 or later, and nothing else:
 
